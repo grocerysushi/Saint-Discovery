@@ -80,7 +80,8 @@ test('production blog HTML, pagination, metadata, feeds and privacy boundaries',
   const sitemap = await get('/blog/sitemap.xml'); assert.equal((sitemap.html.match(/<loc>/g) || []).length, 15); assert.match(sitemap.html, /\/blog\/what-is-all-souls-day</); assert.doesNotMatch(sitemap.html, /private-draft/);
   const feed = await get('/blog/feed.xml'); assert.match(feed.html, /reflection &amp; practical/); assert.match(feed.html, /what-is-all-souls-day/); assert.equal((feed.html.match(/<item>/g) || []).length, 14);
   backend.state.failure = { status: 503, body: { code: 'BACKEND_FAILURE', message: 'Fixture outage' } };
-  const failedPage = await get('/blog?page=999'); assert.equal(failedPage.response.status, 500);
+  // The index stays up with an honest notice (see browse() in app/blog/page.tsx) instead of failing the request.
+  const failedPage = await get('/blog?page=999'); assert.equal(failedPage.response.status, 200); assert.match(failedPage.html, /noindex/); assert.match(visible(failedPage.html), /The blog is taking a moment/);
   const failed = await get('/blog/sitemap.xml'); assert.equal(failed.response.status, 503);
   assert.ok(backend.state.requests.every(({ url }) => url.pathname === '/api/database/records/blog_published_posts'), 'Public routes must never query draft tables');
 });
