@@ -217,6 +217,21 @@ test('every saint has a unique canonical, readable server-rendered content, and 
     }
     assert.ok(source.includes('id="sources"'), `${saint.slug}: missing sources`);
     const renderedContent = decode(source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''));
+    const guide = getSaintReaderGuide(saint.slug);
+    if (guide?.faqPage) {
+      const faq = data.find(item => item['@type'] === 'FAQPage');
+      assert.equal(faq?.['@type'], 'FAQPage', saint.slug);
+      assert.equal(faq.mainEntity.length, guide.questions.length, saint.slug);
+      for (const question of faq.mainEntity) {
+        assert.equal(question['@type'], 'Question');
+        assert.equal(question.acceptedAnswer['@type'], 'Answer');
+        assert.ok(renderedContent.includes(question.name), `${saint.slug}: ${question.name}`);
+        assert.ok(renderedContent.includes(question.acceptedAnswer.text), `${saint.slug}: FAQ answer not visible`);
+      }
+      assert.ok(title.startsWith(guide.title), title);
+      assert.ok(title.length <= 60, `${title.length}: ${title}`);
+      assert.ok(description.length <= 155, description);
+    }
     for (const paragraph of reviews[saint.slug].biography) {
       assert.ok(renderedContent.includes(paragraph), `${saint.slug}: missing server-rendered biography paragraph`);
     }

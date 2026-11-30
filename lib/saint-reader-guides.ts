@@ -7,6 +7,8 @@ export interface SaintReaderGuide {
   questions: { question: string; answer: string; sources: { title: string; url: string }[]; readMore?: { label: string; href: string } }[];
   related: { label: string; href: string }[];
   prayer?: string;
+  // When true, the visible questions are also emitted as FAQPage schema.
+  faqPage?: boolean;
 }
 
 const joachimSource = {
@@ -236,11 +238,12 @@ const guides: Record<string, SaintReaderGuide> = {
     related: [{ label: "Compare saints for Confirmation", href: "/confirmation-saint-guide" }, { label: "Why commemoration dates can differ", href: "/editorial-policy/feast-calendars" }],
   },
   "gabriel-the-archangel": {
-    title: "St. Gabriel the Archangel: Bible Role & Feast Day",
-    description: "St. Gabriel announces Jesus' birth to Mary in Luke 1. Explore his biblical appearances and the September 29 feast with Michael and Raphael.",
+    title: "St. Gabriel the Archangel: Messenger",
+    description: "Gabriel announced Jesus' birth to Mary in Luke 1. His feast is September 29. He is patron of telecommunications and, as an angel, has no birth date.",
     introduction: "St. Gabriel is God's angelic messenger in Scripture, best known for announcing the birth of Jesus to Mary. Catholics celebrate Gabriel with Michael and Raphael on September 29. He is an angel, not a human saint with a birth or death date.",
     heading: "Gabriel in the Bible and the Catholic calendar",
-    reviewedOn: "2026-10-22",
+    reviewedOn: "2026-11-30",
+    faqPage: true,
     questions: [
       {
         question: "When is Saint Gabriel's feast day?",
@@ -256,6 +259,11 @@ const guides: Record<string, SaintReaderGuide> = {
         question: "What did Gabriel announce to Mary?",
         answer: "In Luke's account, Gabriel tells Mary that she will bear a son named Jesus and explains the action of the Holy Spirit. Read the whole exchange in Luke 1:26–38, including Mary's question and response. The scene concerns God's initiative and Mary's response, not a promise that every reader will receive an angelic message.",
         sources: [lukeSource],
+      },
+      {
+        question: "When was Saint Gabriel born?",
+        answer: "Scripture gives Gabriel no birth date. He is an angel, not a human saint with a lifespan. Catholics celebrate him with Michael and Raphael on September 29.",
+        sources: [lukeSource, { title: "Vatican News: Gabriel the Archangel", url: "https://www.vaticannews.va/en/saints/09/29/st--gabriel--archangel.html" }],
       },
     ],
     related: [{ label: "Meet Michael the Archangel", href: "/saints/michael-the-archangel" }, { label: "Meet Raphael the Archangel", href: "/saints/raphael-the-archangel" }],
@@ -310,6 +318,39 @@ const guides: Record<string, SaintReaderGuide> = {
     ],
     prayer: "God of mercy, help us protect children and stand beside those who are afraid. Through Saint Kizito's intercession, give us courage to do what is right and wisdom to seek help when we need it. Amen.",
     related: [{ label: "Read about Charles Lwanga, Kizito's teacher", href: "/saints/charles-lwanga" }, { label: "Explore saints with your class or group", href: "/resources/teachers" }],
+  },
+  "carlo-acutis": {
+    title: "St. Carlo Acutis: Teen Saint, Oct 12",
+    description: "Milan teenager (1991–2006) devoted to the Eucharist. Canonized by Pope Leo XIV on September 7, 2025. Feast day October 12.",
+    introduction: "St. Carlo Acutis (1991–2006) was born in London and grew up in Milan. He went to Mass daily and used a computer to share an exhibition of Eucharistic miracles. Pope Leo XIV canonized him on September 7, 2025. His feast is October 12, the anniversary of his death.",
+    heading: "Carlo Acutis: who he was, and when he was canonized",
+    reviewedOn: "2026-11-30",
+    faqPage: true,
+    questions: [
+      {
+        question: "Who was Carlo Acutis?",
+        answer: "Carlo Acutis was born in London to Italian parents and grew up in Milan. He went to Mass daily, built websites, and helped assemble an exhibition about Eucharistic miracles. He died of leukemia on October 12, 2006, aged fifteen, and is buried in Assisi.",
+        sources: [
+          { title: "Holy See: Canonization booklet, September 7, 2025", url: "https://www.vatican.va/news_services/liturgy/libretti/2025/20250907-libretto-canonizzazione.pdf" },
+          { title: "Vatican News: Carlo Acutis beatification", url: "https://www.vaticannews.va/it/chiesa/news/2020-10/carlo-acutis-beatificazione-internet-giovani.html" },
+        ],
+      },
+      {
+        question: "When was Carlo Acutis canonized?",
+        answer: "Pope Leo XIV canonized him on September 7, 2025, in the same celebration as Pier Giorgio Frassati. He had been beatified in 2020. Calling him only Blessed is outdated.",
+        sources: [{ title: "Pope Leo XIV: Homily at the canonization of Pier Giorgio Frassati and Carlo Acutis (September 7, 2025)", url: "https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20250907-omelia-frassati-acutis.html" }],
+      },
+      {
+        question: "When is Carlo Acutis's feast day?",
+        answer: "His liturgical commemoration is October 12, the anniversary of his death in 2006.",
+        sources: [{ title: "Vatican News (Italian): Assisi marks Carlo Acutis's liturgical memorial on October 12 (2024)", url: "https://www.vaticannews.va/it/chiesa/news/2024-10/carlo-acutis-assisi-messa-memoria-liturgica-12-ottobre.html" }],
+      },
+    ],
+    related: [
+      { label: "Read about Pier Giorgio Frassati, canonized with him", href: "/saints/pier-giorgio-frassati" },
+      { label: "Read about Francis of Assisi", href: "/saints/francis-of-assisi" },
+      { label: "Compare saints for Confirmation", href: "/confirmation-saint-guide" },
+    ],
   },
 };
 

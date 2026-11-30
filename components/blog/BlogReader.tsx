@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { articleLayout, headingAnchors } from "@/lib/blog-layout";
 import type { JSONContent } from "@tiptap/core";
 import { BLOG_CATEGORIES, readingTime, safeBlogUrl, slugify, type BlogContent } from "@/lib/blog";
-import { blogEditorialAfterHeading, blogEditorialFaqs, blogEditorialRelated, SEASONAL_GUIDES } from "@/lib/blog-editorial";
+import { blogEditorialAfterHeading, blogEditorialAnswer, blogEditorialFaqs, blogEditorialRelated, SEASONAL_GUIDES } from "@/lib/blog-editorial";
 import type { BlogSummary } from "@/lib/blog-public";
 import { blogBrowseUrl } from "@/lib/blog-seo";
 import { BLOG_IMAGE_SIZES, BLOG_IMAGE_STYLE } from "@/lib/blog-images";
@@ -79,9 +79,11 @@ export function ArticleView({ content, date, preview = false }: { content: BlogC
   const { leadIndex } = articleLayout(nodes);
   const anchors = headingAnchors(nodes);
   const sections = [...anchors.values()].filter(anchor => anchor.level !== 3);
+  const answer = blogEditorialAnswer(content.slug);
   return <div className="blog-article-wrap">
 
     <header className="blog-article-heading"><p className="eyebrow">{content.category} <span> / </span> The Saint Discovery Blog</p><h1>{content.title || "Your story starts here"}</h1><p className="blog-deck">{content.excerpt}</p><div className="blog-byline"><span className="blog-avatar" aria-hidden>✦</span><span>{content.author === "Saint Discovery" ? <Link prefetch={false} href="/about">Saint Discovery</Link> : content.author || "Author"}<small>{date ? new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "Draft preview"} · {readingTime(content.body)} min read</small></span></div></header>
+    {answer && <aside className="blog-answer"><h2>{answer.heading}</h2><p>{answer.text}</p></aside>}
     {leadIndex === 0 && <div className="blog-prose blog-lead">{renderNode(nodes[0], 0)}</div>}
     {content.cover && <figure className="blog-cover"><div className="blog-cover-frame"><BlogImage key={content.cover} src={content.cover} alt={content.coverAlt} variant="cover" priority /></div>{content.coverCredit && <figcaption>{content.coverCredit}</figcaption>}</figure>}
     <div className="blog-reading-grid"><article className="blog-prose">{sections.length >= 3 && <details className="blog-contents"><summary>In this article</summary><nav aria-label="In this article"><ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.text}</a></li>)}</ol></nav></details>}{nodes.map((node, i) => {

@@ -5,6 +5,10 @@
 export type BlogFaq = { question: string; answer: string };
 export type BlogLink = { href: string; label: string };
 export type HeadingNote = { href: string; label: string; before: string; after: string };
+export type BlogAnswer = { heading: string; text: string };
+
+// One string for the visible answer block and the matching FAQ answer.
+const ADVENT_CANDLE_ORDER = "Light one new candle each Sunday: purple the first week, purple the second, pink on the Third Sunday of Advent (Gaudete Sunday), and purple the fourth. Relight the earlier candles as well. The Book of Blessings calls these colors violet and rose, assigns the rose candle to the Third Sunday, and does not require the names hope, peace, joy, and love. Any violet candle may be lit first. Four violet candles, or four white ones, are also allowed. In 2026 Gaudete Sunday is December 13.";
 
 const WREATH = "/blog/how-to-use-advent-wreath-catholic-guide";
 const NOVENA = "/blog/st-andrew-christmas-novena-how-to-pray";
@@ -16,6 +20,7 @@ const CEMETERY = "/blog/november-cemetery-indulgence-catholic-guide";
 type Editorial = {
   title?: string;
   excerpt?: string;
+  answer?: BlogAnswer;
   faqs?: BlogFaq[];
   related?: BlogLink[];
   afterHeading?: Record<string, HeadingNote>;
@@ -23,8 +28,9 @@ type Editorial = {
 
 const EDITORIAL: Record<string, Editorial> = {
   "how-to-use-advent-wreath-catholic-guide": {
-    title: "How to Set Up an Advent Wreath: Placement and Lighting",
-    excerpt: "How to set up an Advent wreath: where to place the candles, the order to light them, and when the rose candle is used. Includes the home blessing.",
+    title: "How to Light an Advent Wreath: Colors & Order",
+    excerpt: "Light purple, purple, then pink on Gaudete Sunday (the 3rd), then purple. How to light each week, plus a home blessing.",
+    answer: { heading: "Which candle each week", text: ADVENT_CANDLE_ORDER },
     faqs: [
       {
         question: "How do you set up an Advent wreath?",
@@ -36,7 +42,7 @@ const EDITORIAL: Record<string, Editorial> = {
       },
       {
         question: "What order do you light Advent candles?",
-        answer: "Light one candle on the First Sunday of Advent, two on the Second Sunday, three on the Third Sunday, and all four on the Fourth Sunday. The rose candle belongs to the Third Sunday, Gaudete Sunday. In 2026 that Sunday is December 13. On the weekdays after each Sunday, relight the candles for that week. Names such as hope, peace, joy, and love are a popular custom. The Book of Blessings does not require them, and any of the violet candles may be lit first.",
+        answer: ADVENT_CANDLE_ORDER,
       },
     ],
     related: [
@@ -108,6 +114,47 @@ const EDITORIAL: Record<string, Editorial> = {
       { href: ALL_SAINTS, label: "All Saints' Day 2026" },
     ],
   },
+  "saint-andrew-x-shaped-cross-meaning": {
+    title: "St. Andrew's Cross: Why It Is X-Shaped",
+    excerpt: "Later tradition, not the Gospels, gives Andrew an X-shaped cross, or saltire. His Roman Catholic feast is November 30.",
+    faqs: [
+      {
+        question: "Why is Saint Andrew shown with an X-shaped cross?",
+        answer: "Saint Andrew is often shown beside an X-shaped cross, called a saltire or Saint Andrew's cross. The image recalls a later Christian tradition that the apostle was crucified. The shape of the cross is not an eyewitness detail from the Gospels.",
+      },
+      {
+        question: "Did the Gospels describe an X-shaped cross?",
+        answer: "No. The shape of the cross is not an eyewitness detail from the Gospels. Pope Benedict XVI described a later tradition that Andrew was crucified at Patras in Greece and associated him with a diagonal cross.",
+      },
+      {
+        question: "When is Saint Andrew's feast?",
+        answer: "The Roman Catholic feast of Saint Andrew the Apostle is November 30.",
+      },
+    ],
+    related: [{ href: "/saints/andrew", label: "Saint Andrew's biography" }],
+  },
+  "seven-corporal-works-of-mercy-examples": {
+    title: "Seven Corporal Works of Mercy, with Examples",
+    excerpt: "The seven: feed the hungry, give drink to the thirsty, clothe the naked, shelter the homeless, visit the sick, visit the imprisoned, and bury the dead.",
+    faqs: [
+      {
+        question: "What are the seven corporal works of mercy?",
+        answer: "They are feeding the hungry, giving drink to the thirsty, clothing those who need clothing, sheltering people without a home, visiting the sick, visiting the imprisoned, and burying the dead.",
+      },
+      {
+        question: "How do corporal works differ from spiritual works?",
+        answer: "Corporal works respond to bodily needs; spiritual works include teaching, counsel, forgiveness, comfort, patience, and prayer.",
+      },
+      {
+        question: "Where does the list of seven come from?",
+        answer: "In Matthew 25:31–46, Jesus identifies himself with people experiencing hunger, thirst, exclusion, lack of clothing, sickness, and imprisonment. The traditional sevenfold list also includes burial of the dead. Tobit 1:16–18 describes Tobit's care for his people's dead.",
+      },
+    ],
+    related: [
+      { href: "/blog/seven-spiritual-works-of-mercy-practical-examples", label: "The seven spiritual works of mercy" },
+      { href: "/saints/vincent-de-paul", label: "Saint Vincent de Paul" },
+    ],
+  },
 };
 
 export const SEASONAL_GUIDES: BlogLink[] = [
@@ -129,6 +176,10 @@ export function applyBlogEditorial<T extends { slug: string; title: string; exce
 
 export function blogEditorialFaqs(slug: string): BlogFaq[] {
   return EDITORIAL[slug]?.faqs ?? [];
+}
+
+export function blogEditorialAnswer(slug: string): BlogAnswer | null {
+  return EDITORIAL[slug]?.answer ?? null;
 }
 
 export function blogEditorialRelated(slug: string): BlogLink[] {

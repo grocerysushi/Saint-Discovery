@@ -7,7 +7,7 @@ import { getSaintLearningGuide } from "@/lib/saint-learning-guides";
 import { getProfileUpdatedOn } from "@/lib/profile-updates";
 import { getSaintContribution } from "@/lib/saint-contributions";
 import { getDirectoryEvidenceNote, getDirectoryCorrections } from "@/lib/directory-editorial";
-import { absoluteUrl, siteConfig, serializeJsonLd } from "@/lib/seo";
+import { absoluteUrl, faqPageSchema, siteConfig, serializeJsonLd } from "@/lib/seo";
 import { getPatronLinksForSaint, getTopicBySlug, titleCaseLabel } from "@/lib/patronage";
 import { isTemplateV2 } from "@/lib/saint-devotions";
 import {
@@ -182,6 +182,14 @@ export default async function SaintPage({
                 acceptedAnswer: { "@type": "Answer", text: faq.answer },
               })),
             }),
+          }}
+        />
+      )}
+      {readerGuide?.faqPage && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(faqPageSchema(readerGuide.questions.map(({ question, answer }) => ({ question, answer })))),
           }}
         />
       )}

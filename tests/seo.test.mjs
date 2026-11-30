@@ -71,7 +71,8 @@ test('query-led saint snippets are specific without changing unrelated biographi
   const { getSaintReaderGuide } = loadTs('lib/saint-reader-guides.ts');
   const { getBiographyUpdatedOn } = loadTs('lib/directory-editorial.ts');
   const saints = await getAllSaints();
-  const targets = ['joachim', 'jadwiga-of-poland', 'gabriel-the-archangel', 'toribio-romo-gonz-lez', 'kizito', 'jude-thaddeus', 'peter', 'francis-of-assisi', 'charles-lwanga', 'pelagia', 'helena'];
+  const targets = ['joachim', 'jadwiga-of-poland', 'gabriel-the-archangel', 'toribio-romo-gonz-lez', 'kizito', 'jude-thaddeus', 'peter', 'francis-of-assisi', 'charles-lwanga', 'pelagia', 'helena', 'carlo-acutis'];
+  const reviewedOn = { 'carlo-acutis': '2026-11-30', 'gabriel-the-archangel': '2026-11-30' };
   for (const saint of saints) {
     const guide = getSaintReaderGuide(saint.slug);
     assert.equal(Boolean(guide), targets.includes(saint.slug), saint.slug);
@@ -80,7 +81,7 @@ test('query-led saint snippets are specific without changing unrelated biographi
     if (!guide) continue;
     assert.equal(summary.title, guide.title);
     assert.equal(summary.description, guide.description);
-    assert.equal(getBiographyUpdatedOn(saint.slug), '2026-10-22');
+    assert.equal(getBiographyUpdatedOn(saint.slug), reviewedOn[saint.slug] ?? '2026-10-22');
     assert.ok(guide.questions.every(question => question.sources.length > 0));
     for (const link of guide.related.filter(link => link.href.startsWith('/saints/'))) {
       assert.ok(saints.some(candidate => link.href === `/saints/${candidate.slug}`), link.href);
@@ -89,6 +90,11 @@ test('query-led saint snippets are specific without changing unrelated biographi
   assert.match(getSaintReaderGuide('joachim').introduction, /tradition/);
   assert.match(getSaintReaderGuide('kizito').introduction, /about 14/);
   assert.match(getSaintReaderGuide('gabriel-the-archangel').introduction, /not a human/);
+  assert.match(getSaintReaderGuide('gabriel-the-archangel').questions.at(-1).answer, /no birth date/);
+  assert.equal(getSaintReaderGuide('carlo-acutis').faqPage, true);
+  assert.match(getSaintReaderGuide('carlo-acutis').description, /September 7, 2025/);
+  assert.ok(getSaintReaderGuide('carlo-acutis').title.length <= 43);
+  assert.ok(getSaintReaderGuide('gabriel-the-archangel').title.length <= 43);
   assert.match(getSaintReaderGuide('jude-thaddeus').introduction, /October 28/);
   assert.match(getSaintReaderGuide('peter').questions[0].answer, /not.*date of birth/);
 });

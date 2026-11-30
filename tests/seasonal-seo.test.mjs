@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { loadTs } from './load-ts.mjs';
 
 const { headingAnchors } = loadTs('lib/blog-layout.ts');
-const { applyBlogEditorial, blogEditorialAfterHeading, blogEditorialFaqs, blogEditorialRelated, SEASONAL_GUIDES } = loadTs('lib/blog-editorial.ts');
+const { applyBlogEditorial, blogEditorialAfterHeading, blogEditorialAnswer, blogEditorialFaqs, blogEditorialRelated, SEASONAL_GUIDES } = loadTs('lib/blog-editorial.ts');
 const { faqPageSchema } = loadTs('lib/seo.ts');
 const { bodyText } = loadTs('lib/blog.ts');
 const { ALL_SOULS_FAQS, allSoulsContent, allSoulsPost } = loadTs('lib/all-souls-day.ts');
@@ -41,11 +41,12 @@ test('blog heading ids are slugified and the old article-section id remains an a
 });
 
 test('Advent titles, descriptions, and FAQ answers stay within a search snippet and match the schema', () => {
-  for (const slug of ['how-to-use-advent-wreath-catholic-guide', 'st-andrew-christmas-novena-how-to-pray']) {
+  for (const slug of ['how-to-use-advent-wreath-catholic-guide', 'st-andrew-christmas-novena-how-to-pray', 'saint-andrew-x-shaped-cross-meaning', 'seven-corporal-works-of-mercy-examples']) {
     const content = applyBlogEditorial({ slug, title: 'Old title', excerpt: 'Old excerpt' });
     assert.notEqual(content.title, 'Old title');
     assert.ok(content.title.length <= 60, content.title);
-    assert.ok(content.excerpt.length <= 160, `${content.excerpt.length}: ${content.excerpt}`);
+    const excerptLimit = slug === 'st-andrew-christmas-novena-how-to-pray' ? 160 : 155;
+    assert.ok(content.excerpt.length <= excerptLimit, `${content.excerpt.length}: ${content.excerpt}`);
     assert.ok(!content.excerpt.endsWith('…'));
     const faqs = blogEditorialFaqs(slug);
     assert.ok(faqs.length >= 3);
@@ -166,4 +167,40 @@ test('the shared article renderer emits the slug id, the legacy alias, and the A
   assert.match(html, /href="\/blog\/what-are-o-antiphons-advent-prayers"/);
   assert.match(html, /Where should the candles be placed on an Advent wreath\?/);
   assert.match(html, /The liturgical books do not assign a fixed place to each candle\./);
+  assert.match(html, /class="blog-answer"/);
+  assert.match(html, /purple the first week, purple the second, pink on the Third Sunday of Advent \(Gaudete Sunday\), and purple the fourth/);
+});
+
+test('the weekly snippet pages render the same FAQ text that the schema describes', () => {
+  const { ArticleView } = load('components/blog/BlogReader.tsx');
+  const slugs = ['how-to-use-advent-wreath-catholic-guide', 'saint-andrew-x-shaped-cross-meaning', 'seven-corporal-works-of-mercy-examples'];
+  for (const slug of slugs) {
+    const content = applyBlogEditorial({
+      slug, title: 'CMS title', excerpt: 'CMS excerpt', author: 'Saint Discovery', category: 'Living the seasons',
+      cover: '', coverAlt: '', coverCredit: '', ads: false,
+      body: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Lead paragraph.' }] }] },
+    });
+    const html = renderToStaticMarkup(React.createElement(ArticleView, { content })).replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'");
+    assert.ok(html.includes(content.title), content.title);
+    assert.ok(html.includes(content.excerpt), content.excerpt);
+    const faqs = blogEditorialFaqs(slug);
+    const schema = faqPageSchema(faqs);
+    assert.equal(JSON.parse(JSON.stringify(schema))['@type'], 'FAQPage');
+    for (const faq of faqs) {
+      assert.ok(html.includes(faq.question), faq.question);
+      assert.ok(html.includes(faq.answer), faq.answer);
+      const entity = schema.mainEntity.find(item => item.name === faq.question);
+      assert.equal(entity.acceptedAnswer['@type'], 'Answer');
+      assert.equal(entity.acceptedAnswer.text, faq.answer);
+    }
+    const answer = blogEditorialAnswer(slug);
+    if (answer) {
+      assert.ok(html.includes(answer.heading));
+      assert.ok(faqs.some(faq => faq.answer === answer.text));
+    }
+    for (const link of blogEditorialRelated(slug)) {
+      assert.match(link.href, /^\/(?:blog|saints)\/[a-z0-9-]+$/);
+      if (link.href.startsWith('/saints/')) assert.equal(isPublishedSaintSlug(link.href.slice('/saints/'.length)), true, link.href);
+    }
+  }
 });
