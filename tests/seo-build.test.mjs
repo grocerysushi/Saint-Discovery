@@ -121,7 +121,7 @@ test('life guides have indexable content, citations, sitemap entries, and recipr
 
 test('confirmation guide is discoverable and recommends only reviewed Catholic saints', async () => {
   const source = html('confirmation-saint-guide');
-  const { CONFIRMATION_PICKS } = loadTs('lib/confirmation-guide.ts');
+  const { CONFIRMATION_PICKS, CONFIRMATION_FAQS } = loadTs('lib/confirmation-guide.ts');
   assert.equal((source.match(/<h1\b/g) ?? []).length, 1);
   assert.ok(source.includes(`rel="canonical" href="${origin}/confirmation-saint-guide"`));
   assert.ok(read('.next/server/app/sitemap.xml.body').includes(`${origin}/confirmation-saint-guide`));
@@ -133,6 +133,45 @@ test('confirmation guide is discoverable and recommends only reviewed Catholic s
   }
   for (const id of ['choosing', 'explore-saints', 'my-shortlist', 'questions', 'guide-sources']) {
     assert.ok(source.includes(`id="${id}"`), id);
+  }
+  assert.match(decode(source), /How to pick a saint for Confirmation/);
+  const faq = jsonLd(source).flatMap(item => Array.isArray(item) ? item : item['@graph'] ?? [item]).find(item => item['@type'] === 'FAQPage');
+  assert.ok(faq, 'confirmation FAQPage');
+  for (const item of CONFIRMATION_FAQS) {
+    assert.ok(decode(source).includes(item.q), item.q);
+    assert.equal(faq.mainEntity.find(entry => entry.name === item.q)?.acceptedAnswer?.text, item.a);
+  }
+});
+
+test('the All Souls guide is static HTML with valid article, breadcrumb, and FAQ schema', () => {
+  const source = html('blog/what-is-all-souls-day');
+  const visible = decode(source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''));
+  assert.equal((source.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(visible, /Tuesday, November 2, 2027/);
+  assert.match(source, /rel="canonical" href="https:\/\/www\.saintdiscoveryquiz\.com\/blog\/what-is-all-souls-day"/);
+  assert.ok(!/noindex/.test(meta(source, 'robots')));
+  assert.match(source, /href="\/blog\/what-is-all-saints-day-2026"/);
+  assert.match(source, /href="\/saints\/odilo-of-cluny"/);
+  assert.match(source, /id="when-is-all-souls-day-in-2027"/);
+  assert.match(source, /id="article-section-/);
+  const data = jsonLd(source).flatMap(item => Array.isArray(item) ? item : item['@graph'] ?? [item]);
+  const article = data.find(item => item['@type'] === 'BlogPosting');
+  const faq = data.find(item => item['@type'] === 'FAQPage');
+  const crumbs = data.find(item => item['@type'] === 'BreadcrumbList');
+  assert.equal(article.headline, 'What Is All Souls\' Day? Tuesday, November 2, 2027');
+  assert.equal(article.url, 'https://www.saintdiscoveryquiz.com/blog/what-is-all-souls-day');
+  assert.equal(crumbs.itemListElement.at(-1).item, article.url);
+  assert.equal(faq.mainEntity.length, 3);
+  for (const question of faq.mainEntity) {
+    assert.equal(question['@type'], 'Question');
+    assert.equal(question.acceptedAnswer['@type'], 'Answer');
+    assert.ok(visible.includes(question.name), question.name);
+    assert.ok(visible.includes(question.acceptedAnswer.text), question.acceptedAnswer.text);
+  }
+  const targets = [...visible.matchAll(/href="(#[^"]+|\/[^"]*)"/g)].map(match => match[1]);
+  for (const target of targets) {
+    if (!target.startsWith('#')) continue;
+    assert.ok(source.includes(`id="${target.slice(1)}"`), target);
   }
 });
 

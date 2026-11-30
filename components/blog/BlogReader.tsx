@@ -7,9 +7,10 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 
-import { articleLayout } from "@/lib/blog-layout";
+import { articleLayout, headingAnchors } from "@/lib/blog-layout";
 import type { JSONContent } from "@tiptap/core";
-import { BLOG_CATEGORIES, readingTime, safeBlogUrl, type BlogContent } from "@/lib/blog";
+import { BLOG_CATEGORIES, readingTime, safeBlogUrl, slugify, type BlogContent } from "@/lib/blog";
+import { blogEditorialAfterHeading, blogEditorialFaqs, blogEditorialRelated, SEASONAL_GUIDES } from "@/lib/blog-editorial";
 import type { BlogSummary } from "@/lib/blog-public";
 import { blogBrowseUrl } from "@/lib/blog-seo";
 import { BLOG_IMAGE_SIZES, BLOG_IMAGE_STYLE } from "@/lib/blog-images";
@@ -23,7 +24,7 @@ export function BlogImage({ src, alt, className = "", priority = false, variant 
   if (!safeSrc || failedSource === src) return <div className={`blog-art-placeholder ${className}`} style={variant ? { position: "absolute", inset: 0, minHeight: 0 } : undefined} role={alt ? "img" : undefined} aria-hidden={alt ? undefined : true} aria-label={alt ? `Image unavailable: ${alt}` : undefined}><span aria-hidden>✦</span></div>;
   return <Image key={src} src={safeSrc} alt={alt} className={className} fill={!!variant} sizes={variant ? BLOG_IMAGE_SIZES[variant] : "100vw"} style={BLOG_IMAGE_STYLE} loading={loading} fetchPriority={fetchPriority} onError={() => setFailedSource(src)} />;
 }
-function renderNode(node: JSONContent, key: number, headingId?: string): ReactNode {
+function renderNode(node: JSONContent, key: number, anchor?: { id: string; legacyId: string }): ReactNode {
   const children = node.content?.map((n, i) => renderNode(n, i));
   if (node.type === "text") {
     let value: ReactNode = node.text ?? "";
@@ -39,7 +40,12 @@ function renderNode(node: JSONContent, key: number, headingId?: string): ReactNo
   }
   switch (node.type) {
     case "paragraph": return <p key={key}>{children || <br />}</p>;
-    case "heading": return node.attrs?.level === 3 ? <h3 id={headingId} key={key}>{children}</h3> : <h2 id={headingId} key={key}>{children}</h2>;
+    case "heading": {
+      const id = anchor?.id;
+      const legacy = anchor && anchor.legacyId !== id ? anchor.legacyId : undefined;
+      const Tag = node.attrs?.level === 3 ? "h3" : "h2";
+      return <Tag id={id} key={key}>{legacy ? <span id={legacy} className="heading-alias" aria-hidden="true" /> : null}{children}</Tag>;
+    }
     case "bulletList": return <ul key={key}>{children}</ul>;
     case "orderedList": return <ol key={key}>{children}</ol>;
     case "listItem": return <li key={key}>{children}</li>;
@@ -51,16 +57,39 @@ function renderNode(node: JSONContent, key: number, headingId?: string): ReactNo
     default: return <Fragment key={key}>{children}</Fragment>;
   }
 }
+function EditorialExtras({ slug }: { slug: string }) {
+  const faqs = blogEditorialFaqs(slug);
+  const related = blogEditorialRelated(slug);
+  const used = new Set<string>();
+  if (!faqs.length && !related.length) return null;
+  return <>
+    {faqs.length > 0 && <section className="blog-faq" aria-labelledby="article-questions"><h2 id="article-questions">Common questions</h2><div className="faq-list">{faqs.map(faq => {
+      const base = slugify(faq.question) || "question";
+      let id = base;
+      let n = 2;
+      while (used.has(id)) id = `${base}-${n++}`;
+      used.add(id);
+      return <details key={faq.question} id={id}><summary>{faq.question}</summary><p>{faq.answer}</p></details>;
+    })}</div></section>}
+    {related.length > 0 && <nav className="blog-related-links" aria-label="Related guides"><h2>Related guides</h2>{related.map(item => <Link prefetch={false} key={item.href} href={item.href}>{item.label} →</Link>)}</nav>}
+  </>;
+}
 export function ArticleView({ content, date, preview = false }: { content: BlogContent; date?: string | null; preview?: boolean }) {
   const nodes = content.body.content ?? [];
   const { leadIndex } = articleLayout(nodes);
-  const sections = nodes.flatMap((node, index) => node.type === "heading" && node.attrs?.level !== 3 ? [{ id: `article-section-${index}`, label: (node.content ?? []).map(n => n.text ?? "").join("") }] : []);
+  const anchors = headingAnchors(nodes);
+  const sections = [...anchors.values()].filter(anchor => anchor.level !== 3);
   return <div className="blog-article-wrap">
 
     <header className="blog-article-heading"><p className="eyebrow">{content.category} <span> / </span> The Saint Discovery Blog</p><h1>{content.title || "Your story starts here"}</h1><p className="blog-deck">{content.excerpt}</p><div className="blog-byline"><span className="blog-avatar" aria-hidden>✦</span><span>{content.author === "Saint Discovery" ? <Link prefetch={false} href="/about">Saint Discovery</Link> : content.author || "Author"}<small>{date ? new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "Draft preview"} · {readingTime(content.body)} min read</small></span></div></header>
     {leadIndex === 0 && <div className="blog-prose blog-lead">{renderNode(nodes[0], 0)}</div>}
     {content.cover && <figure className="blog-cover"><div className="blog-cover-frame"><BlogImage key={content.cover} src={content.cover} alt={content.coverAlt} variant="cover" priority /></div>{content.coverCredit && <figcaption>{content.coverCredit}</figcaption>}</figure>}
-    <div className="blog-reading-grid"><article className="blog-prose">{sections.length >= 3 && <details className="blog-contents"><summary>In this article</summary><nav aria-label="In this article"><ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>)}</ol></nav></details>}{nodes.map((node, i) => i === leadIndex ? null : <Fragment key={i}>{renderNode(node, i, `article-section-${i}`)}</Fragment>)}<div className="blog-endmark" aria-hidden>✦</div></article><aside className="blog-reading-aside">
+    <div className="blog-reading-grid"><article className="blog-prose">{sections.length >= 3 && <details className="blog-contents"><summary>In this article</summary><nav aria-label="In this article"><ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.text}</a></li>)}</ol></nav></details>}{nodes.map((node, i) => {
+        if (i === leadIndex) return null;
+        const anchor = anchors.get(i);
+        const note = anchor ? blogEditorialAfterHeading(content.slug, anchor.id) : null;
+        return <Fragment key={i}>{renderNode(node, i, anchor)}{note ? <p>{note.before}<Link prefetch={false} href={note.href}>{note.label}</Link>{note.after}</p> : null}</Fragment>;
+      })}<div className="blog-endmark" aria-hidden>✦</div></article><aside className="blog-reading-aside">
       <Card className="blog-related-note gap-0 text-[length:inherit] ring-0">
         <p className="eyebrow">A life worth knowing</p>
         <h2>Find a saint to walk with.</h2>
@@ -68,6 +97,7 @@ export function ArticleView({ content, date, preview = false }: { content: BlogC
         <Link prefetch={false} href="/resources">Explore the saints →</Link>
       </Card>
     </aside></div>
+    <EditorialExtras slug={content.slug} />
     {!preview && <aside className="blog-editorial-note" aria-label="About this publication"><p>Published by Saint Discovery, an independent Catholic learning project. Our research and writing use AI assistance; source links let you explore the references.</p><Link prefetch={false} href="/editorial-policy">Editorial approach &amp; corrections →</Link></aside>}
     {!preview && <div className="blog-back"><Link prefetch={false} href="/blog">← More from the blog</Link></div>}
   </div>;
@@ -103,6 +133,7 @@ export function BlogIndex({ posts, page, pages, total, category, search, startin
   return <main className="blog-public blog-with-desk site-width">
 
     {startingPoints.length > 0 ? <ReadingDesk points={startingPoints} /> : <header className="desk-results-heading"><p>The Saint Discovery Blog</p><h1>{search ? `Stories about “${search}”` : category || "Explore the stories"}</h1><p>Source-linked guides to saints, prayer, and everyday Catholic life.</p></header>}
+    {!search && !category && <nav className="blog-seasonal" aria-label="Seasonal guides"><h2>Seasonal guides</h2><ul>{SEASONAL_GUIDES.map(guide => <li key={guide.href}><Link prefetch={false} href={guide.href}>{guide.label}</Link></li>)}</ul></nav>}
     <div className="desk-archive-heading" id="story-archive"><h2>{search || category ? `${total} ${total === 1 ? "story" : "stories"} found` : "The story archive"}</h2><Link prefetch={false} href="/blog/feed.xml">Subscribe via RSS ↗</Link></div>
     <div className="blog-browse"><nav aria-label="Story categories">{["All stories", ...BLOG_CATEGORIES].map(c => <Link prefetch={false} key={c} href={blogBrowseUrl(1, c === "All stories" ? "" : c, search)} aria-current={(category || "All stories") === c ? "page" : undefined}>{c}</Link>)}</nav><form action="/blog" role="search">{category && <input type="hidden" name="category" value={category} />}
       <Input

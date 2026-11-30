@@ -24,6 +24,7 @@ export const REFLECTION_PROMPTS = [
 ];
 
 export const CONFIRMATION_FAQS = [
+  { q: "How do I pick a saint for Confirmation?", a: "Pick a saint whose life helps you follow Jesus, then confirm that choice with your sponsor and your parish. Read more than a short summary, choose one virtue you can practice this month, and ask whether your parish expects your baptismal name or a new one. The quiz can suggest someone to read about. It does not choose your Confirmation saint for you." },
   { q: "Do I have to choose a new name?", a: "Begin by asking your parish. The US Catholic Catechism for Adults recognizes the connection between Confirmation and using a name received at Baptism. You may already have a patron saint to learn about; follow your parish’s instructions about names and preparation." },
   { q: "How do I know which saint is right for me?", a: "Look for someone whose life helps you follow Jesus. That may be someone who shares your interests, or someone whose virtues challenge you to grow. Read beyond a short summary, pray, and talk through your choice with your sponsor. You do not need a perfect personality match." },
   { q: "Can I choose someone listed as Blessed?", a: "Ask your parish before settling on a name. Blessed and Saint are different titles in the Catholic Church. This guide and our directory focus on saints recognized in the Catholic Church. Inclusion here is a starting point for learning, not approval of a Confirmation name; follow your parish’s requirements." },

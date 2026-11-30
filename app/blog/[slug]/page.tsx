@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/blog/BlogReader";
 import RelatedArticles from "@/components/RelatedArticles";
 import { getPublishedBlogPost } from "@/lib/blog-public";
+import { applyBlogEditorial, blogEditorialFaqs } from "@/lib/blog-editorial";
 import { blogArticleSchema, blogBreadcrumbs, blogDescription, blogImageUrl } from "@/lib/blog-seo";
-import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { absoluteUrl, faqPageSchema, serializeJsonLd } from "@/lib/seo";
 // The editor invalidates published pages on save. Direct backend updates
 // refresh on the next request after an hour, without repeatedly rewriting stable articles.
 export const revalidate = 3600;
@@ -14,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedBlogPost((await params).slug);
   if (!post) notFound();
-  const content = post.published;
+  const content = applyBlogEditorial(post.published);
   const description = blogDescription(content);
   const image = blogImageUrl(content.cover);
   const url = absoluteUrl(`/blog/${content.slug}`);
@@ -27,9 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const post = await getPublishedBlogPost((await params).slug);
   if (!post) notFound();
-  const content = post.published;
+  const content = applyBlogEditorial(post.published);
+  const faqs = blogEditorialFaqs(content.slug);
+  const structuredData = [blogArticleSchema(content, post.publishedAt), blogBreadcrumbs(content.title, content.slug), ...(faqs.length ? [faqPageSchema(faqs)] : [])];
   return <main className="blog-public site-width">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd([blogArticleSchema(content, post.publishedAt), blogBreadcrumbs(content.title, content.slug)]) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
     <nav className="blog-breadcrumbs" aria-label="Breadcrumb">
       <ol role="list">
         <li><Link prefetch={false} href="/">Home</Link></li>

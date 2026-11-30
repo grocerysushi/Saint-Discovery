@@ -77,8 +77,8 @@ test('production blog HTML, pagination, metadata, feeds and privacy boundaries',
   assert.equal(missing.response.status, 404); assert.match(missing.html, /noindex/);
   const admin = await get('/admin/blog'); assert.match(admin.html, /noindex/);
   const filtered = await get('/blog?q=prayer'); assert.match(filtered.html, /noindex/);
-  const sitemap = await get('/blog/sitemap.xml'); assert.equal((sitemap.html.match(/<loc>/g) || []).length, 14); assert.doesNotMatch(sitemap.html, /private-draft/);
-  const feed = await get('/blog/feed.xml'); assert.match(feed.html, /reflection &amp; practical/); assert.equal((feed.html.match(/<item>/g) || []).length, 13);
+  const sitemap = await get('/blog/sitemap.xml'); assert.equal((sitemap.html.match(/<loc>/g) || []).length, 15); assert.match(sitemap.html, /\/blog\/what-is-all-souls-day</); assert.doesNotMatch(sitemap.html, /private-draft/);
+  const feed = await get('/blog/feed.xml'); assert.match(feed.html, /reflection &amp; practical/); assert.match(feed.html, /what-is-all-souls-day/); assert.equal((feed.html.match(/<item>/g) || []).length, 14);
   backend.state.failure = { status: 503, body: { code: 'BACKEND_FAILURE', message: 'Fixture outage' } };
   const failedPage = await get('/blog?page=999'); assert.equal(failedPage.response.status, 500);
   const failed = await get('/blog/sitemap.xml'); assert.equal(failed.response.status, 503);
