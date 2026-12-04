@@ -79,8 +79,9 @@ test('a new visitor starts GA4 automatically without writing an opt-in preferenc
   assert.equal(window['ga-disable-G-C75CMC27YN'], false);
   assert.equal(load('lib/analytics.ts', {}, {window}).track('quiz_complete'), true);
   assert.equal(storage.has('sd:privacy:v1'), false);
-  assert.equal(window.dataLayer[0][2].ad_storage, 'denied');
-  assert.equal(window.dataLayer[0][2].ad_user_data, 'denied');
+  assert.equal(window.dataLayer[0][2].analytics_storage, 'granted');
+  assert.equal(window.dataLayer[0][2].ad_storage, undefined);
+  assert.equal(window.dataLayer[0][2].ad_user_data, undefined);
 });
 
 const traceleafEnv = {
@@ -410,7 +411,7 @@ test('revocation blocks custom events even before a page reload', () => {
   assert.equal(analytics.track('test'), true);
   storage.set('sd:privacy:v1', JSON.stringify({version:1,analytics:false,classroom:false}));
   assert.equal(analytics.track('test'), false);
-  assert.equal(window.dataLayer[0][2].ad_personalization, 'denied');
+  assert.equal(window.dataLayer[2][2].allow_ad_personalization_signals, false);
   assert.equal(window.dataLayer[2][2].allow_google_signals, false);
 });
 

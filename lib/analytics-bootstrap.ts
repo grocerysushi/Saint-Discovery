@@ -90,7 +90,7 @@ export const ANALYTICS_BOOTSTRAP = `
     if (mode === 'internal') settings.traffic_type = 'internal';
     if (mode === 'developer') settings.debug_mode = true;
   } catch (_) {}
-  window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.gtag('consent', 'default', { analytics_storage: 'granted' });
   window.gtag('js', new Date());
   window.gtag('config', 'G-C75CMC27YN', settings);
   var script = document.createElement('script');

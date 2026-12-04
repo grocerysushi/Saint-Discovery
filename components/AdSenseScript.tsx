@@ -20,12 +20,21 @@ function canLoadAdSense() {
 }
 
 const serverSnapshot = () => false;
-const publicPath = /^(?:\/$|\/(?:about|blog|confirmation-saint-guide|editorial-policy|patron-saint-of|quiz|resources|saint-of-day|saints)(?:\/|$))/;
+const excludedPath = /^\/(?:admin|api|design-preview|confirm|unsubscribe)(?:\/|$)/i;
+
+export function isAdSenseEligiblePath(pathname: string): boolean {
+  if (!pathname) return false;
+  try {
+    return !excludedPath.test(decodeURIComponent(pathname));
+  } catch {
+    return false;
+  }
+}
 
 export default function AdSenseScript() {
   const pathname = usePathname();
   const allowed = useSyncExternalStore(subscribe, canLoadAdSense, serverSnapshot);
-  if (!allowed || !publicPath.test(pathname)) return null;
+  if (!allowed || !isAdSenseEligiblePath(pathname)) return null;
 
   return <Script
     id="google-adsense"
