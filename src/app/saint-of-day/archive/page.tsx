@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getAllSaints, getSaintBySlug } from "@/lib/saints";
+import { MONTHS, commemorationDays } from "@/lib/calendar";
+import { plateFor } from "@/lib/plate";
+import {
+  SHARE_FALLBACK_SAINT,
+  breadcrumbJsonLd,
+  collectionJsonLd,
+  serializeJsonLd,
+  socialMetadata,
+} from "@/lib/seo";
+
+const PATH = "/saint-of-day/archive";
+const TITLE = "Saint of the day archive";
+const DESCRIPTION =
+  "Every day of the year that carries a reviewed feast day in the Saint Discovery catalogue, with a link to the life it commemorates.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getSaintBySlug(SHARE_FALLBACK_SAINT);
+  const artwork = hero ? plateFor(hero) : null;
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    ...socialMetadata({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: PATH,
+      image: artwork?.src ?? null,
+      imageAlt: artwork?.alt ?? null,
+    }),
+  };
+}
+
+export default async function ArchivePage() {
+  const saints = await getAllSaints();
+  const days = commemorationDays(saints);
+  const months = MONTHS.map((name, index) => ({
+    name,
+    days: days.filter((day) => day.month === index),
+  })).filter((month) => month.days.length > 0);
+
+  return (
+    <main id="main" className="candle">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd([
+            collectionJsonLd({ name: TITLE, description: DESCRIPTION, path: PATH }),
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Saint of the day", path: "/saint-of-day" },
+              { name: TITLE, path: PATH },
+            ]),
+          ]),
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+        <nav aria-label="Breadcrumb" className="label text-ink-3">
+          <Link href="/" className="hover:text-gold">
+            Home
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <Link href="/saint-of-day" className="hover:text-gold">
+            Saint of the day
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span className="text-ink-2">Archive</span>
+        </nav>
+
+        <header className="mt-14">
+          <p className="label text-gold">The calendar</p>
+          <h1 className="display-xl mt-6">Every day, all year</h1>
+          <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
+            {days.length} days of the year carry a reviewed feast day in this catalogue. Choose a
+            date to read the life it commemorates.
+          </p>
+        </header>
+
+        <div className="mt-20 grid gap-x-14 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+          {months.map((month) => (
+            <section key={month.name}>
+              <h2 className="display-md text-gold">{month.name}</h2>
+              <ol className="mt-6 border-t rule">
+                {month.days.map((day) => (
+                  <li key={day.slug} className="border-b rule">
+                    {/* Prefetching is off: 309 day links would otherwise queue 309 route requests. */}
+                    <Link
+                      href={"/saint-of-day/" + day.slug}
+                      prefetch={false}
+                      className="group flex items-baseline gap-4 py-3"
+                    >
+                      <span className="label w-7 shrink-0 text-ink-3 transition-colors group-hover:text-gold">
+                        {day.day}
+                      </span>
+                      <span className="text-ink-2 transition-colors group-hover:text-ink">
+                        {day.saints[0].name}
+                      </span>
+                      {day.saints.length > 1 ? (
+                        <span className="label ml-auto shrink-0 text-gold">
+                          +{day.saints.length - 1}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}

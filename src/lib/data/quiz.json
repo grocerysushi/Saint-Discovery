@@ -1,0 +1,1002 @@
+{
+ "questions": [
+  {
+   "id": "q1",
+   "sort_order": 1,
+   "text": "When you have a free afternoon, you are most drawn to..."
+  },
+  {
+   "id": "q2",
+   "sort_order": 2,
+   "text": "When a difficult situation arises, what do you usually do first?"
+  },
+  {
+   "id": "q3",
+   "sort_order": 3,
+   "text": "Which quality do you most admire in others?"
+  },
+  {
+   "id": "q4",
+   "sort_order": 4,
+   "text": "Which approach to prayer appeals to you most?"
+  },
+  {
+   "id": "q5",
+   "sort_order": 5,
+   "text": "Which kind of change would you most like to help bring about?"
+  },
+  {
+   "id": "q6",
+   "sort_order": 6,
+   "text": "After a disagreement, what helps you move toward reconciliation?"
+  },
+  {
+   "id": "q7",
+   "sort_order": 7,
+   "text": "When you are going through a hard time, what helps you keep going?"
+  },
+  {
+   "id": "q8",
+   "sort_order": 8,
+   "text": "What do people most often appreciate about your support?"
+  },
+  {
+   "id": "q9",
+   "sort_order": 9,
+   "text": "Which of these Scripture excerpts speaks most to you?"
+  },
+  {
+   "id": "q10",
+   "sort_order": 10,
+   "text": "Which part of growing in faith matters most to you right now?"
+  },
+  {
+   "id": "q11",
+   "sort_order": 11,
+   "text": "Which biblical theme would you like to explore?"
+  },
+  {
+   "id": "q12",
+   "sort_order": 12,
+   "text": "A friend is going through a hard time. How would you usually offer support?"
+  },
+  {
+   "id": "q13",
+   "sort_order": 13,
+   "text": "A worthwhile project takes longer than expected. What helps you continue?"
+  },
+  {
+   "id": "q14",
+   "sort_order": 14,
+   "text": "When someone offers helpful criticism, how do you tend to respond?"
+  },
+  {
+   "id": "q15",
+   "sort_order": 15,
+   "text": "When you have a quiet moment, what helps you reflect?"
+  },
+  {
+   "id": "q16",
+   "sort_order": 16,
+   "text": "When you notice unfair treatment, how are you most likely to help?"
+  },
+  {
+   "id": "q17",
+   "sort_order": 17,
+   "text": "Which strength do you most often bring to a group?"
+  },
+  {
+   "id": "q18",
+   "sort_order": 18,
+   "text": "When you have questions about faith, what helps you take the next step?"
+  },
+  {
+   "id": "q19",
+   "sort_order": 19,
+   "text": "When working with others, which role feels most natural to you?"
+  },
+  {
+   "id": "q20",
+   "sort_order": 20,
+   "text": "What would you most like people to remember about you?"
+  }
+ ],
+ "options": [
+  {
+   "id": "q1-o0",
+   "question_id": "q1",
+   "label": "Reading about something that interests you",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q1-o1",
+   "question_id": "q1",
+   "label": "Helping someone with a practical need",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q1-o2",
+   "question_id": "q1",
+   "label": "Spending a quiet moment in nature or prayer",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q1-o3",
+   "question_id": "q1",
+   "label": "Sharing a meal with friends",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q2-o4",
+   "question_id": "q2",
+   "label": "Look for reliable information",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q2-o5",
+   "question_id": "q2",
+   "label": "Pause to pray before choosing a next step",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q2-o6",
+   "question_id": "q2",
+   "label": "Take a practical step despite uncertainty",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 1,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q2-o7",
+   "question_id": "q2",
+   "label": "Check who needs support",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q3-o8",
+   "question_id": "q3",
+   "label": "Wisdom and understanding",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q3-o9",
+   "question_id": "q3",
+   "label": "Generosity and care for others",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q3-o10",
+   "question_id": "q3",
+   "label": "Courage to do what is right",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q3-o11",
+   "question_id": "q3",
+   "label": "Joy that encourages others",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q4-o12",
+   "question_id": "q4",
+   "label": "Making time for quiet reflection",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q4-o13",
+   "question_id": "q4",
+   "label": "Bringing other people's needs to God",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q4-o14",
+   "question_id": "q4",
+   "label": "Speaking honestly to God about my day",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q4-o15",
+   "question_id": "q4",
+   "label": "Noticing God's presence in ordinary moments",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q5-o16",
+   "question_id": "q5",
+   "label": "Making sure people have food, shelter, and care",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q5-o17",
+   "question_id": "q5",
+   "label": "Helping people understand what is true",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q5-o18",
+   "question_id": "q5",
+   "label": "Helping people discover faith and wonder",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 1,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q5-o19",
+   "question_id": "q5",
+   "label": "Challenging unfair treatment",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q6-o20",
+   "question_id": "q6",
+   "label": "Taking time to reflect before responding",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 1,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q6-o21",
+   "question_id": "q6",
+   "label": "Listening to how the other person was affected",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q6-o22",
+   "question_id": "q6",
+   "label": "Working out where we misunderstood each other",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q6-o23",
+   "question_id": "q6",
+   "label": "Starting an honest conversation, even when it is difficult",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q7-o24",
+   "question_id": "q7",
+   "label": "Bringing what I cannot understand to God in prayer",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q7-o25",
+   "question_id": "q7",
+   "label": "Talking it through and seeking understanding",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q7-o26",
+   "question_id": "q7",
+   "label": "Taking one manageable step forward",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q7-o27",
+   "question_id": "q7",
+   "label": "Noticing small moments of hope",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q8-o28",
+   "question_id": "q8",
+   "label": "Thoughtful advice and perspective",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q8-o29",
+   "question_id": "q8",
+   "label": "A listening ear",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q8-o30",
+   "question_id": "q8",
+   "label": "Encouragement to take a difficult step",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q8-o31",
+   "question_id": "q8",
+   "label": "Warmth and good company",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q9-o32",
+   "question_id": "q9",
+   "label": "“Be still and know that I am God!”",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1,
+   "source": {
+    "label": "Psalm 46:11",
+    "url": "https://bible.usccb.org/bible/psalms/46"
+   }
+  },
+  {
+   "id": "q9-o33",
+   "question_id": "q9",
+   "label": "“You shall love your neighbor as yourself.”",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0,
+   "source": {
+    "label": "Matthew 22:39",
+    "url": "https://bible.usccb.org/bible/matthew/22"
+   }
+  },
+  {
+   "id": "q9-o34",
+   "question_id": "q9",
+   "label": "“the truth will set you free.”",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0,
+   "source": {
+    "label": "John 8:32",
+    "url": "https://bible.usccb.org/bible/john/8"
+   }
+  },
+  {
+   "id": "q9-o35",
+   "question_id": "q9",
+   "label": "“Rejoice in the Lord always.”",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 1,
+   "source": {
+    "label": "Philippians 4:4",
+    "url": "https://bible.usccb.org/bible/philippians/4"
+   }
+  },
+  {
+   "id": "q10-o36",
+   "question_id": "q10",
+   "label": "Deepening my relationship with God",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q10-o37",
+   "question_id": "q10",
+   "label": "Learning to serve others with care",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q10-o38",
+   "question_id": "q10",
+   "label": "Finding courage to live my beliefs",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 1,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q10-o39",
+   "question_id": "q10",
+   "label": "Sharing hope and joy with others",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q11-o40",
+   "question_id": "q11",
+   "label": "Honest prayers that bring hopes and worries to God",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q11-o41",
+   "question_id": "q11",
+   "label": "Stories of Jesus caring for people",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q11-o42",
+   "question_id": "q11",
+   "label": "Teaching that helps me understand faith",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q11-o43",
+   "question_id": "q11",
+   "label": "Images that invite wonder about God's promises",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 1,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q12-o44",
+   "question_id": "q12",
+   "label": "Listen carefully and ask what support they need",
+   "trait_contemplative": 3,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q12-o45",
+   "question_id": "q12",
+   "label": "Offer help with a practical task",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q12-o46",
+   "question_id": "q12",
+   "label": "Help them consider their options",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q12-o47",
+   "question_id": "q12",
+   "label": "Offer encouragement and stay in touch",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q13-o48",
+   "question_id": "q13",
+   "label": "Keeping a steady commitment through setbacks",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q13-o49",
+   "question_id": "q13",
+   "label": "Learning from what has not worked",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q13-o50",
+   "question_id": "q13",
+   "label": "Remembering the people it will help",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q13-o51",
+   "question_id": "q13",
+   "label": "Celebrating small signs of progress",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q14-o52",
+   "question_id": "q14",
+   "label": "Reflect on it before deciding what to change",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 1,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q14-o53",
+   "question_id": "q14",
+   "label": "Consider how my actions affect others",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q14-o54",
+   "question_id": "q14",
+   "label": "Ask questions so I can understand the feedback",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q14-o55",
+   "question_id": "q14",
+   "label": "Try a different approach, even if it feels unfamiliar",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q15-o56",
+   "question_id": "q15",
+   "label": "Sitting quietly and noticing what is on my heart",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q15-o57",
+   "question_id": "q15",
+   "label": "Noticing beauty that turns my thoughts toward God",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q15-o58",
+   "question_id": "q15",
+   "label": "Reading something that gives me a new perspective",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q15-o59",
+   "question_id": "q15",
+   "label": "Remembering moments of gratitude",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q16-o60",
+   "question_id": "q16",
+   "label": "Pray for those involved while considering how to respond",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q16-o61",
+   "question_id": "q16",
+   "label": "Support the person being affected",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q16-o62",
+   "question_id": "q16",
+   "label": "Help others understand what is happening",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q16-o63",
+   "question_id": "q16",
+   "label": "Speak up and encourage a fair response",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q17-o64",
+   "question_id": "q17",
+   "label": "Making space to listen before we act",
+   "trait_contemplative": 3,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q17-o65",
+   "question_id": "q17",
+   "label": "Noticing who needs support",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q17-o66",
+   "question_id": "q17",
+   "label": "Asking questions that clarify the task",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q17-o67",
+   "question_id": "q17",
+   "label": "Encouraging others when energy is low",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q18-o68",
+   "question_id": "q18",
+   "label": "Praying honestly, even without a clear answer",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 3
+  },
+  {
+   "id": "q18-o69",
+   "question_id": "q18",
+   "label": "Putting what I do understand into practice through kindness",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q18-o70",
+   "question_id": "q18",
+   "label": "Reading and discussing my questions with someone knowledgeable",
+   "trait_contemplative": 1,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q18-o71",
+   "question_id": "q18",
+   "label": "Continuing a small commitment while I seek understanding",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q19-o72",
+   "question_id": "q19",
+   "label": "Helping the group take the first step",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q19-o73",
+   "question_id": "q19",
+   "label": "Making sure everyone has the support they need",
+   "trait_contemplative": 1,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q19-o74",
+   "question_id": "q19",
+   "label": "Researching and planning the details",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q19-o75",
+   "question_id": "q19",
+   "label": "Keeping people connected and encouraged",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 3,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q20-o76",
+   "question_id": "q20",
+   "label": "That I made time to listen and pray",
+   "trait_contemplative": 3,
+   "trait_charitable": 0,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 0,
+   "trait_mystical": 1
+  },
+  {
+   "id": "q20-o77",
+   "question_id": "q20",
+   "label": "That I cared for people who needed support",
+   "trait_contemplative": 0,
+   "trait_charitable": 3,
+   "trait_intellectual": 0,
+   "trait_courageous": 0,
+   "trait_joyful": 1,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q20-o78",
+   "question_id": "q20",
+   "label": "That I kept learning and shared what I understood",
+   "trait_contemplative": 0,
+   "trait_charitable": 0,
+   "trait_intellectual": 3,
+   "trait_courageous": 1,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  },
+  {
+   "id": "q20-o79",
+   "question_id": "q20",
+   "label": "That I tried to do what was right when it was difficult",
+   "trait_contemplative": 0,
+   "trait_charitable": 1,
+   "trait_intellectual": 0,
+   "trait_courageous": 3,
+   "trait_joyful": 0,
+   "trait_mystical": 0
+  }
+ ]
+}
