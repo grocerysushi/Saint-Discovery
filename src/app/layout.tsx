@@ -19,6 +19,14 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Versioned filenames so browsers refetch instead of serving a cached icon.
+  icons: {
+    icon: [
+      { url: "/icons/saint-discovery-v3-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/saint-discovery-v3-256.png", sizes: "256x256", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/saint-discovery-v3-180.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
