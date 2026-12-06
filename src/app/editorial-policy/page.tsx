@@ -305,6 +305,18 @@ export default function EditorialPolicy() {
                 identify the recorded content revision, not a guarantee that every claim is beyond
                 dispute.
               </p>
+              <p>
+                Our{" "}
+                <Link
+                  href="/editorial-policy/feast-calendars"
+                  prefetch={false}
+                  className="text-gold underline underline-offset-4"
+                >
+                  guide to feast calendars
+                </Link>{" "}
+                explains why a saint’s recurring date, local observance, and liturgical rank can
+                differ.
+              </p>
             </div>
           </section>
 

@@ -68,6 +68,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    // Dated by the guide's own source comparison, not by this build.
+    {
+      url: absoluteUrl("/editorial-policy/feast-calendars"),
+      lastModified: new Date("2026-10-03"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     { url: absoluteUrl("/privacy"), lastModified: CONTENT_UPDATED, changeFrequency: "yearly", priority: 0.4 },
   ];
 
