@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PrivacyChoices } from "@/components/PrivacyChoices";
 import { SITE_NAME } from "@/lib/seo";
 
 const SITE_LINKS = [
@@ -32,6 +33,7 @@ export function SiteFooter() {
                 {link.label}
               </Link>
             ))}
+            <PrivacyChoices />
           </nav>
         </div>
 

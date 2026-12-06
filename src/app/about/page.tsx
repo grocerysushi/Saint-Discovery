@@ -8,8 +8,6 @@ const TITLE = "About Saint Discovery";
 const DESCRIPTION =
   "Learn about Saint Discovery, a free Catholic saint quiz and source-linked directory of saint biographies, feast days, and patronages.";
 
-// Pages outside this build stay on the live site.
-const LIVE = "https://www.saintdiscoveryquiz.com";
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
 
 export const metadata: Metadata = {
@@ -116,11 +114,7 @@ export default async function AboutPage() {
                 >
                   teacher resources
                 </Link>{" "}
-                include a printable reflection worksheet and lesson guide. The{" "}
-                <a href={LIVE + "/blog"} className="text-gold underline underline-offset-4">
-                  blog <span aria-hidden="true">↗</span>
-                </a>{" "}
-                connects Catholic teaching and saint stories with practical questions.
+                include a printable reflection worksheet and lesson guide.
               </p>
               <p>
                 Saint Discovery is an independent project, not an official Church publication. AI
@@ -132,8 +126,9 @@ export default async function AboutPage() {
                 >
                   editorial approach
                 </Link>{" "}
-                for how we use sources, describe uncertainty, and accept corrections. The site is
-                ad-free. The quiz and learning resources remain free to use.
+                for how we use sources, describe uncertainty, and accept corrections. The site
+                loads Google AdSense, which may show advertising. The quiz and learning resources
+                remain free to use.
               </p>
             </div>
           </section>

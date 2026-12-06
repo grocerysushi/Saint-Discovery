@@ -7,9 +7,6 @@ const TITLE = "Editorial approach & corrections";
 const DESCRIPTION =
   "How Saint Discovery prepares biographies, uses sources and AI assistance, distinguishes history from tradition, and handles corrections.";
 
-// Pages outside this build stay on the live site.
-const LIVE = "https://www.saintdiscoveryquiz.com";
-
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -25,7 +22,7 @@ const SECTIONS = [
   { id: "reflection", title: "Reflection, prayers, and the quiz" },
   { id: "artwork", title: "Artwork and attribution" },
   { id: "corrections", title: "Corrections and updates" },
-  { id: "free-access", title: "Free access, without ads" },
+  { id: "free-access", title: "Free access" },
 ];
 
 export default function EditorialPolicy() {
@@ -93,15 +90,10 @@ export default function EditorialPolicy() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 Content credited to Saint Discovery is published under the site’s name. AI tools
-                assist with research, drafting, and editing, including biography revisions. The
-                articles on our{" "}
-                <a href={LIVE + "/blog"} className="text-gold underline underline-offset-4">
-                  blog <span aria-hidden="true">↗</span>
-                </a>
-                , published on the live site, follow the same approach. A source link or a
-                “source-reviewed” label is not a claim of independent human fact-checking,
-                theological review, or ecclesiastical approval. We do not claim those reviews where
-                they have not taken place.
+                assist with research, drafting, and editing, including biography revisions. A
+                source link or a “source-reviewed” label is not a claim of independent human
+                fact-checking, theological review, or ecclesiastical approval. We do not claim
+                those reviews where they have not taken place.
               </p>
             </div>
           </section>
@@ -309,44 +301,20 @@ export default function EditorialPolicy() {
                   hello@saintdiscoveryquiz.com
                 </a>
                 . Include the page URL, the passage you are questioning, and a reliable source or
-                explanation. This helps us investigate the specific claim. Publication dates
-                identify when a blog article first appeared; biography review dates identify the
-                recorded content revision, not a guarantee that every claim is beyond dispute.
-              </p>
-              <p>
-                The{" "}
-                <a
-                  href={LIVE + "/editorial-policy/corrections"}
-                  className="text-gold underline underline-offset-4"
-                >
-                  directory corrections log <span aria-hidden="true">↗</span>
-                </a>{" "}
-                records substantive corrections and clarifications from October 3, 2026, with the
-                previous presentation, the change, and how it was checked. It distinguishes a
-                factual or technical correction from an explanation added to an already careful
-                account. Reports under investigation are not presented as completed corrections.
-              </p>
-              <p>
-                Our{" "}
-                <a
-                  href={LIVE + "/editorial-policy/feast-calendars"}
-                  className="text-gold underline underline-offset-4"
-                >
-                  guide to feast calendars <span aria-hidden="true">↗</span>
-                </a>{" "}
-                explains why a saint’s recurring date, local observance, and liturgical rank can
-                differ.
+                explanation. This helps us investigate the specific claim. Biography review dates
+                identify the recorded content revision, not a guarantee that every claim is beyond
+                dispute.
               </p>
             </div>
           </section>
 
           <section id="free-access" className="mt-16 scroll-mt-24 border-t rule pt-10">
             <p className="label text-gold">What does it cost?</p>
-            <h2 className="display-lg mt-4">Free access, without ads</h2>
+            <h2 className="display-lg mt-4">Free access</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                The quiz, biographies, and learning resources are free to use. Saint Discovery does
-                not display advertisements or load advertising networks. See our{" "}
+                The quiz, biographies, and learning resources are free to use. Saint Discovery
+                loads Google AdSense, which may show advertising on public pages. See our{" "}
                 <Link
                   href="/privacy"
                   prefetch={false}
@@ -354,7 +322,7 @@ export default function EditorialPolicy() {
                 >
                   privacy policy
                 </Link>{" "}
-                for information about data and service providers.
+                for information about data, service providers, and how to turn analytics off.
               </p>
             </div>
           </section>

@@ -5,12 +5,10 @@ import { breadcrumbJsonLd, serializeJsonLd, socialMetadata } from "@/lib/seo";
 const PATH = "/privacy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "How this build of Saint Discovery handles data: quiz progress kept in your browser tab, no analytics, no cookies, and no email collection.";
+  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics and Google AdSense on the production site unless you turn analytics off, and no email collection.";
 
-// Pages outside this build stay on the live site.
-const LIVE = "https://www.saintdiscoveryquiz.com";
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
-const EFFECTIVE_DATE = "December 5, 2026";
+const EFFECTIVE_DATE = "December 6, 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,7 +20,8 @@ const SECTIONS = [
   { id: "short-version", title: "The short version" },
   { id: "browser", title: "What stays in your browser" },
   { id: "servers", title: "What our servers receive" },
-  { id: "cookies", title: "Cookies and analytics" },
+  { id: "cookies", title: "Cookies, analytics and advertising" },
+  { id: "choices", title: "Your choices" },
   { id: "third-parties", title: "Third-party requests" },
   { id: "elsewhere", title: "The rest of Saint Discovery" },
   { id: "children", title: "Children" },
@@ -88,10 +87,12 @@ export default function PrivacyPage() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 Saint Discovery is a free Catholic saint quiz and directory. You can take the quiz
-                and read every page without creating an account or giving us your name. This build
-                collects no email addresses, runs no analytics, sets no cookies of its own, and
-                loads no advertising. Your quiz progress and result stay in the browser tab where
-                you took the quiz and are never sent to a server.
+                and read every page without creating an account or giving us your name. This site
+                collects no email addresses. On the production site it loads Google Analytics and
+                Google AdSense unless you turn analytics off, your browser sends Do Not Track or
+                Global Privacy Control, or you are looking at a local preview. Your quiz progress
+                and result stay in the browser tab where you took the quiz and are never sent to a
+                server.
               </p>
             </div>
           </section>
@@ -120,6 +121,11 @@ export default function PrivacyPage() {
                 progress and results are kept in memory while the page stays open and may be lost on
                 refresh. You can also delete them yourself by clearing this site’s data in your
                 browser settings.
+              </p>
+              <p>
+                If you change your privacy choice, this site stores that choice in this browser’s
+                local storage so it can remember your decision. The choice stays on your device, is
+                never sent to a server, and is removed when you clear this site’s data.
               </p>
             </div>
           </section>
@@ -155,16 +161,45 @@ export default function PrivacyPage() {
 
           <section id="cookies" className="mt-16 scroll-mt-24 border-t rule pt-10">
             <p className="label text-gold">Are you tracked?</p>
-            <h2 className="display-lg mt-4">Cookies and analytics</h2>
+            <h2 className="display-lg mt-4">Cookies, analytics and advertising</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                This build sets no cookies of its own and loads no analytics, tag manager, or
-                advertising script. Nothing measures which pages you read, which saints you look
-                up, or whether you finish the quiz.
+                This site sets no cookies of its own. On the production site, at
+                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it loads two Google scripts
+                unless you have turned analytics off or your browser sends Do Not Track or Global
+                Privacy Control.
               </p>
               <p>
-                Because there is nothing to track, there is also nothing to opt out of, so this site
-                shows no cookie banner and offers no privacy settings control.
+                Google Analytics measures which pages are read and how visits unfold. It uses
+                cookies and browser identifiers. Google Signals is off, and advertising
+                personalisation signals are off.
+              </p>
+              <p>
+                Google AdSense loads on public pages under the same choice and may use cookies to
+                serve and measure advertising. This site publishes an ads.txt file that declares
+                its publisher ID.
+              </p>
+              <p>
+                Local previews and any other hostname are never tracked, and no Google script is
+                loaded there.
+              </p>
+            </div>
+          </section>
+
+          <section id="choices" className="mt-16 scroll-mt-24 border-t rule pt-10">
+            <p className="label text-gold">What can I change?</p>
+            <h2 className="display-lg mt-4">Your choices</h2>
+            <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
+              <p>
+                The footer of every page has a Privacy &amp; cookie choices control. From there you
+                can turn analytics off or turn it back on. Turning analytics off also stops the
+                advertising script from loading and deletes the Google Analytics cookies this site
+                can reach.
+              </p>
+              <p>
+                Your choice is remembered in this browser and stays in effect until you change it
+                or clear this site’s data. Do Not Track and Global Privacy Control take priority
+                over a saved choice to allow analytics.
               </p>
             </div>
           </section>
@@ -175,9 +210,14 @@ export default function PrivacyPage() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 Artwork and fonts are served from this site, so reading a biography does not send a
-                request to an image host, a font service, or any other third party. Links in a
-                biography’s source list lead to the organisations that published those sources, and
-                following one is your choice.
+                request to an image host or a font service. Links in a biography’s source list lead
+                to the organisations that published those sources, and following one is your choice.
+              </p>
+              <p>
+                When analytics and advertising are on, your browser also sends requests to Google:
+                the tag from googletagmanager.com, the advertising script from googlesyndication.com,
+                and measurement and advertising requests to Google’s own domains. When analytics is
+                off, none of those requests are made.
               </p>
               <p>
                 The App Store link on the home page leads to Apple, which handles that page under
@@ -191,19 +231,15 @@ export default function PrivacyPage() {
             <h2 className="display-lg mt-4">The rest of Saint Discovery</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                This policy covers the pages in this build. Other parts of Saint Discovery run on
-                the live site and have their own practices, including optional email delivery of a
-                quiz result, usage analytics, and the blog. Read the{" "}
-                <a href={LIVE + "/privacy"} className="text-gold underline underline-offset-4">
-                  live privacy policy <span aria-hidden="true">↗</span>
-                </a>{" "}
-                for those.
-              </p>
-              <p>
-                The Saint Discovery iPhone app is a separate product with its own{" "}
-                <a href={LIVE + "/app-privacy"} className="text-gold underline underline-offset-4">
-                  app privacy policy <span aria-hidden="true">↗</span>
-                </a>
+                This policy covers every page on this site. The Saint Discovery iPhone app is a
+                separate product with its own{" "}
+                <Link
+                  href="/app-privacy"
+                  prefetch={false}
+                  className="text-gold underline underline-offset-4"
+                >
+                  privacy policy
+                </Link>
                 . Using the website does not install or involve the app.
               </p>
             </div>
@@ -214,10 +250,12 @@ export default function PrivacyPage() {
             <h2 className="display-lg mt-4">Children</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                Our Confirmation and classroom resources may be used with young people. This build
-                asks for no name, no email address, and no account, and it collects no analytics,
-                so a student using it does not hand us personal information. Printed worksheets
-                require no signup and do not send written answers to us.
+                Our Confirmation and classroom resources may be used with young people. This site
+                asks for no name, no email address, and no account, so a student using it does not
+                hand us personal information. Analytics and advertising are off for any browser that
+                sends Do Not Track or Global Privacy Control, and a teacher can turn analytics off
+                for a shared device from the footer control. Printed worksheets require no signup
+                and do not send written answers to us.
               </p>
               <p>
                 Adults should still supervise use and keep children’s personal reflections offline.
@@ -238,7 +276,7 @@ export default function PrivacyPage() {
             <h2 className="display-lg mt-4">Changes to this policy</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                If we change how this build handles personal information, we will update this page
+                If we change how this site handles personal information, we will update this page
                 and its effective date.
               </p>
             </div>
