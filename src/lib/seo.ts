@@ -102,6 +102,8 @@ export function articleJsonLd(input: {
   image?: string | null;
   dateModified?: string | null;
   about?: string | null;
+  aboutType?: "Person" | "Thing";
+  citations?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -112,7 +114,8 @@ export function articleJsonLd(input: {
     mainEntityOfPage: absoluteUrl(input.path),
     ...(input.image ? { image: [absoluteUrl(input.image)] } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
-    ...(input.about ? { about: { "@type": "Person", name: input.about } } : {}),
+    ...(input.about ? { about: { "@type": input.aboutType ?? "Person", name: input.about } } : {}),
+    ...(input.citations?.length ? { citation: input.citations } : {}),
     author: publisher(),
     publisher: publisher(),
     isPartOf: siteRef(),

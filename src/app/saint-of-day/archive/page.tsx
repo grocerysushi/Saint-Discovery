@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllSaints, getSaintBySlug } from "@/lib/saints";
 import { MONTHS, commemorationDays } from "@/lib/calendar";
+import { fixedSolemnityForDay } from "@/lib/daily-solemnities";
 import { plateFor } from "@/lib/plate";
 import {
   SHARE_FALLBACK_SAINT,
@@ -14,7 +15,7 @@ import {
 const PATH = "/saint-of-day/archive";
 const TITLE = "Saint of the day archive";
 const DESCRIPTION =
-  "Every day of the year that carries a reviewed feast day in the Saint Discovery catalogue, with a link to the life it commemorates.";
+  "Every day of the year that carries a reviewed feast day or major solemnity in the Saint Discovery catalogue, with a link to the life or mystery it commemorates.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getSaintBySlug(SHARE_FALLBACK_SAINT);
@@ -72,9 +73,18 @@ export default async function ArchivePage() {
         <header className="mt-14">
           <p className="label text-gold">The calendar</p>
           <h1 className="display-xl mt-6">Every day, all year</h1>
-          <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
-            {days.length} days of the year carry a reviewed feast day in this catalogue. Choose a
-            date to read the life it commemorates.
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
+            {days.length} days of the year carry a reviewed feast day in this catalogue. On the ten
+            major Catholic solemnities (including movable U.S. Sundays), the solemnity takes the
+            place of the Saint of the Day.
+          </p>
+          <p className="mt-6">
+            <Link
+              href="/holy-days"
+              className="label inline-block border border-gold/50 px-6 py-3 text-gold transition-colors hover:bg-gold hover:text-night"
+            >
+              See all 10 Holy Days &amp; Solemnities →
+            </Link>
           </p>
         </header>
 
@@ -83,28 +93,33 @@ export default async function ArchivePage() {
             <section key={month.name}>
               <h2 className="display-md text-gold">{month.name}</h2>
               <ol className="mt-6 border-t rule">
-                {month.days.map((day) => (
-                  <li key={day.slug} className="border-b rule">
-                    {/* Prefetching is off: 309 day links would otherwise queue 309 route requests. */}
-                    <Link
-                      href={"/saint-of-day/" + day.slug}
-                      prefetch={false}
-                      className="group flex items-baseline gap-4 py-3"
-                    >
-                      <span className="label w-7 shrink-0 text-ink-3 transition-colors group-hover:text-gold">
-                        {day.day}
-                      </span>
-                      <span className="text-ink-2 transition-colors group-hover:text-ink">
-                        {day.saints[0].name}
-                      </span>
-                      {day.saints.length > 1 ? (
-                        <span className="label ml-auto shrink-0 text-gold">
-                          +{day.saints.length - 1}
+                {month.days.map((day) => {
+                  const solemnity = fixedSolemnityForDay(day.month, day.day);
+                  return (
+                    <li key={day.slug} className="border-b rule">
+                      {/* Prefetching is off: 309 day links would otherwise queue 309 route requests. */}
+                      <Link
+                        href={"/saint-of-day/" + day.slug}
+                        prefetch={false}
+                        className="group flex items-baseline gap-4 py-3"
+                      >
+                        <span className="label w-7 shrink-0 text-ink-3 transition-colors group-hover:text-gold">
+                          {day.day}
                         </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                ))}
+                        <span className="text-ink-2 transition-colors group-hover:text-ink">
+                          {solemnity ? solemnity.shortTitle : day.saints[0].name}
+                        </span>
+                        {solemnity ? (
+                          <span className="label ml-auto shrink-0 text-gold">Solemnity</span>
+                        ) : day.saints.length > 1 ? (
+                          <span className="label ml-auto shrink-0 text-gold">
+                            +{day.saints.length - 1}
+                          </span>
+                        ) : null}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ol>
             </section>
           ))}

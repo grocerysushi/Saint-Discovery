@@ -25,6 +25,9 @@ export function SiteFooter() {
             <Link href="/saint-of-day" className="label text-ink-2 hover:text-gold">
               Saint of the day
             </Link>
+            <Link href="/holy-days" className="label text-ink-2 hover:text-gold">
+              Holy days
+            </Link>
             <Link href="/quiz" className="label text-ink-2 hover:text-gold">
               Take the quiz
             </Link>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAllSaints, getSaintBySlug } from "@/lib/saints";
 import { plateFor } from "@/lib/plate";
 import { commemorationFor, formatDay } from "@/lib/calendar";
+import { solemnityForCivilDate, solemnityPlate } from "@/lib/daily-solemnities";
 import { Bleed } from "@/components/Plate";
 import { CandleLightLazy } from "@/components/CandleLightLazy";
 import HomeAppPromotion from "@/components/HomeAppPromotion";
@@ -39,7 +40,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const saints = await getAllSaints();
   const now = new Date();
-  const today = commemorationFor(saints, now.getMonth(), now.getDate());
+  const todaySolemnity = solemnityForCivilDate(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+  );
+  const today = todaySolemnity ? null : commemorationFor(saints, now.getMonth(), now.getDate());
   const hero = await getSaintBySlug(HERO);
 
   // Two plates can only share a transition name if they show different saints.
@@ -91,8 +97,57 @@ export default async function HomePage() {
       {/* The iPhone app, with the phone floating rather than sitting still. */}
       <HomeAppPromotion />
 
-      {/* Saint of the day: the date set as a monument behind the name. */}
-      {today ? (
+      {/* Today's solemnity (replaces Saint of the day on the days the 10 solemnities occur). */}
+      {todaySolemnity ? (
+        <section className="reveal border-t rule bg-night-2">
+          <div className="grid lg:grid-cols-12">
+            <div className="px-5 py-20 sm:px-8 lg:col-span-6 lg:py-32 lg:pr-16">
+              <p className="label text-gold">
+                Solemnity · {formatDay(now.getMonth(), now.getDate())}
+              </p>
+              <div className="relative mt-10">
+                <p aria-hidden="true" className="display-numeral select-none text-ink/8">
+                  {String(now.getDate()).padStart(2, "0")}
+                </p>
+                <h2 className="display-xl relative -mt-8 sm:-mt-14">{todaySolemnity.title}</h2>
+              </div>
+              <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
+                {todaySolemnity.summary}
+              </p>
+              <p className="label mt-4 text-ink-3">U.S. status · {todaySolemnity.usStatus}</p>
+              <div className="mt-10 flex flex-wrap items-center gap-6">
+                <Link
+                  href={"/holy-days/" + todaySolemnity.slug}
+                  className="label border border-ink/40 px-6 py-4 text-ink transition-colors hover:bg-ink hover:text-night"
+                >
+                  Read about this solemnity →
+                </Link>
+                <Link
+                  href="/holy-days"
+                  className="label text-ink-3 underline underline-offset-4 hover:text-gold"
+                >
+                  All 10 holy days
+                </Link>
+                <Link
+                  href="/saint-of-day/archive"
+                  className="label text-ink-3 underline underline-offset-4 hover:text-gold"
+                >
+                  Browse the calendar
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <Bleed
+                artwork={solemnityPlate(todaySolemnity)}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                veil="soft"
+                className="h-full min-h-[70vh]"
+              />
+            </div>
+          </div>
+        </section>
+      ) : today ? (
         <section className="reveal border-t rule bg-night-2">
           <div className="grid lg:grid-cols-12">
             <div className="px-5 py-20 sm:px-8 lg:col-span-6 lg:py-32 lg:pr-16">

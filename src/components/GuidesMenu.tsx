@@ -7,6 +7,11 @@ import { useEffect, useId, useRef, useState } from "react";
 // The three guides the live site hangs off the header, wording unchanged.
 const GUIDES = [
   {
+    href: "/holy-days",
+    label: "Holy days & solemnities",
+    description: "The 10 universal holy days, 2026–2027 U.S. dates and obligation rules.",
+  },
+  {
     href: "/resources/reading",
     label: "Guided reading",
     description: "Compare two lives and explore their sources.",
