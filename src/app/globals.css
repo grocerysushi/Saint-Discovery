@@ -290,6 +290,42 @@
   }
 }
 
+/* December-only homepage Christmas tree slot: never clips off the left edge,
+   and on wide desktops sits neatly in the dark margin beside the hero headline. */
+.december-tree-slot {
+  left: 0.75rem;
+  width: 220px;
+  justify-content: center;
+  opacity: 0.48;
+}
+
+@media (min-width: 640px) {
+  .december-tree-slot {
+    left: 1rem;
+    width: 260px;
+    opacity: 0.62;
+  }
+}
+
+@media (min-width: 1024px) {
+  .december-tree-slot {
+    left: 1.25rem;
+    width: 300px;
+    opacity: 0.78;
+  }
+}
+
+@media (min-width: 1640px) {
+  .december-tree-slot {
+    left: 0;
+    width: calc((100% - 80rem) / 2 + 2rem);
+    padding-left: 1.5rem;
+    padding-right: 1.75rem;
+    justify-content: flex-end;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),

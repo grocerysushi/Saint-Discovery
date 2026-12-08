@@ -491,9 +491,9 @@ export function ChristmasTreeScene({ className = "" }: { className?: string }) {
     const updateCameraFraming = () => {
       const aspect = width / height;
       const tanHalfFov = Math.tan(((camera.fov * Math.PI) / 180) * 0.5);
-      // Fit both full vertical height (urn to star) and full horizontal bough span without edge clipping
-      const zForHeight = 2.18 / tanHalfFov;
-      const zForWidth = 1.48 / (tanHalfFov * Math.max(0.28, aspect));
+      // Fit both full vertical height (urn to star) and full horizontal bough span with breathing room
+      const zForHeight = 2.24 / tanHalfFov;
+      const zForWidth = 1.68 / (tanHalfFov * Math.max(0.28, aspect));
       const baseZ = Math.max(zForHeight, zForWidth);
       camera.aspect = aspect;
       camera.position.set(0.06, 1.94, baseZ);

@@ -85,7 +85,7 @@ export function DecemberChristmasTree({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 -left-14 flex w-[250px] items-end justify-center overflow-visible opacity-65 sm:-left-12 sm:w-[290px] sm:opacity-75 lg:-left-14 lg:w-[320px] lg:opacity-90 min-[1640px]:left-0 min-[1640px]:w-[calc((100vw-80rem)/2+2rem)] min-[1640px]:opacity-100"
+      className="december-tree-slot pointer-events-none absolute inset-y-0 flex items-end overflow-visible"
     >
       <div className="h-[82%] w-full max-w-[440px] pb-4 sm:h-[86%] lg:h-[90%] lg:pb-6">
         {ready ? <ChristmasTreeScene /> : null}
