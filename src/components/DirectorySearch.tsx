@@ -87,7 +87,10 @@ export function DirectorySearch({
     });
 
     scope.querySelectorAll<HTMLElement>("[data-letter-section]").forEach((section) => {
-      section.hidden = section.querySelector("[data-saint]:not([hidden])") === null;
+      const visibleInSection = section.querySelectorAll("[data-saint]:not([hidden])").length;
+      section.hidden = visibleInSection === 0;
+      const badge = section.querySelector<HTMLElement>("[data-letter-count]");
+      if (badge) badge.textContent = String(visibleInSection);
     });
 
     const empty = scope.querySelector<HTMLElement>("[data-empty]");

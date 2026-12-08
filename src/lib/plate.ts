@@ -45,7 +45,7 @@ export function plateFor(saint: { slug: string; name: string }): PlateArtwork {
 
 /**
  * Resolves the smallest local WebP variant (~384w) for dense directory cards
- * so browsing 825 saints stays fast and lightweight.
+ * so browsing the full saint catalogue stays fast and lightweight.
  */
 export function thumbnailFor(saint: { slug: string; name: string }): {
   src: string;

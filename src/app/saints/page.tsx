@@ -18,8 +18,10 @@ import {
 
 const PATH = "/saints";
 const TITLE = "The saint directory";
-const DESCRIPTION =
-  "Explore Catholic saints with portraits, feast days, patronages and sourced biographies, searchable by name, feast month, country or patronage.";
+
+function directoryDescription(count: number): string {
+  return `Explore ${count} Catholic saints with portraits, feast days, patronages and sourced biographies, searchable by name, feast month, country or patronage.`;
+}
 
 /** A scholar at his desk among his books: the catalogue's own image, and not the home hero's. */
 const HERO = "jerome";
@@ -100,14 +102,15 @@ function searchText(saint: Saint, patronLabels: string[]): string {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const hero = await getSaintBySlug(HERO);
+  const [saints, hero] = await Promise.all([getAllSaints(), getSaintBySlug(HERO)]);
+  const description = directoryDescription(saints.length);
   const artwork = hero ? plateFor(hero) : null;
   return {
     title: TITLE,
-    description: DESCRIPTION,
+    description,
     ...socialMetadata({
       title: TITLE,
-      description: DESCRIPTION,
+      description,
       path: PATH,
       image: artwork?.src ?? null,
       imageAlt: artwork?.alt ?? null,
@@ -143,7 +146,11 @@ export default async function SaintsDirectoryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd([
-            collectionJsonLd({ name: TITLE, description: DESCRIPTION, path: PATH }),
+            collectionJsonLd({
+              name: TITLE,
+              description: directoryDescription(saints.length),
+              path: PATH,
+            }),
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: TITLE, path: PATH },
@@ -193,7 +200,7 @@ export default async function SaintsDirectoryPage() {
         </section>
       ) : null}
 
-      {/* Curated visual entry point so visitors meet iconic lives before browsing all 825. */}
+      {/* Curated visual entry point so visitors meet iconic lives before browsing the full directory. */}
       {featured.length > 0 ? (
         <section aria-labelledby="featured-saints-title" className="border-t rule bg-night">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
@@ -246,7 +253,7 @@ export default async function SaintsDirectoryPage() {
               >
                 <div className="flex items-baseline justify-between border-b rule pb-3">
                   <h2 className="display-md text-gold">{letter}</h2>
-                  <span className="label text-ink-3">{entries.length}</span>
+                  <span data-letter-count className="label text-ink-3">{entries.length}</span>
                 </div>
 
                 {/* Cards view: responsive visual grid. A–Z List view: tight multi-column index. */}
@@ -270,8 +277,8 @@ export default async function SaintsDirectoryPage() {
                         className="group-data-[view=list]/dir:break-inside-avoid group-data-[view=list]/dir:border-b group-data-[view=list]/dir:rule"
                       >
                         {/*
-                          Prefetching is off: 825 links entering the viewport would
-                          otherwise queue 825 route requests as the page is read.
+                          Prefetching is off so scrolling the full directory does
+                          not queue hundreds of route requests at once.
                         */}
                         <Link
                           href={"/saints/" + saint.slug}
