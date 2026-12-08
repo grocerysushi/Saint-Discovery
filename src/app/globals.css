@@ -63,6 +63,7 @@
     font-weight: 500;
     line-height: 0.9;
     letter-spacing: -0.026em;
+    text-wrap: balance;
   }
 
   .display-xl {
@@ -71,6 +72,7 @@
     font-weight: 500;
     line-height: 0.94;
     letter-spacing: -0.022em;
+    text-wrap: balance;
   }
 
   .display-lg {
@@ -79,6 +81,7 @@
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.016em;
+    text-wrap: balance;
   }
 
   .display-md {

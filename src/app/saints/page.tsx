@@ -170,7 +170,9 @@ export default async function SaintsDirectoryPage() {
           >
             <div className="mx-auto flex min-h-[68vh] max-w-7xl flex-col justify-end px-5 pt-24 pb-20 sm:px-8">
               <p className="label enter text-gold">The directory</p>
-              <h1 className="display-hero enter enter-1 mt-8 max-w-5xl">Every saint, A to Z</h1>
+              <h1 className="display-hero enter enter-1 mt-8 max-w-2xl">
+                Every saint, <span className="whitespace-nowrap">A to Z</span>
+              </h1>
               <p className="enter enter-2 mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
                 {saints.length} lives are gathered here. Browse portrait cards, filter by feast
                 month or search by name, patronage or country.
