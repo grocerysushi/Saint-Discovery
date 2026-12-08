@@ -375,14 +375,6 @@
     "source": "/saints/kate-of-siena",
     "generated": true
   },
-  "alexius-u-se-yong": {
-    "src": "/images/generated-saints/alexius-u-se-yong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Alexius U Se-yong",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/alexius-u-se-yong",
-    "generated": true
-  },
   "anna-wang": {
     "src": "/images/generated-saints/anna-wang.webp",
     "alt": "AI-generated artistic interpretation of Saint Anna Wang",
@@ -455,76 +447,12 @@
     "source": "/saints/maria-de-jesus-sacramentado",
     "generated": true
   },
-  "paul-chong-hasang": {
-    "src": "/images/generated-saints/paul-chong-hasang.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Chông Hasang",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-chong-hasang",
-    "generated": true
-  },
   "peter-to-rot": {
     "src": "/images/generated-saints/peter-to-rot.webp",
     "alt": "AI-generated artistic interpretation of Saint Peter To Rot",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/peter-to-rot",
-    "generated": true
-  },
-  "agatha-yi-1840": {
-    "src": "/images/generated-saints/agatha-yi-1840.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Yi (1840 martyr)",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-yi-1840",
-    "generated": true
-  },
-  "andrew-chong-hwa-gyong": {
-    "src": "/images/generated-saints/andrew-chong-hwa-gyong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Andrew Chong Hwa-gyong",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/andrew-chong-hwa-gyong",
-    "generated": true
-  },
-  "augustine-pak-chong-won": {
-    "src": "/images/generated-saints/augustine-pak-chong-won.webp",
-    "alt": "AI-generated artistic interpretation of Saint Augustine Pak Chong-won",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/augustine-pak-chong-won",
-    "generated": true
-  },
-  "barbara-ko-sun-i": {
-    "src": "/images/generated-saints/barbara-ko-sun-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Ko Sun-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-ko-sun-i",
-    "generated": true
-  },
-  "benedicta-hyon-kyong-nyon": {
-    "src": "/images/generated-saints/benedicta-hyon-kyong-nyon.webp",
-    "alt": "AI-generated artistic interpretation of Saint Benedicta Hyon Kyong-nyon",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/benedicta-hyon-kyong-nyon",
-    "generated": true
-  },
-  "catherine-yi": {
-    "src": "/images/generated-saints/catherine-yi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Catherine Yi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/catherine-yi",
-    "generated": true
-  },
-  "elizabeth-chong-chong-hye": {
-    "src": "/images/generated-saints/elizabeth-chong-chong-hye.webp",
-    "alt": "AI-generated artistic interpretation of Saint Elizabeth Chong Chong-hye",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/elizabeth-chong-chong-hye",
     "generated": true
   },
   "francis-jerome": {
@@ -543,76 +471,12 @@
     "source": "/saints/henry-morse",
     "generated": true
   },
-  "jacques-chastan": {
-    "src": "/images/generated-saints/jacques-chastan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Jacques Chastan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/jacques-chastan",
-    "generated": true
-  },
   "john-de-brito": {
     "src": "/images/generated-saints/john-de-brito.webp",
     "alt": "AI-generated artistic interpretation of Saint John de Brito",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/john-de-brito",
-    "generated": true
-  },
-  "lucia-kim-prison-1839": {
-    "src": "/images/generated-saints/lucia-kim-prison-1839.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lucia Kim (1839 prison martyr)",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lucia-kim-prison-1839",
-    "generated": true
-  },
-  "magdalene-cho": {
-    "src": "/images/generated-saints/magdalene-cho.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Cho",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-cho",
-    "generated": true
-  },
-  "magdalene-yi-yong-dog": {
-    "src": "/images/generated-saints/magdalene-yi-yong-dog.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Yi Yong-dog",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-yi-yong-dog",
-    "generated": true
-  },
-  "paul-ho-hyob": {
-    "src": "/images/generated-saints/paul-ho-hyob.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Ho Hyob",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-ho-hyob",
-    "generated": true
-  },
-  "peter-choe-chang-hub": {
-    "src": "/images/generated-saints/peter-choe-chang-hub.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Choe Chang-hub",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-choe-chang-hub",
-    "generated": true
-  },
-  "peter-yu-tae-chol": {
-    "src": "/images/generated-saints/peter-yu-tae-chol.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Yu Tae-chol",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-yu-tae-chol",
-    "generated": true
-  },
-  "pierre-maubant": {
-    "src": "/images/generated-saints/pierre-maubant.webp",
-    "alt": "AI-generated artistic interpretation of Saint Pierre Maubant",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/pierre-maubant",
     "generated": true
   },
   "robert-southwell": {
@@ -631,22 +495,6 @@
     "source": "/saints/roque-gonz-lez",
     "generated": true
   },
-  "stephen-min-kuk-ka": {
-    "src": "/images/generated-saints/stephen-min-kuk-ka.webp",
-    "alt": "AI-generated artistic interpretation of Saint Stephen Min Kuk-ka",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/stephen-min-kuk-ka",
-    "generated": true
-  },
-  "teresa-kim-1840": {
-    "src": "/images/generated-saints/teresa-kim-1840.webp",
-    "alt": "AI-generated artistic interpretation of Saint Teresa Kim (1840 martyr)",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/teresa-kim-1840",
-    "generated": true
-  },
   "thomas-garnet": {
     "src": "/images/generated-saints/thomas-garnet.webp",
     "alt": "AI-generated artistic interpretation of Saint Thomas Garnet",
@@ -661,62 +509,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/yves",
-    "generated": true
-  },
-  "agatha-chon-kyong-hyob": {
-    "src": "/images/generated-saints/agatha-chon-kyong-hyob.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Chon Kyong-hyob",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-chon-kyong-hyob",
-    "generated": true
-  },
-  "agatha-kim-a-gi": {
-    "src": "/images/generated-saints/agatha-kim-a-gi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Kim A-gi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-kim-a-gi",
-    "generated": true
-  },
-  "agatha-kwon-chin-i": {
-    "src": "/images/generated-saints/agatha-kwon-chin-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Kwon Chin-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-kwon-chin-i",
-    "generated": true
-  },
-  "agatha-yi-kan-nan": {
-    "src": "/images/generated-saints/agatha-yi-kan-nan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Yi Kan-nan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-yi-kan-nan",
-    "generated": true
-  },
-  "agatha-yi-kyong-i": {
-    "src": "/images/generated-saints/agatha-yi-kyong-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Yi Kyong-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-yi-kyong-i",
-    "generated": true
-  },
-  "agatha-yi-so-sa": {
-    "src": "/images/generated-saints/agatha-yi-so-sa.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agatha Yi So-sa",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agatha-yi-so-sa",
-    "generated": true
-  },
-  "agnes-kim-hyo-ju": {
-    "src": "/images/generated-saints/agnes-kim-hyo-ju.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agnes Kim Hyo-ju",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agnes-kim-hyo-ju",
     "generated": true
   },
   "agostina-pietrantoni": {
@@ -743,22 +535,6 @@
     "source": "/saints/alexis-falconieri",
     "generated": true
   },
-  "anna-pak-a-gi": {
-    "src": "/images/generated-saints/anna-pak-a-gi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Anna Pak A-gi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/anna-pak-a-gi",
-    "generated": true
-  },
-  "anthony-kim-song-u": {
-    "src": "/images/generated-saints/anthony-kim-song-u.webp",
-    "alt": "AI-generated artistic interpretation of Saint Anthony Kim Song-u",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/anthony-kim-song-u",
-    "generated": true
-  },
   "arcangelo-tadini": {
     "src": "/images/generated-saints/arcangelo-tadini.webp",
     "alt": "AI-generated artistic interpretation of Saint Arcangelo Tadini",
@@ -775,92 +551,12 @@
     "source": "/saints/artemide-zatti",
     "generated": true
   },
-  "augustine-yi-kwang-hon": {
-    "src": "/images/generated-saints/augustine-yi-kwang-hon.webp",
-    "alt": "AI-generated artistic interpretation of Saint Augustine Yi Kwang-hon",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/augustine-yi-kwang-hon",
-    "generated": true
-  },
-  "augustine-yu-chin-gil": {
-    "src": "/images/generated-saints/augustine-yu-chin-gil.webp",
-    "alt": "AI-generated artistic interpretation of Saint Augustine Yu Chin-gil",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/augustine-yu-chin-gil",
-    "generated": true
-  },
   "austremonius-of-clermont": {
     "src": "/images/generated-saints/austremonius-of-clermont.webp",
     "alt": "AI-generated artistic interpretation of Saint Austremonius of Clermont",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/austremonius-of-clermont",
-    "generated": true
-  },
-  "barbara-cho-chung-i": {
-    "src": "/images/generated-saints/barbara-cho-chung-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Cho Chung-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-cho-chung-i",
-    "generated": true
-  },
-  "barbara-choe-yong-i": {
-    "src": "/images/generated-saints/barbara-choe-yong-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Choe Yong-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-choe-yong-i",
-    "generated": true
-  },
-  "barbara-han-a-gi": {
-    "src": "/images/generated-saints/barbara-han-a-gi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Han A-gi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-han-a-gi",
-    "generated": true
-  },
-  "barbara-kim": {
-    "src": "/images/generated-saints/barbara-kim.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Kim",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-kim",
-    "generated": true
-  },
-  "barbara-kwon-hui": {
-    "src": "/images/generated-saints/barbara-kwon-hui.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Kwon Hui",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-kwon-hui",
-    "generated": true
-  },
-  "barbara-yi-chong-hui": {
-    "src": "/images/generated-saints/barbara-yi-chong-hui.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Yi Chong-hui",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-yi-chong-hui",
-    "generated": true
-  },
-  "barbara-yi": {
-    "src": "/images/generated-saints/barbara-yi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Barbara Yi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/barbara-yi",
-    "generated": true
-  },
-  "bartholomew-chong-mun-ho": {
-    "src": "/images/generated-saints/bartholomew-chong-mun-ho.webp",
-    "alt": "AI-generated artistic interpretation of Saint Bartholomew Chong Mun-ho",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/bartholomew-chong-mun-ho",
     "generated": true
   },
   "begga-of-andenne": {
@@ -879,14 +575,6 @@
     "source": "/saints/benedetta-cambiagio-frassinello",
     "generated": true
   },
-  "bernard-louis-beaulieu": {
-    "src": "/images/generated-saints/bernard-louis-beaulieu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Bernard Louis Beaulieu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/bernard-louis-beaulieu",
-    "generated": true
-  },
   "bertille-of-chelles": {
     "src": "/images/generated-saints/bertille-of-chelles.webp",
     "alt": "AI-generated artistic interpretation of Saint Bertille of Chelles",
@@ -903,44 +591,12 @@
     "source": "/saints/bonifacia-rodriguez-castro",
     "generated": true
   },
-  "catherine-chong-chor-yom": {
-    "src": "/images/generated-saints/catherine-chong-chor-yom.webp",
-    "alt": "AI-generated artistic interpretation of Saint Catherine Chong Chor-yom",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/catherine-chong-chor-yom",
-    "generated": true
-  },
   "catherine-volpicelli": {
     "src": "/images/generated-saints/catherine-volpicelli.webp",
     "alt": "AI-generated artistic interpretation of Saint Catherine Volpicelli",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/catherine-volpicelli",
-    "generated": true
-  },
-  "cecilia-yu-so-sa": {
-    "src": "/images/generated-saints/cecilia-yu-so-sa.webp",
-    "alt": "AI-generated artistic interpretation of Saint Cecilia Yu So-sa",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/cecilia-yu-so-sa",
-    "generated": true
-  },
-  "charles-cho-shin-chol": {
-    "src": "/images/generated-saints/charles-cho-shin-chol.webp",
-    "alt": "AI-generated artistic interpretation of Saint Charles Cho Shin-chol",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/charles-cho-shin-chol",
-    "generated": true
-  },
-  "charles-hyon-song-mun": {
-    "src": "/images/generated-saints/charles-hyon-song-mun.webp",
-    "alt": "AI-generated artistic interpretation of Saint Charles Hyon Song-mun",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/charles-hyon-song-mun",
     "generated": true
   },
   "claudine-thevenet": {
@@ -951,28 +607,12 @@
     "source": "/saints/claudine-thevenet",
     "generated": true
   },
-  "columba-kim-hyo-im": {
-    "src": "/images/generated-saints/columba-kim-hyo-im.webp",
-    "alt": "AI-generated artistic interpretation of Saint Columba Kim Hyo-im",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/columba-kim-hyo-im",
-    "generated": true
-  },
   "cunegund-of-luxembourg": {
     "src": "/images/generated-saints/cunegund-of-luxembourg.webp",
     "alt": "AI-generated artistic interpretation of Saint Cunegund of Luxembourg",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/cunegund-of-luxembourg",
-    "generated": true
-  },
-  "damian-nam-myong-hyok": {
-    "src": "/images/generated-saints/damian-nam-myong-hyok.webp",
-    "alt": "AI-generated artistic interpretation of Saint Damian Nam Myong-hyok",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/damian-nam-myong-hyok",
     "generated": true
   },
   "eustochium-of-bethlehem": {
@@ -989,14 +629,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/faustino-miguez",
-    "generated": true
-  },
-  "francis-choe-kyong-hwan": {
-    "src": "/images/generated-saints/francis-choe-kyong-hwan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Francis Choe Kyong-hwan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/francis-choe-kyong-hwan",
     "generated": true
   },
   "fulcran-of-lodeve": {
@@ -1063,14 +695,6 @@
     "source": "/saints/hyacintha-marescotti",
     "generated": true
   },
-  "ignatius-kim-che-jun": {
-    "src": "/images/generated-saints/ignatius-kim-che-jun.webp",
-    "alt": "AI-generated artistic interpretation of Saint Ignatius Kim Che-jun",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/ignatius-kim-che-jun",
-    "generated": true
-  },
   "jeanne-emilie-de-villeneuve": {
     "src": "/images/generated-saints/jeanne-emilie-de-villeneuve.webp",
     "alt": "AI-generated artistic interpretation of Saint Jeanne Émilie de Villeneuve",
@@ -1079,60 +703,12 @@
     "source": "/saints/jeanne-emilie-de-villeneuve",
     "generated": true
   },
-  "john-baptist-chon-chang-un": {
-    "src": "/images/generated-saints/john-baptist-chon-chang-un.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Baptist Chon Chang-un",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-baptist-chon-chang-un",
-    "generated": true
-  },
-  "john-baptist-nam-chong-sam": {
-    "src": "/images/generated-saints/john-baptist-nam-chong-sam.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Baptist Nam Chong-sam",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-baptist-nam-chong-sam",
-    "generated": true
-  },
-  "john-baptist-yi-kwang-nyol": {
-    "src": "/images/generated-saints/john-baptist-yi-kwang-nyol.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Baptist Yi Kwang-nyol",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-baptist-yi-kwang-nyol",
-    "generated": true
-  },
   "john-calabria": {
     "src": "/images/generated-saints/john-calabria.webp",
     "alt": "AI-generated artistic interpretation of Saint John Calabria",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/john-calabria",
-    "generated": true
-  },
-  "john-pak-hu-jae": {
-    "src": "/images/generated-saints/john-pak-hu-jae.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Pak Hu-jae",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-pak-hu-jae",
-    "generated": true
-  },
-  "john-yi-mun-u": {
-    "src": "/images/generated-saints/john-yi-mun-u.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Yi Mun-u",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-yi-mun-u",
-    "generated": true
-  },
-  "john-yi-yun-il": {
-    "src": "/images/generated-saints/john-yi-yun-il.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Yi Yun-il",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-yi-yun-il",
     "generated": true
   },
   "jose-gregorio-hernandez-cisneros": {
@@ -1149,46 +725,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/jose-maria-rubio-peralta",
-    "generated": true
-  },
-  "joseph-chang-chu-gi": {
-    "src": "/images/generated-saints/joseph-chang-chu-gi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Chang Chu-gi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-chang-chu-gi",
-    "generated": true
-  },
-  "joseph-chang-song-jip": {
-    "src": "/images/generated-saints/joseph-chang-song-jip.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Chang Song-jip",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-chang-song-jip",
-    "generated": true
-  },
-  "joseph-cho-yun-ho": {
-    "src": "/images/generated-saints/joseph-cho-yun-ho.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Cho Yun-ho",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-cho-yun-ho",
-    "generated": true
-  },
-  "joseph-han-chae-kwon": {
-    "src": "/images/generated-saints/joseph-han-chae-kwon.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Han Chae-kwon",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-han-chae-kwon",
-    "generated": true
-  },
-  "joseph-im-chi-baeg": {
-    "src": "/images/generated-saints/joseph-im-chi-baeg.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Im Chi-baeg",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-im-chi-baeg",
     "generated": true
   },
   "joseph-sebastian-pelczar": {
@@ -1215,52 +751,12 @@
     "source": "/saints/juan-grande-roman",
     "generated": true
   },
-  "julietta-kim": {
-    "src": "/images/generated-saints/julietta-kim.webp",
-    "alt": "AI-generated artistic interpretation of Saint Julietta Kim",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/julietta-kim",
-    "generated": true
-  },
-  "just-ranfer-de-bretenieres": {
-    "src": "/images/generated-saints/just-ranfer-de-bretenieres.webp",
-    "alt": "AI-generated artistic interpretation of Saint Just Ranfer de Bretenières",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/just-ranfer-de-bretenieres",
-    "generated": true
-  },
-  "lawrence-han-i-hyong": {
-    "src": "/images/generated-saints/lawrence-han-i-hyong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lawrence Han I-hyong",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lawrence-han-i-hyong",
-    "generated": true
-  },
   "leonie-frances-de-sales-aviat": {
     "src": "/images/generated-saints/leonie-frances-de-sales-aviat.webp",
     "alt": "AI-generated artistic interpretation of Saint Léonie Frances de Sales Aviat",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/leonie-frances-de-sales-aviat",
-    "generated": true
-  },
-  "lucia-kim-july-1839": {
-    "src": "/images/generated-saints/lucia-kim-july-1839.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lucia Kim (July 1839)",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lucia-kim-july-1839",
-    "generated": true
-  },
-  "lucia-pak-hui-sun": {
-    "src": "/images/generated-saints/lucia-pak-hui-sun.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lucia Pak Hui-sun",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lucia-pak-hui-sun",
     "generated": true
   },
   "ludovico-of-casoria": {
@@ -1287,68 +783,12 @@
     "source": "/saints/luigi-scrosoppi",
     "generated": true
   },
-  "luke-hwang-sok-tu": {
-    "src": "/images/generated-saints/luke-hwang-sok-tu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Luke Hwang Sok-tu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/luke-hwang-sok-tu",
-    "generated": true
-  },
   "lutgardis-of-aywiers": {
     "src": "/images/generated-saints/lutgardis-of-aywiers.webp",
     "alt": "AI-generated artistic interpretation of Saint Lutgardis of Aywiers",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/lutgardis-of-aywiers",
-    "generated": true
-  },
-  "magdalene-han-yong-i": {
-    "src": "/images/generated-saints/magdalene-han-yong-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Han Yong-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-han-yong-i",
-    "generated": true
-  },
-  "magdalene-ho-kye-im": {
-    "src": "/images/generated-saints/magdalene-ho-kye-im.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Ho Kye-im",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-ho-kye-im",
-    "generated": true
-  },
-  "magdalene-kim-ob-i": {
-    "src": "/images/generated-saints/magdalene-kim-ob-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Kim Ob-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-kim-ob-i",
-    "generated": true
-  },
-  "magdalene-pak-pong-son": {
-    "src": "/images/generated-saints/magdalene-pak-pong-son.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Pak Pong-son",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-pak-pong-son",
-    "generated": true
-  },
-  "magdalene-son-so-byog": {
-    "src": "/images/generated-saints/magdalene-son-so-byog.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Son So-byog",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-son-so-byog",
-    "generated": true
-  },
-  "magdalene-yi-yong-hui": {
-    "src": "/images/generated-saints/magdalene-yi-yong-hui.webp",
-    "alt": "AI-generated artistic interpretation of Saint Magdalene Yi Yong-hui",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/magdalene-yi-yong-hui",
     "generated": true
   },
   "manuel-gonzalez-garcia": {
@@ -1391,30 +831,6 @@
     "source": "/saints/maria-maravillas-of-jesus",
     "generated": true
   },
-  "maria-pak-kun-a-gi": {
-    "src": "/images/generated-saints/maria-pak-kun-a-gi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Maria Pak Kun-a-gi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/maria-pak-kun-a-gi",
-    "generated": true
-  },
-  "maria-won-kwi-im": {
-    "src": "/images/generated-saints/maria-won-kwi-im.webp",
-    "alt": "AI-generated artistic interpretation of Saint Maria Won Kwi-im",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/maria-won-kwi-im",
-    "generated": true
-  },
-  "maria-yi-yon-hui": {
-    "src": "/images/generated-saints/maria-yi-yon-hui.webp",
-    "alt": "AI-generated artistic interpretation of Saint Maria Yi Yon-hui",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/maria-yi-yon-hui",
-    "generated": true
-  },
   "marie-alphonsine-danil-ghattas": {
     "src": "/images/generated-saints/marie-alphonsine-danil-ghattas.webp",
     "alt": "AI-generated artistic interpretation of Saint Marie Alphonsine Danil Ghattas",
@@ -1431,14 +847,6 @@
     "source": "/saints/marie-eugenie-milleret",
     "generated": true
   },
-  "mark-chong-ui-bae": {
-    "src": "/images/generated-saints/mark-chong-ui-bae.webp",
-    "alt": "AI-generated artistic interpretation of Saint Mark Chong Ui-bae",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/mark-chong-ui-bae",
-    "generated": true
-  },
   "mark-pope": {
     "src": "/images/generated-saints/mark-pope.webp",
     "alt": "AI-generated artistic interpretation of Saint Mark, Pope",
@@ -1447,36 +855,12 @@
     "source": "/saints/mark-pope",
     "generated": true
   },
-  "martha-kim-song-im": {
-    "src": "/images/generated-saints/martha-kim-song-im.webp",
-    "alt": "AI-generated artistic interpretation of Saint Martha Kim Song-im",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/martha-kim-song-im",
-    "generated": true
-  },
-  "martin-luc-huin": {
-    "src": "/images/generated-saints/martin-luc-huin.webp",
-    "alt": "AI-generated artistic interpretation of Saint Martin Luc Huin",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/martin-luc-huin",
-    "generated": true
-  },
   "mary-magdalene-postel": {
     "src": "/images/generated-saints/mary-magdalene-postel.webp",
     "alt": "AI-generated artistic interpretation of Saint Mary Magdalene Postel",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/mary-magdalene-postel",
-    "generated": true
-  },
-  "mary-yi-in-dog": {
-    "src": "/images/generated-saints/mary-yi-in-dog.webp",
-    "alt": "AI-generated artistic interpretation of Saint Mary Yi In-dog",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/mary-yi-in-dog",
     "generated": true
   },
   "mildred-of-thanet": {
@@ -1535,110 +919,6 @@
     "source": "/saints/pauline-agonizing-heart-jesus",
     "generated": true
   },
-  "perpetua-hong-kum-ju": {
-    "src": "/images/generated-saints/perpetua-hong-kum-ju.webp",
-    "alt": "AI-generated artistic interpretation of Saint Perpetua Hong Kum-ju",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/perpetua-hong-kum-ju",
-    "generated": true
-  },
-  "peter-cho-hwa-so": {
-    "src": "/images/generated-saints/peter-cho-hwa-so.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Cho Hwa-so",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-cho-hwa-so",
-    "generated": true
-  },
-  "peter-choe-hyong": {
-    "src": "/images/generated-saints/peter-choe-hyong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Choe Hyong",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-choe-hyong",
-    "generated": true
-  },
-  "peter-chong-won-ji": {
-    "src": "/images/generated-saints/peter-chong-won-ji.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Chong Won-ji",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-chong-won-ji",
-    "generated": true
-  },
-  "peter-hong-pyong-ju": {
-    "src": "/images/generated-saints/peter-hong-pyong-ju.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Hong Pyong-ju",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-hong-pyong-ju",
-    "generated": true
-  },
-  "peter-kwon-tug-in": {
-    "src": "/images/generated-saints/peter-kwon-tug-in.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Kwon Tug-in",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-kwon-tug-in",
-    "generated": true
-  },
-  "peter-nam-kyong-mun": {
-    "src": "/images/generated-saints/peter-nam-kyong-mun.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nam Kyong-mun",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nam-kyong-mun",
-    "generated": true
-  },
-  "peter-son-son-ji": {
-    "src": "/images/generated-saints/peter-son-son-ji.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Son Son-ji",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-son-son-ji",
-    "generated": true
-  },
-  "peter-yi-ho-yong": {
-    "src": "/images/generated-saints/peter-yi-ho-yong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Yi Ho-yong",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-yi-ho-yong",
-    "generated": true
-  },
-  "peter-yi-myong-so": {
-    "src": "/images/generated-saints/peter-yi-myong-so.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Yi Myong-so",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-yi-myong-so",
-    "generated": true
-  },
-  "peter-yu-chong-nyul": {
-    "src": "/images/generated-saints/peter-yu-chong-nyul.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Yu Chong-nyul",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-yu-chong-nyul",
-    "generated": true
-  },
-  "pierre-aumaitre": {
-    "src": "/images/generated-saints/pierre-aumaitre.webp",
-    "alt": "AI-generated artistic interpretation of Saint Pierre Aumaître",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/pierre-aumaitre",
-    "generated": true
-  },
-  "protasius-chong-kuk-bo": {
-    "src": "/images/generated-saints/protasius-chong-kuk-bo.webp",
-    "alt": "AI-generated artistic interpretation of Saint Protasius Chong Kuk-bo",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/protasius-chong-kuk-bo",
-    "generated": true
-  },
   "radegund-of-poitiers": {
     "src": "/images/generated-saints/radegund-of-poitiers.webp",
     "alt": "AI-generated artistic interpretation of Saint Radegund of Poitiers",
@@ -1655,28 +935,12 @@
     "source": "/saints/regina-of-alesia",
     "generated": true
   },
-  "rosa-kim": {
-    "src": "/images/generated-saints/rosa-kim.webp",
-    "alt": "AI-generated artistic interpretation of Saint Rosa Kim",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/rosa-kim",
-    "generated": true
-  },
   "sabas-the-sanctified": {
     "src": "/images/generated-saints/sabas-the-sanctified.webp",
     "alt": "AI-generated artistic interpretation of Saint Sabas the Sanctified",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/sabas-the-sanctified",
-    "generated": true
-  },
-  "sebastian-nam-i-gwan": {
-    "src": "/images/generated-saints/sebastian-nam-i-gwan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Sebastian Nam I-gwan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/sebastian-nam-i-gwan",
     "generated": true
   },
   "simon-de-rojas": {
@@ -1695,36 +959,12 @@
     "source": "/saints/solomon-leclercq",
     "generated": true
   },
-  "susanna-u-sur-im": {
-    "src": "/images/generated-saints/susanna-u-sur-im.webp",
-    "alt": "AI-generated artistic interpretation of Saint Susanna U Sur-im",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/susanna-u-sur-im",
-    "generated": true
-  },
   "teresa-eustochio-verzeri": {
     "src": "/images/generated-saints/teresa-eustochio-verzeri.webp",
     "alt": "AI-generated artistic interpretation of Saint Teresa Eustochio Verzeri",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/teresa-eustochio-verzeri",
-    "generated": true
-  },
-  "teresa-kim-im-i": {
-    "src": "/images/generated-saints/teresa-kim-im-i.webp",
-    "alt": "AI-generated artistic interpretation of Saint Teresa Kim Im-i",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/teresa-kim-im-i",
-    "generated": true
-  },
-  "thomas-son-cha-son": {
-    "src": "/images/generated-saints/thomas-son-cha-son.webp",
-    "alt": "AI-generated artistic interpretation of Saint Thomas Son Cha-son",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/thomas-son-cha-son",
     "generated": true
   },
   "vincenzo-grossi": {

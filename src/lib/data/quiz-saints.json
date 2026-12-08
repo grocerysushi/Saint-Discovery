@@ -576,22 +576,6 @@
     "trait_mystical": 1
   },
   {
-    "id": "andrew-kim-taegon",
-    "name": "Andrew Kim Taegon",
-    "slug": "andrew-kim-taegon",
-    "tagline": "The first Korean priest and a martyr for the faith.",
-    "description": "St. Andrew Kim Taegon was born in 1821 in Korea, during a time of intense persecution for Christians. He became the first native Korean priest and dedicated his life to spreading the Gospel despite overwhelming odds, ultimately paying the ultimate price for his faith. His martyrdom in 1846 inspired many and marked a pivotal point in the establishment of the Catholic Church in Korea.",
-    "prayer": "I would still choose to become a priest as I have long dreamed and follow God’s will.",
-    "feast_day": "September 20",
-    "gender": "Male",
-    "trait_contemplative": 2,
-    "trait_charitable": 10,
-    "trait_intellectual": 1,
-    "trait_courageous": 8,
-    "trait_joyful": 1,
-    "trait_mystical": 3
-  },
-  {
     "id": "angela-merici",
     "name": "Angela Merici",
     "slug": "angela-merici",
@@ -6174,22 +6158,6 @@
     "trait_courageous": 6,
     "trait_joyful": 4,
     "trait_mystical": 1
-  },
-  {
-    "id": "paul-chong-hasang",
-    "name": "Paul Chong Hasang",
-    "slug": "paul-chong-hasang",
-    "tagline": "A Korean lay catechist and seminarist martyred for his faith during the Joseon Dynasty persecutions.",
-    "description": "St. Paul Chong Hasang was a Korean lay catechist whose father was one of the first Korean martyrs. He worked tirelessly to bring foreign missionaries into Korea and to organize the underground Catholic community. He was arrested, imprisoned, and eventually executed for his faith.",
-    "prayer": "Even if we die, we cannot betray the Lord of heaven whom we serve.",
-    "feast_day": "September 20",
-    "gender": "Male",
-    "trait_contemplative": 1,
-    "trait_charitable": 1,
-    "trait_intellectual": 8,
-    "trait_courageous": 10,
-    "trait_joyful": 1,
-    "trait_mystical": 4
   },
   {
     "id": "paul-miki",

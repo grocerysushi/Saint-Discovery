@@ -912,7 +912,6 @@
         "john-baptist-de-rossi",
         "john-vianney",
         "nicetas-of-remesiana",
-        "paul-chong-hasang",
         "pedro-calungsod",
         "peter-canisius",
         "peter-to-rot",
@@ -2653,27 +2652,6 @@
       "label": "knights",
       "saints": [
         "george"
-      ]
-    },
-    {
-      "slug": "korea",
-      "label": "Korea",
-      "saints": [
-        "andrew-kim-taegon"
-      ]
-    },
-    {
-      "slug": "korean-clergy",
-      "label": "Korean clergy",
-      "saints": [
-        "andrew-kim-taegon"
-      ]
-    },
-    {
-      "slug": "korean-laity",
-      "label": "Korean laity",
-      "saints": [
-        "paul-chong-hasang"
       ]
     },
     {
@@ -6252,16 +6230,6 @@
       {
         "slug": "reconciliations",
         "label": "reconciliations"
-      }
-    ],
-    "andrew-kim-taegon": [
-      {
-        "slug": "korea",
-        "label": "Korea"
-      },
-      {
-        "slug": "korean-clergy",
-        "label": "Korean clergy"
       }
     ],
     "angela-merici": [
@@ -10894,16 +10862,6 @@
       {
         "slug": "tentmakers",
         "label": "tentmakers"
-      }
-    ],
-    "paul-chong-hasang": [
-      {
-        "slug": "korean-laity",
-        "label": "Korean laity"
-      },
-      {
-        "slug": "catechists",
-        "label": "catechists"
       }
     ],
     "paul-miki": [

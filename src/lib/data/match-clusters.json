@@ -194,19 +194,6 @@
     "evidence": 16.05
    },
    {
-    "rep": "andrew-kim-taegon",
-    "profile": [
-     0.08,
-     0.4,
-     0.04,
-     0.32,
-     0.04,
-     0.12
-    ],
-    "size": 3,
-    "evidence": 18.94
-   },
-   {
     "rep": "anicetus",
     "profile": [
      0.166666667,
@@ -333,7 +320,7 @@
      0.130434783,
      0.130434783
     ],
-    "size": 4,
+    "size": 3,
     "evidence": 19.07
    },
    {
@@ -660,6 +647,19 @@
     ],
     "size": 1,
     "evidence": 19.01
+   },
+   {
+    "rep": "christopher",
+    "profile": [
+     0.08,
+     0.4,
+     0.04,
+     0.32,
+     0.04,
+     0.12
+    ],
+    "size": 2,
+    "evidence": 16.15
    },
    {
     "rep": "claude-de-la-colombi-re",
@@ -2456,19 +2456,6 @@
     "evidence": 12.05
    },
    {
-    "rep": "paul-chong-hasang",
-    "profile": [
-     0.04,
-     0.04,
-     0.32,
-     0.4,
-     0.04,
-     0.16
-    ],
-    "size": 1,
-    "evidence": 9.05
-   },
-   {
     "rep": "paul-of-the-cross",
     "profile": [
      0.27027027,
@@ -3209,7 +3196,7 @@
      0.205128205
     ],
     "size": 1,
-    "evidence": 19
+    "evidence": 22
    },
    {
     "rep": "cecilia",
@@ -3598,7 +3585,7 @@
      0.047619048,
      0.285714286
     ],
-    "size": 3,
+    "size": 2,
     "evidence": 19.16
    },
    {

@@ -2552,31 +2552,6 @@
       }
     ]
   },
-  "paul-chong-hasang": {
-    "status": "source-reviewed",
-    "reviewed_on": "2026-09-15",
-    "review_method": "AI-assisted comparison with the cited external sources; not ecclesiastical approval",
-    "kind": "saint",
-    "patron_of": null,
-    "quotes": [],
-    "prayer": null,
-    "fun_fact": null,
-    "name": "Paul Chông Hasang",
-    "feast_day": "September 20",
-    "feast_note": "Roman memorial with Andrew Kim Taegon and the Korean martyrs.",
-    "origin": "Korea",
-    "dates": "Died 1839",
-    "biography": [
-      "Paul Chông Hasang was a Korean lay Catholic whose family suffered in the early persecutions of the Church. As an adult he helped sustain the Christian community and traveled to China, where he sought clergy and formal ecclesiastical support for Korean believers.",
-      "His efforts illustrate the decisive role of laypeople in the origins of Korean Catholicism. When arrested in 1839, he submitted a written defense of the faith but refused to renounce Christianity and was executed. John Paul II canonized him in 1984 with Andrew Kim Taegon and other Korean martyrs. Their shared September 20 memorial honors a community spanning different social positions and vocations."
-    ],
-    "sources": [
-      {
-        "title": "www.vaticannews.va: Paul Chông Hasang",
-        "url": "https://www.vaticannews.va/en/saints/09/20/sts--andrew-kim-taegon--paul--chong-hasang-and-companions--korea.html"
-      }
-    ]
-  },
   "oswald": {
     "status": "duplicate",
     "canonical_slug": "oswald-of-northumbria",
