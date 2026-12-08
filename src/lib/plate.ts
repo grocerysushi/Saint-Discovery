@@ -42,3 +42,23 @@ export function plateFor(saint: { slug: string; name: string }): PlateArtwork {
     symbolic: artwork.symbolic ?? false,
   };
 }
+
+/**
+ * Resolves the smallest local WebP variant (~384w) for dense directory cards
+ * so browsing 825 saints stays fast and lightweight.
+ */
+export function thumbnailFor(saint: { slug: string; name: string }): {
+  src: string;
+  alt: string;
+  symbolic: boolean;
+} {
+  const artwork = getSaintArtwork(saint);
+  const prepared = preparedImage(artwork.src);
+  const variants = prepared?.variants ?? [];
+  const smallest = variants[0]?.[1];
+  return {
+    src: smallest ?? artwork.src,
+    alt: artwork.alt,
+    symbolic: artwork.symbolic ?? false,
+  };
+}
