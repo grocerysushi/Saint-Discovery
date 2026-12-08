@@ -4,7 +4,7 @@ import { getAllSaints } from "@/lib/saints";
 import { getBiographyReview } from "@/lib/saint-reviews";
 import { getSaintArtwork } from "@/lib/saint-artwork";
 import { commemorationDays } from "@/lib/calendar";
-import { DAILY_SOLEMNITIES } from "@/lib/daily-solemnities";
+import { DAILY_SOLEMNITIES, solemnityPlate } from "@/lib/daily-solemnities";
 import { PATRON_TOPICS } from "@/lib/patronage";
 import { PATRON_GUIDES } from "@/lib/patron-guides";
 import educatorResources from "@/data/educator-resources.json";
@@ -128,12 +128,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const holyDayEntries: MetadataRoute.Sitemap = DAILY_SOLEMNITIES.map((solemnity) => ({
-    url: absoluteUrl("/holy-days/" + solemnity.slug),
-    lastModified: new Date(solemnity.reviewedOn),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const holyDayEntries: MetadataRoute.Sitemap = DAILY_SOLEMNITIES.map((solemnity) => {
+    const artwork = solemnityPlate(solemnity);
+    return {
+      url: absoluteUrl("/holy-days/" + solemnity.slug),
+      lastModified: new Date(solemnity.reviewedOn),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      ...(!artwork.generated && !artwork.symbolic ? { images: [absoluteUrl(artwork.src)] } : {}),
+    };
+  });
 
   return [...core, ...holyDayEntries, ...dayEntries, ...saintEntries, ...patronEntries, ...guideEntries];
 }

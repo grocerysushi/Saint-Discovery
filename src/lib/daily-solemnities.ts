@@ -45,6 +45,7 @@ export interface DailySolemnity {
   sources: SolemnitySource[];
   relatedSaintSlugs: string[];
   artworkSaintSlug?: string;
+  artwork?: PlateArtwork;
   reviewedOn: string;
 }
 
@@ -128,6 +129,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/mary-mother-of-god.webp",
+      srcSet: "/images/holy-days/mary-mother-of-god-768.webp 768w, /images/holy-days/mary-mother-of-god.webp 1280w",
+      width: 1280,
+      height: 1697,
+      alt: "The Virgin and Child Embracing by Sassoferrato (1660–1685), National Gallery, London",
+      credit: "Sassoferrato, The Virgin and Child Embracing (1660–1685)",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:The_Virgin_and_Child_Embracing,_1660-85,_Sassoferrato.jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -191,6 +204,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CALENDAR,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/epiphany-of-the-lord.webp",
+      srcSet: "/images/holy-days/epiphany-of-the-lord-768.webp 768w, /images/holy-days/epiphany-of-the-lord.webp 1200w",
+      width: 1200,
+      height: 896,
+      alt: "AI-generated illustration of the Epiphany of the Lord showing the Magi presenting gifts to the Virgin Mary and Christ Child; artistic interpretation",
+      credit: "Saint Discovery",
+      license: "AI-generated illustration",
+      source: "/editorial-policy",
+      generated: true,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -323,6 +348,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/ascension-of-jesus.webp",
+      srcSet: "/images/holy-days/ascension-of-jesus-768.webp 768w, /images/holy-days/ascension-of-jesus.webp 1280w",
+      width: 1280,
+      height: 1737,
+      alt: "The Ascension by Rembrandt van Rijn (1636), Alte Pinakothek, Munich",
+      credit: "Rembrandt van Rijn, The Ascension (1636)",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Rembrandt_The_Ascension_1636_Oil_on_canvas_Alte_Pinakothek_Munich_Germany.jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -386,6 +423,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CALENDAR,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/corpus-christi.webp",
+      srcSet: "/images/holy-days/corpus-christi-768.webp 768w, /images/holy-days/corpus-christi.webp 1200w",
+      width: 1200,
+      height: 896,
+      alt: "AI-generated illustration of Corpus Christi showing a golden monstrance holding the Eucharist on a candlelit altar; artistic interpretation",
+      credit: "Saint Discovery",
+      license: "AI-generated illustration",
+      source: "/editorial-policy",
+      generated: true,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -450,7 +499,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: ["peter", "paul-the-apostle"],
-    artworkSaintSlug: "peter",
+    artwork: {
+      src: "/images/holy-days/saints-peter-and-paul.webp",
+      srcSet: "/images/holy-days/saints-peter-and-paul-768.webp 768w, /images/holy-days/saints-peter-and-paul.webp 1280w",
+      width: 1280,
+      height: 1645,
+      alt: "Saint Peter and Saint Paul by El Greco (c. 1590)",
+      credit: "El Greco, Saint Peter and Saint Paul (c. 1590)",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:El_Greco_-_Saint_Peter_and_Saint_Paul_-_Google_Art_Project.jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -515,6 +575,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/assumption-of-mary.webp",
+      srcSet: "/images/holy-days/assumption-of-mary-768.webp 768w, /images/holy-days/assumption-of-mary.webp 1280w",
+      width: 1280,
+      height: 1912,
+      alt: "The Assumption of the Virgin Mary by Peter Paul Rubens",
+      credit: "Peter Paul Rubens, The Assumption of the Virgin Mary",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Assumption_of_the_Virgin_Mary_-_Google_Art_Project.jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -579,6 +651,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       },
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/all-saints-day.webp",
+      srcSet: "/images/holy-days/all-saints-day-768.webp 768w, /images/holy-days/all-saints-day.webp 1280w",
+      width: 1280,
+      height: 1400,
+      alt: "Adoration of the Trinity (Landauer Altar) by Albrecht Dürer (1511), depicting the communion of saints",
+      credit: "Albrecht Dürer, Adoration of the Trinity (1511)",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_(Landauer_Altar)_-_Google_Art_Project.jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -643,6 +727,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/immaculate-conception.webp",
+      srcSet: null,
+      width: 708,
+      height: 888,
+      alt: "AI-generated illustration of the Immaculate Conception showing the Virgin Mary standing on a crescent moon with a halo of twelve stars; artistic interpretation",
+      credit: "Saint Discovery",
+      license: "AI-generated illustration",
+      source: "/editorial-policy",
+      generated: true,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
   {
@@ -707,6 +803,18 @@ export const DAILY_SOLEMNITIES: DailySolemnity[] = [
       USCCB_CANON_1246,
     ],
     relatedSaintSlugs: [],
+    artwork: {
+      src: "/images/holy-days/nativity-of-the-lord.webp",
+      srcSet: "/images/holy-days/nativity-of-the-lord-768.webp 768w, /images/holy-days/nativity-of-the-lord.webp 1280w",
+      width: 1280,
+      height: 1051,
+      alt: "Adoration of the Shepherds by Gerard van Honthorst (1622), Wallraf-Richartz Museum",
+      credit: "Gerard van Honthorst, Adoration of the Shepherds (1622)",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
+      generated: false,
+      symbolic: false,
+    },
     reviewedOn: "2026-12-08",
   },
 ];
@@ -836,11 +944,15 @@ export function solemnityForCivilDate(
 }
 
 /**
- * Resolves plate artwork for a solemnity: reuses historical saint artwork where a
- * specific saint is honored (St. Joseph, Sts. Peter & Paul) and uses the site's
- * disclosed symbolic artwork for the mysteries of Christ, Mary, and All Saints.
+ * Resolves plate artwork for a solemnity: prefers dedicated solemnity artwork
+ * (public-domain masterpieces or disclosed AI illustrations), then linked saint
+ * artwork (e.g., Guido Reni's St. Joseph), falling back to symbolic artwork only
+ * if neither is present.
  */
 export function solemnityPlate(solemnity: DailySolemnity): PlateArtwork {
+  if (solemnity.artwork) {
+    return solemnity.artwork;
+  }
   if (solemnity.artworkSaintSlug) {
     return plateFor({ slug: solemnity.artworkSaintSlug, name: solemnity.shortTitle });
   }

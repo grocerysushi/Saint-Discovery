@@ -6,7 +6,9 @@ import {
   DAILY_SOLEMNITIES,
   formatCivilDateLong,
   solemnityDateForYear,
+  solemnityPlate,
 } from "@/lib/daily-solemnities";
+import { Plate } from "@/components/Plate";
 import {
   SHARE_FALLBACK_SAINT,
   absoluteUrl,
@@ -169,22 +171,17 @@ export default function HolyDaysPage() {
           <h2 id="explore-solemnities" className="display-md text-gold">
             Explore each solemnity
           </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            {rows.map(({ solemnity, date2026 }) => (
+          <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {rows.map(({ solemnity, date2026 }, index) => (
               <li key={solemnity.slug}>
-                <Link
+                <Plate
+                  artwork={solemnityPlate(solemnity)}
+                  number={String(index + 1)}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 28vw"
                   href={"/holy-days/" + solemnity.slug}
-                  className="group block h-full border rule bg-night-2 p-7 transition-colors hover:border-gold/50"
-                >
-                  <p className="label text-gold">{solemnity.dateRule.traditionalDate}</p>
-                  <h3 className="mt-3 font-display text-2xl text-ink transition-colors group-hover:text-gold">
-                    {solemnity.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-ink-2">{solemnity.summary}</p>
-                  <p className="label mt-5 text-ink-3">
-                    2026 U.S. · {date2026} · {solemnity.usStatus}
-                  </p>
-                </Link>
+                  title={solemnity.title}
+                  caption={`${solemnity.summary} 2026 U.S.: ${date2026} · ${solemnity.usStatus}.`}
+                />
               </li>
             ))}
           </ul>
