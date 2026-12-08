@@ -176,14 +176,15 @@ interface BleedProps {
 }
 
 const VEILS = {
-  deep: "bg-gradient-to-t from-night via-night/80 to-night/40",
-  soft: "bg-gradient-to-t from-night/85 via-night/20 to-transparent",
+  deep: "bg-gradient-to-t from-night via-night/60 to-transparent lg:bg-[linear-gradient(90deg,rgba(11,10,8,0.9)_0%,rgba(11,10,8,0.62)_40%,rgba(11,10,8,0.12)_68%,transparent_100%),linear-gradient(0deg,rgba(11,10,8,0.8)_0%,rgba(11,10,8,0.18)_28%,transparent_55%)]",
+  soft: "bg-gradient-to-t from-night/65 via-transparent to-transparent",
   none: "",
 };
 
 /**
- * Artwork that fills its frame edge to edge and is read through a veil of
- * night. Never wrap this in a link: the credit carries its own source link.
+ * Artwork presented in full (never cropped) over a soft blurred ambient echo of
+ * the painting so the entire work stays visible on both portrait and widescreen
+ * screens. Never wrap this in a link: the credit carries its own source link.
  */
 export function Bleed({
   artwork,
@@ -196,6 +197,8 @@ export function Bleed({
   layer,
   children,
 }: BleedProps) {
+  const hasOverlayContent = Boolean(children);
+
   const image = (
     /* eslint-disable-next-line @next/next/no-img-element -- artwork ships as pre-built local responsive variants, so there is nothing left for next/image to optimise */
     <img
@@ -208,13 +211,36 @@ export function Bleed({
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       fetchPriority={priority ? "high" : undefined}
-      className="parallax h-full w-full scale-110 object-cover"
+      className={
+        "h-full w-full object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,0.65)] " +
+        (hasOverlayContent ? "object-top lg:object-right" : "object-center")
+      }
     />
   );
 
   return (
-    <div className={"relative overflow-hidden bg-night-3 " + className}>
-      <div className="absolute inset-0">
+    <div className={"relative overflow-hidden bg-night " + className}>
+      {/* Soft blurred ambient backdrop fills widescreen margins without cropping the painting. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={artwork.src}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className="h-full w-full scale-110 object-cover opacity-30 blur-2xl saturate-125"
+        />
+      </div>
+
+      {/* Full, uncropped painting framed with breathing room above the credit bar. */}
+      <div
+        className={
+          "absolute inset-0 " +
+          (hasOverlayContent
+            ? "px-4 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-14 lg:pr-12"
+            : "p-6 pb-14 sm:p-10 sm:pb-16")
+        }
+      >
         {transitionName ? (
           <ViewTransition name={transitionName} share="morph" default="none">
             {image}
@@ -223,8 +249,9 @@ export function Bleed({
           image
         )}
       </div>
+
       {veil !== "none" ? (
-        <div aria-hidden="true" className={"absolute inset-0 " + VEILS[veil]} />
+        <div aria-hidden="true" className={"pointer-events-none absolute inset-0 " + VEILS[veil]} />
       ) : null}
       {layer ? <div className="pointer-events-none absolute inset-0 z-[5]">{layer}</div> : null}
       <div className="relative z-10 h-full">{children}</div>
