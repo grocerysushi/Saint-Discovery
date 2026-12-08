@@ -6,6 +6,7 @@ import { commemorationFor, formatDay } from "@/lib/calendar";
 import { solemnityForCivilDate, solemnityPlate } from "@/lib/daily-solemnities";
 import { Bleed } from "@/components/Plate";
 import { CandleLightLazy } from "@/components/CandleLightLazy";
+import { DecemberChristmasTree } from "@/components/DecemberChristmasTree";
 import HomeAppPromotion from "@/components/HomeAppPromotion";
 import { QUIZ_QUESTIONS } from "@/lib/quiz";
 import {
@@ -40,6 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const saints = await getAllSaints();
   const now = new Date();
+  const isDecember = now.getMonth() === 11;
   const todaySolemnity = solemnityForCivilDate(
     now.getFullYear(),
     now.getMonth(),
@@ -67,7 +69,12 @@ export default async function HomePage() {
             sizes="100vw"
             transitionName={heroTransition}
             className="min-h-[92vh]"
-            layer={<CandleLightLazy />}
+            layer={
+              <>
+                <CandleLightLazy />
+                <DecemberChristmasTree initialIsDecember={isDecember} />
+              </>
+            }
           >
             <div className="mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-end px-5 pt-24 pb-28 sm:px-8">
               <p className="label enter text-gold">A Catholic personality quiz</p>
