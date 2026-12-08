@@ -19,7 +19,7 @@ import {
 const PATH = "/saints";
 const TITLE = "The saint directory";
 const DESCRIPTION =
-  "Explore 825 Catholic saints with portraits, feast days, patronages and sourced biographies, searchable by name, feast month, country or patronage.";
+  "Explore Catholic saints with portraits, feast days, patronages and sourced biographies, searchable by name, feast month, country or patronage.";
 
 /** A scholar at his desk among his books: the catalogue's own image, and not the home hero's. */
 const HERO = "jerome";

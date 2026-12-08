@@ -383,14 +383,6 @@
     "source": "/saints/alexius-u-se-yong",
     "generated": true
   },
-  "agnes-le-thi-thanh": {
-    "src": "/images/generated-saints/agnes-le-thi-thanh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Agnes Lê Thị Thành",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/agnes-le-thi-thanh",
-    "generated": true
-  },
   "anna-wang": {
     "src": "/images/generated-saints/anna-wang.webp",
     "alt": "AI-generated artistic interpretation of Saint Anna Wang",
@@ -751,14 +743,6 @@
     "source": "/saints/alexis-falconieri",
     "generated": true
   },
-  "andrew-nguyen-kim-thong": {
-    "src": "/images/generated-saints/andrew-nguyen-kim-thong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Andrew Nguyễn Kim Thông",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/andrew-nguyen-kim-thong",
-    "generated": true
-  },
   "anna-pak-a-gi": {
     "src": "/images/generated-saints/anna-pak-a-gi.webp",
     "alt": "AI-generated artistic interpretation of Saint Anna Pak A-gi",
@@ -775,14 +759,6 @@
     "source": "/saints/anthony-kim-song-u",
     "generated": true
   },
-  "anthony-nguyen-huu-quynh": {
-    "src": "/images/generated-saints/anthony-nguyen-huu-quynh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Anthony Nguyễn Hữu Quỳnh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/anthony-nguyen-huu-quynh",
-    "generated": true
-  },
   "arcangelo-tadini": {
     "src": "/images/generated-saints/arcangelo-tadini.webp",
     "alt": "AI-generated artistic interpretation of Saint Arcangelo Tadini",
@@ -797,14 +773,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/artemide-zatti",
-    "generated": true
-  },
-  "augustine-phan-viet-huy": {
-    "src": "/images/generated-saints/augustine-phan-viet-huy.webp",
-    "alt": "AI-generated artistic interpretation of Saint Augustine Phan Viết Huy",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/augustine-phan-viet-huy",
     "generated": true
   },
   "augustine-yi-kwang-hon": {
@@ -919,14 +887,6 @@
     "source": "/saints/bernard-louis-beaulieu",
     "generated": true
   },
-  "bernard-vu-van-due": {
-    "src": "/images/generated-saints/bernard-vu-van-due.webp",
-    "alt": "AI-generated artistic interpretation of Saint Bernard Vũ Văn Duệ",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/bernard-vu-van-due",
-    "generated": true
-  },
   "bertille-of-chelles": {
     "src": "/images/generated-saints/bertille-of-chelles.webp",
     "alt": "AI-generated artistic interpretation of Saint Bertille of Chelles",
@@ -1015,102 +975,6 @@
     "source": "/saints/damian-nam-myong-hyok",
     "generated": true
   },
-  "dominic-dinh-dat": {
-    "src": "/images/generated-saints/dominic-dinh-dat.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Đinh Đạt",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-dinh-dat",
-    "generated": true
-  },
-  "dominic-mau": {
-    "src": "/images/generated-saints/dominic-mau.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Mậu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-mau",
-    "generated": true
-  },
-  "dominic-nguyen-van-cam": {
-    "src": "/images/generated-saints/dominic-nguyen-van-cam.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Nguyễn Văn Cẩm",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-nguyen-van-cam",
-    "generated": true
-  },
-  "dominic-nguyen-van-hanh": {
-    "src": "/images/generated-saints/dominic-nguyen-van-hanh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Nguyễn Văn Hạnh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-nguyen-van-hanh",
-    "generated": true
-  },
-  "dominic-nguyen-van-xuyen": {
-    "src": "/images/generated-saints/dominic-nguyen-van-xuyen.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Nguyễn Văn Xuyên",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-nguyen-van-xuyen",
-    "generated": true
-  },
-  "dominic-pham-trong-kham": {
-    "src": "/images/generated-saints/dominic-pham-trong-kham.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Phạm Trọng Khảm",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-pham-trong-kham",
-    "generated": true
-  },
-  "dominic-tran-duy-ninh": {
-    "src": "/images/generated-saints/dominic-tran-duy-ninh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Trần Duy Ninh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-tran-duy-ninh",
-    "generated": true
-  },
-  "dominic-vu-dinh-tuoc": {
-    "src": "/images/generated-saints/dominic-vu-dinh-tuoc.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Vũ Đình Tước",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-vu-dinh-tuoc",
-    "generated": true
-  },
-  "dominic-vu-duc-trach": {
-    "src": "/images/generated-saints/dominic-vu-duc-trach.webp",
-    "alt": "AI-generated artistic interpretation of Saint Dominic Vũ Đức Trạch",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/dominic-vu-duc-trach",
-    "generated": true
-  },
-  "emmanuel-le-van-phung": {
-    "src": "/images/generated-saints/emmanuel-le-van-phung.webp",
-    "alt": "AI-generated artistic interpretation of Saint Emmanuel Lê Văn Phụng",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/emmanuel-le-van-phung",
-    "generated": true
-  },
-  "emmanuel-nguyen-van-trieu": {
-    "src": "/images/generated-saints/emmanuel-nguyen-van-trieu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Emmanuel Nguyễn Văn Triệu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/emmanuel-nguyen-van-trieu",
-    "generated": true
-  },
-  "etienne-theodore-cuenot": {
-    "src": "/images/generated-saints/etienne-theodore-cuenot.webp",
-    "alt": "AI-generated artistic interpretation of Saint Étienne-Théodore Cuenot",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/etienne-theodore-cuenot",
-    "generated": true
-  },
   "eustochium-of-bethlehem": {
     "src": "/images/generated-saints/eustochium-of-bethlehem.webp",
     "alt": "AI-generated artistic interpretation of Saint Eustochium of Bethlehem",
@@ -1133,38 +997,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/francis-choe-kyong-hwan",
-    "generated": true
-  },
-  "francis-do-minh-chieu": {
-    "src": "/images/generated-saints/francis-do-minh-chieu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Francis Đỗ Minh Chiểu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/francis-do-minh-chieu",
-    "generated": true
-  },
-  "francis-tran-van-trung": {
-    "src": "/images/generated-saints/francis-tran-van-trung.webp",
-    "alt": "AI-generated artistic interpretation of Saint Francis Trần Văn Trung",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/francis-tran-van-trung",
-    "generated": true
-  },
-  "francis-xavier-nguyen-can": {
-    "src": "/images/generated-saints/francis-xavier-nguyen-can.webp",
-    "alt": "AI-generated artistic interpretation of Saint Francis Xavier Nguyễn Cần",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/francis-xavier-nguyen-can",
-    "generated": true
-  },
-  "francois-jaccard": {
-    "src": "/images/generated-saints/francois-jaccard.webp",
-    "alt": "AI-generated artistic interpretation of Saint François Jaccard",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/francois-jaccard",
     "generated": true
   },
   "fulcran-of-lodeve": {
@@ -1239,14 +1071,6 @@
     "source": "/saints/ignatius-kim-che-jun",
     "generated": true
   },
-  "james-do-mai-nam": {
-    "src": "/images/generated-saints/james-do-mai-nam.webp",
-    "alt": "AI-generated artistic interpretation of Saint James Đỗ Mai Năm",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/james-do-mai-nam",
-    "generated": true
-  },
   "jeanne-emilie-de-villeneuve": {
     "src": "/images/generated-saints/jeanne-emilie-de-villeneuve.webp",
     "alt": "AI-generated artistic interpretation of Saint Jeanne Émilie de Villeneuve",
@@ -1261,22 +1085,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/john-baptist-chon-chang-un",
-    "generated": true
-  },
-  "john-baptist-con": {
-    "src": "/images/generated-saints/john-baptist-con.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Baptist Cỏn",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-baptist-con",
-    "generated": true
-  },
-  "john-baptist-dinh-van-thanh": {
-    "src": "/images/generated-saints/john-baptist-dinh-van-thanh.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Baptist Đinh Văn Thanh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-baptist-dinh-van-thanh",
     "generated": true
   },
   "john-baptist-nam-chong-sam": {
@@ -1301,22 +1109,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/john-calabria",
-    "generated": true
-  },
-  "john-dat": {
-    "src": "/images/generated-saints/john-dat.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Đạt",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-dat",
-    "generated": true
-  },
-  "john-doan-trinh-hoan": {
-    "src": "/images/generated-saints/john-doan-trinh-hoan.webp",
-    "alt": "AI-generated artistic interpretation of Saint John Đoàn Trinh Hoan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/john-doan-trinh-hoan",
     "generated": true
   },
   "john-pak-hu-jae": {
@@ -1383,36 +1175,12 @@
     "source": "/saints/joseph-cho-yun-ho",
     "generated": true
   },
-  "joseph-dang-dinh-vien": {
-    "src": "/images/generated-saints/joseph-dang-dinh-vien.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Đặng Đình Viên",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-dang-dinh-vien",
-    "generated": true
-  },
-  "joseph-do-quang-hien": {
-    "src": "/images/generated-saints/joseph-do-quang-hien.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Đỗ Quang Hiển",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-do-quang-hien",
-    "generated": true
-  },
   "joseph-han-chae-kwon": {
     "src": "/images/generated-saints/joseph-han-chae-kwon.webp",
     "alt": "AI-generated artistic interpretation of Saint Joseph Han Chae-kwon",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/joseph-han-chae-kwon",
-    "generated": true
-  },
-  "joseph-hoang-luong-canh": {
-    "src": "/images/generated-saints/joseph-hoang-luong-canh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Hoàng Lương Cảnh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-hoang-luong-canh",
     "generated": true
   },
   "joseph-im-chi-baeg": {
@@ -1423,84 +1191,12 @@
     "source": "/saints/joseph-im-chi-baeg",
     "generated": true
   },
-  "joseph-le-dang-thi": {
-    "src": "/images/generated-saints/joseph-le-dang-thi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Lê Đăng Thị",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-le-dang-thi",
-    "generated": true
-  },
-  "joseph-nguyen-dinh-nghi": {
-    "src": "/images/generated-saints/joseph-nguyen-dinh-nghi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Nguyễn Đình Nghi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-nguyen-dinh-nghi",
-    "generated": true
-  },
-  "joseph-nguyen-dinh-uyen": {
-    "src": "/images/generated-saints/joseph-nguyen-dinh-uyen.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Nguyễn Đình Uyển",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-nguyen-dinh-uyen",
-    "generated": true
-  },
-  "joseph-nguyen-duy-khang": {
-    "src": "/images/generated-saints/joseph-nguyen-duy-khang.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Nguyễn Duy Khang",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-nguyen-duy-khang",
-    "generated": true
-  },
-  "joseph-nguyen-duy-tuan": {
-    "src": "/images/generated-saints/joseph-nguyen-duy-tuan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Nguyễn Duy Tuân",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-nguyen-duy-tuan",
-    "generated": true
-  },
-  "joseph-nguyen-van-luu": {
-    "src": "/images/generated-saints/joseph-nguyen-van-luu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Nguyễn Văn Lựu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-nguyen-van-luu",
-    "generated": true
-  },
-  "joseph-pham-quang-tuc": {
-    "src": "/images/generated-saints/joseph-pham-quang-tuc.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Phạm Quang Túc",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-pham-quang-tuc",
-    "generated": true
-  },
-  "joseph-pham-trong-ta": {
-    "src": "/images/generated-saints/joseph-pham-trong-ta.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Phạm Trọng Tả",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-pham-trong-ta",
-    "generated": true
-  },
   "joseph-sebastian-pelczar": {
     "src": "/images/generated-saints/joseph-sebastian-pelczar.webp",
     "alt": "AI-generated artistic interpretation of Saint Joseph Sebastian Pelczar",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/joseph-sebastian-pelczar",
-    "generated": true
-  },
-  "joseph-tran-van-tuan": {
-    "src": "/images/generated-saints/joseph-tran-van-tuan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Joseph Trần Văn Tuân",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/joseph-tran-van-tuan",
     "generated": true
   },
   "joseph-vaz": {
@@ -1541,22 +1237,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/lawrence-han-i-hyong",
-    "generated": true
-  },
-  "lawrence-ngon": {
-    "src": "/images/generated-saints/lawrence-ngon.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lawrence Ngôn",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lawrence-ngon",
-    "generated": true
-  },
-  "lawrence-nguyen-van-huong": {
-    "src": "/images/generated-saints/lawrence-nguyen-van-huong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Lawrence Nguyễn Văn Hưởng",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/lawrence-nguyen-van-huong",
     "generated": true
   },
   "leonie-frances-de-sales-aviat": {
@@ -1613,22 +1293,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/luke-hwang-sok-tu",
-    "generated": true
-  },
-  "luke-pham-trong-thin": {
-    "src": "/images/generated-saints/luke-pham-trong-thin.webp",
-    "alt": "AI-generated artistic interpretation of Saint Luke Phạm Trọng Thìn",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/luke-pham-trong-thin",
-    "generated": true
-  },
-  "luke-vu-ba-loan": {
-    "src": "/images/generated-saints/luke-vu-ba-loan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Luke Vũ Bá Loan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/luke-vu-ba-loan",
     "generated": true
   },
   "lutgardis-of-aywiers": {
@@ -1799,14 +1463,6 @@
     "source": "/saints/martin-luc-huin",
     "generated": true
   },
-  "martin-ta-duc-thinh": {
-    "src": "/images/generated-saints/martin-ta-duc-thinh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Martin Tạ Đức Thịnh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/martin-ta-duc-thinh",
-    "generated": true
-  },
   "mary-magdalene-postel": {
     "src": "/images/generated-saints/mary-magdalene-postel.webp",
     "alt": "AI-generated artistic interpretation of Saint Mary Magdalene Postel",
@@ -1821,30 +1477,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/mary-yi-in-dog",
-    "generated": true
-  },
-  "matthew-le-van-gam": {
-    "src": "/images/generated-saints/matthew-le-van-gam.webp",
-    "alt": "AI-generated artistic interpretation of Saint Matthew Lê Văn Gẫm",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/matthew-le-van-gam",
-    "generated": true
-  },
-  "matthew-nguyen-van-phuong": {
-    "src": "/images/generated-saints/matthew-nguyen-van-phuong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Matthew Nguyễn Văn Phượng",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/matthew-nguyen-van-phuong",
-    "generated": true
-  },
-  "michael-nguyen-huy-my": {
-    "src": "/images/generated-saints/michael-nguyen-huy-my.webp",
-    "alt": "AI-generated artistic interpretation of Saint Michael Nguyễn Huy Mỹ",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/michael-nguyen-huy-my",
     "generated": true
   },
   "mildred-of-thanet": {
@@ -1871,14 +1503,6 @@
     "source": "/saints/nicetius-of-lyon",
     "generated": true
   },
-  "nicholas-bui-duc-the": {
-    "src": "/images/generated-saints/nicholas-bui-duc-the.webp",
-    "alt": "AI-generated artistic interpretation of Saint Nicholas Bùi Đức Thể",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/nicholas-bui-duc-the",
-    "generated": true
-  },
   "odo-of-cluny": {
     "src": "/images/generated-saints/odo-of-cluny.webp",
     "alt": "AI-generated artistic interpretation of Saint Odo of Cluny",
@@ -1901,54 +1525,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/paola-frassinetti",
-    "generated": true
-  },
-  "paul-le-bao-tinh": {
-    "src": "/images/generated-saints/paul-le-bao-tinh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Lê Bảo Tịnh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-le-bao-tinh",
-    "generated": true
-  },
-  "paul-le-van-loc": {
-    "src": "/images/generated-saints/paul-le-van-loc.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Lê Văn Lộc",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-le-van-loc",
-    "generated": true
-  },
-  "paul-nguyen-ngan": {
-    "src": "/images/generated-saints/paul-nguyen-ngan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Nguyễn Ngân",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-nguyen-ngan",
-    "generated": true
-  },
-  "paul-nguyen-van-my": {
-    "src": "/images/generated-saints/paul-nguyen-van-my.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Nguyễn Văn Mỹ",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-nguyen-van-my",
-    "generated": true
-  },
-  "paul-pham-khac-khoan": {
-    "src": "/images/generated-saints/paul-pham-khac-khoan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Phạm Khắc Khoan",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-pham-khac-khoan",
-    "generated": true
-  },
-  "paul-vu-van-dong": {
-    "src": "/images/generated-saints/paul-vu-van-dong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Paul Vũ Văn Đổng",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/paul-vu-van-dong",
     "generated": true
   },
   "pauline-agonizing-heart-jesus": {
@@ -1991,22 +1567,6 @@
     "source": "/saints/peter-chong-won-ji",
     "generated": true
   },
-  "peter-doan-cong-quy": {
-    "src": "/images/generated-saints/peter-doan-cong-quy.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Đoàn Công Quý",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-doan-cong-quy",
-    "generated": true
-  },
-  "peter-doan-van-van": {
-    "src": "/images/generated-saints/peter-doan-van-van.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Đoàn Văn Vân",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-doan-van-van",
-    "generated": true
-  },
   "peter-hong-pyong-ju": {
     "src": "/images/generated-saints/peter-hong-pyong-ju.webp",
     "alt": "AI-generated artistic interpretation of Saint Peter Hong Pyong-ju",
@@ -2023,14 +1583,6 @@
     "source": "/saints/peter-kwon-tug-in",
     "generated": true
   },
-  "peter-le-tuy": {
-    "src": "/images/generated-saints/peter-le-tuy.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Lê Tùy",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-le-tuy",
-    "generated": true
-  },
   "peter-nam-kyong-mun": {
     "src": "/images/generated-saints/peter-nam-kyong-mun.webp",
     "alt": "AI-generated artistic interpretation of Saint Peter Nam Kyong-mun",
@@ -2039,76 +1591,12 @@
     "source": "/saints/peter-nam-kyong-mun",
     "generated": true
   },
-  "peter-nguyen-ba-tuan": {
-    "src": "/images/generated-saints/peter-nguyen-ba-tuan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Bá Tuần",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-ba-tuan",
-    "generated": true
-  },
-  "peter-nguyen-dich": {
-    "src": "/images/generated-saints/peter-nguyen-dich.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Đích",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-dich",
-    "generated": true
-  },
-  "peter-nguyen-khac-tu": {
-    "src": "/images/generated-saints/peter-nguyen-khac-tu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Khắc Tự",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-khac-tu",
-    "generated": true
-  },
-  "peter-nguyen-van-hieu": {
-    "src": "/images/generated-saints/peter-nguyen-van-hieu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Văn Hiếu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-van-hieu",
-    "generated": true
-  },
-  "peter-nguyen-van-luu": {
-    "src": "/images/generated-saints/peter-nguyen-van-luu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Văn Lựu",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-van-luu",
-    "generated": true
-  },
-  "peter-nguyen-van-tu": {
-    "src": "/images/generated-saints/peter-nguyen-van-tu.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Nguyễn Văn Tự",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-nguyen-van-tu",
-    "generated": true
-  },
   "peter-son-son-ji": {
     "src": "/images/generated-saints/peter-son-son-ji.webp",
     "alt": "AI-generated artistic interpretation of Saint Peter Son Son-ji",
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/peter-son-son-ji",
-    "generated": true
-  },
-  "peter-truong-van-duong": {
-    "src": "/images/generated-saints/peter-truong-van-duong.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Trương Văn Đường",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-truong-van-duong",
-    "generated": true
-  },
-  "peter-truong-van-thi": {
-    "src": "/images/generated-saints/peter-truong-van-thi.webp",
-    "alt": "AI-generated artistic interpretation of Saint Peter Trương Văn Thi",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/peter-truong-van-thi",
     "generated": true
   },
   "peter-yi-ho-yong": {
@@ -2133,14 +1621,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/peter-yu-chong-nyul",
-    "generated": true
-  },
-  "philip-phan-van-minh": {
-    "src": "/images/generated-saints/philip-phan-van-minh.webp",
-    "alt": "AI-generated artistic interpretation of Saint Philip Phan Văn Minh",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/philip-phan-van-minh",
     "generated": true
   },
   "pierre-aumaitre": {
@@ -2207,14 +1687,6 @@
     "source": "/saints/simon-de-rojas",
     "generated": true
   },
-  "simon-phan-dac-hoa": {
-    "src": "/images/generated-saints/simon-phan-dac-hoa.webp",
-    "alt": "AI-generated artistic interpretation of Saint Simon Phan Đắc Hòa",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/simon-phan-dac-hoa",
-    "generated": true
-  },
   "solomon-leclercq": {
     "src": "/images/generated-saints/solomon-leclercq.webp",
     "alt": "AI-generated artistic interpretation of Saint Solomon Leclercq",
@@ -2253,38 +1725,6 @@
     "credit": "Saint Discovery",
     "license": "AI-generated illustration",
     "source": "/saints/thomas-son-cha-son",
-    "generated": true
-  },
-  "thomas-tran-van-thien": {
-    "src": "/images/generated-saints/thomas-tran-van-thien.webp",
-    "alt": "AI-generated artistic interpretation of Saint Thomas Trần Văn Thiện",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/thomas-tran-van-thien",
-    "generated": true
-  },
-  "thomas-vu-quang-toan": {
-    "src": "/images/generated-saints/thomas-vu-quang-toan.webp",
-    "alt": "AI-generated artistic interpretation of Saint Thomas Vũ Quang Toán",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/thomas-vu-quang-toan",
-    "generated": true
-  },
-  "vincent-do-yen": {
-    "src": "/images/generated-saints/vincent-do-yen.webp",
-    "alt": "AI-generated artistic interpretation of Saint Vincent Đỗ Yến",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/vincent-do-yen",
-    "generated": true
-  },
-  "vincent-nguyen-the-diem": {
-    "src": "/images/generated-saints/vincent-nguyen-the-diem.webp",
-    "alt": "AI-generated artistic interpretation of Saint Vincent Nguyễn Thế Điểm",
-    "credit": "Saint Discovery",
-    "license": "AI-generated illustration",
-    "source": "/saints/vincent-nguyen-the-diem",
     "generated": true
   },
   "vincenzo-grossi": {

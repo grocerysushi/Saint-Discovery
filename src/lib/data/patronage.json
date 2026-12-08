@@ -904,7 +904,6 @@
       "label": "catechists",
       "saints": [
         "alexander-of-jerusalem",
-        "andrew-dung-lac",
         "bakhita-of-olossio",
         "charles-borromeo",
         "cyril-of-jerusalem",
@@ -2972,7 +2971,6 @@
         "aetherius",
         "agenoria",
         "anastasia",
-        "andrew-dung-lac",
         "apollinaris",
         "apollonius",
         "blandina",
@@ -3658,7 +3656,6 @@
       "slug": "persecuted-christians",
       "label": "persecuted Christians",
       "saints": [
-        "agnes-le-thi-thanh",
         "anna-wang",
         "chaeremon",
         "jose-sanchez-del-rio",
@@ -5513,20 +5510,6 @@
       ]
     },
     {
-      "slug": "vietnam",
-      "label": "Vietnam",
-      "saints": [
-        "andrew-dung-lac"
-      ]
-    },
-    {
-      "slug": "vietnamese-mothers",
-      "label": "Vietnamese mothers",
-      "saints": [
-        "agnes-le-thi-thanh"
-      ]
-    },
-    {
       "slug": "vineyards",
       "label": "vineyards",
       "saints": [
@@ -5901,16 +5884,6 @@
         "label": "gardeners"
       }
     ],
-    "agnes-le-thi-thanh": [
-      {
-        "slug": "vietnamese-mothers",
-        "label": "Vietnamese mothers"
-      },
-      {
-        "slug": "persecuted-christians",
-        "label": "persecuted Christians"
-      }
-    ],
     "agnes-of-assisi": [
       {
         "slug": "young-women",
@@ -6279,20 +6252,6 @@
       {
         "slug": "reconciliations",
         "label": "reconciliations"
-      }
-    ],
-    "andrew-dung-lac": [
-      {
-        "slug": "vietnam",
-        "label": "Vietnam"
-      },
-      {
-        "slug": "catechists",
-        "label": "catechists"
-      },
-      {
-        "slug": "martyrs",
-        "label": "martyrs"
       }
     ],
     "andrew-kim-taegon": [
