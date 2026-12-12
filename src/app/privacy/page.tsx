@@ -5,10 +5,10 @@ import { breadcrumbJsonLd, serializeJsonLd, socialMetadata } from "@/lib/seo";
 const PATH = "/privacy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics on the production site unless you turn analytics off, and no email collection.";
+  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics and Traceleaf on the production site unless you turn analytics off, and no email collection.";
 
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
-const EFFECTIVE_DATE = "December 11, 2026";
+const EFFECTIVE_DATE = "December 12, 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
               <p>
                 Saint Discovery is a free Catholic saint quiz and directory. You can take the quiz
                 and read every page without creating an account or giving us your name. This site
-                collects no email addresses. On the production site it loads Google Analytics
+                collects no email addresses. On the production site it uses Google Analytics and Traceleaf
                 unless you turn analytics off, your browser sends Do Not Track or
                 Global Privacy Control, or you are looking at a local preview. Your answers and scores stay in your browser tab.
                 We request public saint information to display your result.
@@ -171,7 +171,7 @@ export default function PrivacyPage() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 This site sets no cookies of its own. On the production site, at
-                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it loads Google Analytics
+                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it uses Google Analytics and Traceleaf
                 unless you have turned analytics off or your browser sends Do Not Track or Global
                 Privacy Control.
               </p>
@@ -179,6 +179,23 @@ export default function PrivacyPage() {
                 Google Analytics measures which pages are read and how visits unfold. It uses
                 cookies and browser identifiers. Google Signals is off, and advertising
                 personalisation signals are off.
+              </p>
+              <p>
+                Traceleaf is our private analytics dashboard. Your browser stores a random
+                visitor ID and a session ID. We start a new session after 30 minutes of
+                inactivity and replace the visitor ID after 180 days of inactivity.
+                A random quiz attempt ID stays in the tab while you take the quiz.
+                Turning analytics off clears these IDs on this device.
+              </p>
+              <p>
+                Our server forwards page paths, referring domains, device categories,
+                load times and interactions to Traceleaf. We count quiz starts, numbered
+                steps, completions and load errors, directory searches, birthday lookups,
+                sharing actions and clicks to the quiz, App Store and Ko-fi. We exclude
+                search terms, birthdays, quiz answers, scores, payment details and full
+                referring URLs from Traceleaf. We group all shared result links together
+                so their addresses do not reveal the match in these reports.
+                Reading a saint’s biography records that public page path.
               </p>
               <p>
                 Saint Discovery does not display ads.

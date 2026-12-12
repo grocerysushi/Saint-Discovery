@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Credit, type PlateArtwork } from "./Plate";
+import { track } from "@/lib/traceleaf-client";
 import { Icon } from "./Icons";
 import { SaveSaint } from "./SavedSaints";
 
@@ -31,6 +32,7 @@ export function BirthdayFinder({ months }: { months: Month[] }) {
       <form autoComplete="off" onSubmit={event => {
         event.preventDefault();
         setSubmitted(true);
+        track("birthday_lookup");
       }}>
         <label>
           <span className="label">Month</span>

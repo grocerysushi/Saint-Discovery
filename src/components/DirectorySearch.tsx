@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { track } from "@/lib/traceleaf-client";
 import { Icon } from "./Icons";
 
 const MONTHS = [
@@ -52,6 +53,12 @@ export function DirectorySearch({
   const moreWrapRef = useRef<HTMLDivElement>(null);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
   const allBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!query.trim()) return;
+    const timer = setTimeout(() => track("directory_search"), 700);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const hasFilters = Boolean(query.trim() || gender || month || letter);
 

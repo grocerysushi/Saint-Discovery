@@ -7,6 +7,7 @@ import { SaveSaint } from "@/components/SavedSaints";
 import { Portrait, Plate, type PlateArtwork } from "@/components/Plate";
 import { companionDays, companionDocument } from "@/lib/saint-companion";
 
+import { track } from "@/lib/traceleaf-client";
 import { RESULT_KEY } from "@/lib/quiz-storage";
 
 const TRAIT_LABELS = [
@@ -80,7 +81,10 @@ export function ResultView({ support }: { support: React.ReactNode }) {
         setSaints(map);
         setState("ready");
       })
-      .catch(() => setState("error"));
+      .catch(() => {
+        track("quiz_load_error");
+        setState("error");
+      });
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

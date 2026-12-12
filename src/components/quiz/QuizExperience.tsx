@@ -16,6 +16,7 @@ import {
   type WeightedOption,
 } from "@/lib/scoring";
 
+import { resetAttempt, track } from "@/lib/traceleaf-client";
 import { PROGRESS_KEY, RESULT_KEY } from "@/lib/quiz-storage";
 import { Icon, SunCross } from "@/components/Icons";
 
@@ -107,6 +108,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
       setGender(restored.gender);
       setAnswers(restored.answers);
     } else {
+      resetAttempt();
       setOrder(shuffleOptions(questions).map((question) => question.options));
     }
     setReady(true);
@@ -127,6 +129,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
 
   useEffect(() => {
     if (!ready) return;
+    if (step > 0) track("quiz_step", step);
     headingRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   }, [ready, step]);
@@ -159,6 +162,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
       } catch {
         /* Ignore storage failures; navigation still proceeds. */
       }
+      track("quiz_complete");
       router.push("/quiz/result");
     },
     [clusters, moments, order, router],
@@ -180,6 +184,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
   }, [answers]);
 
   const startOver = useCallback(() => {
+    resetAttempt();
     setGender(null);
     setAnswers([]);
     setOrder(shuffleOptions(questions).map((question) => question.options));

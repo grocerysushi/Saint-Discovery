@@ -1,8 +1,10 @@
 import Script from "next/script";
+import { Traceleaf } from "./Traceleaf";
 
 // Google tag for the GA4 property the live site already uses. It runs before
 // hydration so an early page view is not missed, and only when the visitor has
 // not refused analytics and the page is served from a production hostname.
+const traceleafEnabled = Boolean(process.env.TRACELEAF_SITES_TOKEN);
 const BOOTSTRAP = `(function () {
   var key = 'sd:privacy:v1';
   var disabledKey = 'ga-disable-G-C75CMC27YN';
@@ -23,6 +25,7 @@ const BOOTSTRAP = `(function () {
   });
   if (!allowed() || ['www.saintdiscoveryquiz.com', 'saintdiscoveryquiz.com'].indexOf(location.hostname) === -1) return;
   window[disabledKey] = false;
+  window.traceleafEnabled = ${traceleafEnabled};
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   function safeUrl(value) {
@@ -44,9 +47,12 @@ const BOOTSTRAP = `(function () {
 
 export function Analytics() {
   return (
-    // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document -- App Router: this rule only applies to pages/_document.js
-    <Script id="google-analytics" strategy="beforeInteractive">
-      {BOOTSTRAP}
-    </Script>
+    <>
+      {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document -- App Router root layout */}
+      <Script id="google-analytics" strategy="beforeInteractive">
+        {BOOTSTRAP}
+      </Script>
+      {traceleafEnabled && <Traceleaf />}
+    </>
   );
 }

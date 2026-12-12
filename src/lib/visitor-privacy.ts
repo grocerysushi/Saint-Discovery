@@ -2,6 +2,13 @@
 // A stored refusal or classroom setting never expires back into tracking.
 export const PRIVACY_KEY = "sd:privacy:v1";
 export const PRIVACY_DAYS = 180;
+export const TRACELEAF_KEY = "sd:traceleaf:v1";
+export const ATTEMPT_KEY = "sd:traceleaf:attempt";
+
+export function clearTraceleaf() {
+  try { localStorage.removeItem(TRACELEAF_KEY); } catch { /* Storage unavailable. */ }
+  try { sessionStorage.removeItem(ATTEMPT_KEY); } catch { /* Storage unavailable. */ }
+}
 
 declare global {
   interface Window {
@@ -33,6 +40,7 @@ export function classroomMode(): boolean {
 }
 
 export function savePrivacyChoice(analytics: boolean) {
+  if (!analytics) clearTraceleaf();
   window.localStorage.setItem(
     PRIVACY_KEY,
     JSON.stringify({

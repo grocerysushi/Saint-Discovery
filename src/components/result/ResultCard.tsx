@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/traceleaf-client";
 import { absoluteUrl } from "@/lib/seo";
 import { drawCard, type CardSaint } from "./card-art";
 
@@ -33,6 +34,7 @@ export function ResultCard({ saint }: { saint: CardSaint }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
+      track("result_link_copy");
       setManual(false);
       setStatus("Result link copied.");
     } catch {
@@ -52,6 +54,7 @@ export function ResultCard({ saint }: { saint: CardSaint }) {
         url,
         ...(canShareImage ? { files } : {}),
       });
+      track("result_share");
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       setStatus("Sharing is unavailable. Try copying the link.");
@@ -74,7 +77,7 @@ export function ResultCard({ saint }: { saint: CardSaint }) {
             )}
             {card && (
               <a className={typeof navigator.share === "function" ? "save-button" : "action"}
-                href={card.href} download={card.file.name}>Download card</a>
+                href={card.href} download={card.file.name} onClick={() => track("result_card_download")}>Download card</a>
             )}
             <button className="story-link" onClick={copy}>Copy result link</button>
           </div>

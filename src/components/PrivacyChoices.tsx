@@ -60,7 +60,7 @@ export function PrivacyChoices() {
           Your privacy choices
         </h2>
         <p className="mt-4 leading-relaxed text-ink-2">
-          Google Analytics uses cookies to measure visits. Google Signals and ad
+          Google Analytics uses cookies and Traceleaf uses random browser IDs to measure visits and quiz progress. Google Signals and ad
           personalization are off. Saint Discovery runs without ads.
         </p>
         <p role="status" className="mt-4 text-ink-2">
