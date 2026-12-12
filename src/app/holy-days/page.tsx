@@ -103,7 +103,7 @@ export default function HolyDaysPage() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <nav aria-label="Breadcrumb" className="label text-ink-3">
           <Link href="/" className="hover:text-gold">
             Home
@@ -112,12 +112,12 @@ export default function HolyDaysPage() {
           <span className="text-ink-2">Holy days &amp; solemnities</span>
         </nav>
 
-        <header className="mt-14 max-w-3xl">
+        <header className="mt-9 max-w-5xl">
           <p className="label text-gold">Catholic liturgical calendar</p>
           <h1 className="display-xl mt-6">
             Catholic Holy Days of Obligation &amp; Major Solemnities
           </h1>
-          <p className="mt-8 text-xl leading-relaxed text-ink-2">
+          <p className="mt-6 max-w-3xl text-xl leading-relaxed text-ink-2">
             Canon law names ten universal holy days in the Latin Catholic Church. On the days these
             solemnities occur in the U.S. liturgical calendar, they take the place of the{" "}
             <Link
@@ -134,7 +134,7 @@ export default function HolyDaysPage() {
           <h2 id="holy-days-table" className="display-md text-gold">
             The 10 universal holy days
           </h2>
-          <div className="mt-6 overflow-x-auto border rule bg-night-2">
+          <div className="holy-dates mt-6 overflow-x-auto border rule bg-night-2">
             <table className="w-full border-collapse text-left text-sm text-ink-2">
               <thead>
                 <tr className="border-b rule text-ink">
@@ -156,10 +156,10 @@ export default function HolyDaysPage() {
                         {solemnity.title}
                       </Link>
                     </td>
-                    <td className="px-5 py-4">{solemnity.dateRule.traditionalDate}</td>
-                    <td className="px-5 py-4">{date2026}</td>
-                    <td className="px-5 py-4">{date2027}</td>
-                    <td className="px-5 py-4">{solemnity.usStatus}</td>
+                    <td data-label="Traditional date" className="px-5 py-4">{solemnity.dateRule.traditionalDate}</td>
+                    <td data-label="2026 (U.S.)" className="px-5 py-4">{date2026}</td>
+                    <td data-label="2027 (U.S.)" className="px-5 py-4">{date2027}</td>
+                    <td data-label="U.S. status" className="px-5 py-4">{solemnity.usStatus}</td>
                   </tr>
                 ))}
               </tbody>

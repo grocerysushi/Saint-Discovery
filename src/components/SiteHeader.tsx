@@ -1,46 +1,65 @@
+"use client";
+
 import Link from "next/link";
-import { GuidesMenu } from "@/components/GuidesMenu";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import { GUIDES, GuidesMenu } from "./GuidesMenu";
+import { SavedSaints } from "./SavedSaints";
+import { Icon, SunCross } from "./Icons";
+
+const links = [
+  { href: "/saints", label: "Saints directory" },
+  { href: "/patron-saint-of", label: "Patron saints" },
+  { href: "/saint-of-day", label: "Saint of the day" },
+];
 
 export function SiteHeader() {
-  return (
-    <header className="site-header sticky top-0 z-40 border-b rule bg-night/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
-        <Link href="/" className="group flex items-baseline gap-2.5">
-          <span aria-hidden="true" className="text-lg text-gold">
-            ✣
-          </span>
-          <span className="font-display text-xl tracking-tight text-ink transition-colors group-hover:text-gold">
-            Saint Discovery
-          </span>
-        </Link>
+  const pathname = usePathname();
+  const menu = useRef<HTMLDialogElement>(null);
 
-        <nav aria-label="Primary" className="ml-auto flex flex-wrap items-center gap-x-7 gap-y-3">
-          <Link
-            href="/saints"
-            className="label text-ink-2 transition-colors hover:text-gold"
-          >
-            Saints
-          </Link>
-          <Link
-            href="/patron-saint-of"
-            className="label text-ink-2 transition-colors hover:text-gold"
-          >
-            Patron saints
-          </Link>
-          <Link
-            href="/saint-of-day"
-            className="label text-ink-2 transition-colors hover:text-gold"
-          >
-            Saint of the day
-          </Link>
+  function navLink({ href, label }: typeof links[number]) {
+    const active = pathname === href || pathname.startsWith(href + "/");
+    return (
+      <Link key={href} href={href} aria-current={active ? "page" : undefined}
+        prefetch={false} onClick={() => menu.current?.close()}>
+        {label}
+      </Link>
+    );
+  }
+
+  return (
+    <header className="site-header">
+      <div className="masthead">
+        <Link href="/" className="wordmark">
+          <SunCross />Saint Discovery
+        </Link>
+        <nav className="desktop-links" aria-label="Primary">
+          {links.map(navLink)}
           <GuidesMenu />
-          <Link
-            href="/quiz"
-            className="label bg-gold px-5 py-3 text-night transition-colors hover:bg-gold-deep"
-          >
-            Take the quiz
-          </Link>
         </nav>
+        <div className="header-actions">
+          <SavedSaints />
+          <Link className="action" href="/quiz">Take the quiz <Icon name="arrow" size={17} /></Link>
+          <button className="icon-action menu-trigger" onClick={() => menu.current?.showModal()}
+            aria-label="Open menu" aria-haspopup="dialog">
+            <Icon name="menu" size={24} />
+          </button>
+        </div>
+        <dialog ref={menu} aria-label="Site menu" className="mobile-menu">
+          <div className="flex items-center justify-between">
+            <span className="wordmark"><SunCross />Saint Discovery</span>
+            <button className="icon-action" aria-label="Close menu" onClick={() => menu.current?.close()}>
+              <Icon name="close" size={24} />
+            </button>
+          </div>
+          <nav aria-label="Mobile">
+            {links.map(navLink)}
+            <p className="label mt-6 mb-2 text-gold">Guides</p>
+            {GUIDES.map(navLink)}
+            {navLink({ href: "/about", label: "About Saint Discovery" })}
+          </nav>
+          <Link className="action" href="/quiz" onClick={() => menu.current?.close()}>Take the quiz <Icon name="arrow" /></Link>
+        </dialog>
       </div>
     </header>
   );

@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { SaveSaint } from "@/components/SavedSaints";
 import type { CalendarDay, Commemoration } from "@/lib/calendar";
 import { formatDay } from "@/lib/calendar";
 import type { DailySolemnity } from "@/lib/daily-solemnities";
 import { solemnityPlate } from "@/lib/daily-solemnities";
 import { plateFor, plateNames } from "@/lib/plate";
 import type { Saint } from "@/lib/types";
-import { Bleed, Plate } from "@/components/Plate";
+import { Portrait, Plate } from "@/components/Plate";
 import { LocalDateNotice } from "@/components/LocalDateNotice";
 
 const ROMAN = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
@@ -50,14 +51,11 @@ export function DayView({
     return (
       <main id="main">
         <section>
-          <Bleed
+          <Portrait
             artwork={artwork}
-            priority
-            sizes="100vw"
-            className="min-h-[78vh]"
           >
-            <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-24 sm:px-8">
-              <nav aria-label="Breadcrumb" className="label mb-12 text-ink-2">
+            <div className="portrait-text">
+              <nav aria-label="Breadcrumb" className="label mb-7 text-ink-2">
                 <Link href="/" className="hover:text-gold">
                   Home
                 </Link>
@@ -116,7 +114,7 @@ export function DayView({
                 </Link>
               </div>
             </div>
-          </Bleed>
+          </Portrait>
         </section>
 
         <section className="reveal border-t rule bg-night">
@@ -224,15 +222,12 @@ export function DayView({
     <main id="main">
       {/* The day opens on the life itself. */}
       <section>
-        <Bleed
+        <Portrait
           artwork={plateFor(saint)}
-          priority
-          sizes="100vw"
           transitionName={mainName}
-          className="min-h-[78vh]"
         >
-          <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-24 sm:px-8">
-            <nav aria-label="Breadcrumb" className="label mb-12 text-ink-2">
+          <div className="portrait-text">
+            <nav aria-label="Breadcrumb" className="label mb-7 text-ink-2">
               <Link href="/" className="hover:text-gold">
                 Home
               </Link>
@@ -282,6 +277,7 @@ export function DayView({
               >
                 Read the full story →
               </Link>
+              <SaveSaint slug={saint.slug} name={saint.name} />
               <Link
                 href="/saint-of-day/archive"
                 className="label text-ink-2 underline underline-offset-4 hover:text-gold"
@@ -290,7 +286,7 @@ export function DayView({
               </Link>
             </div>
           </div>
-        </Bleed>
+        </Portrait>
       </section>
 
       {commemoration.others.length > 0 ? (

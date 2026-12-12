@@ -21,7 +21,7 @@ export interface PlateArtwork {
  * required to carry. Shared by the framed plate and the full-bleed artwork so
  * neither can quietly lose it.
  */
-function Credit({ artwork, className = "" }: { artwork: PlateArtwork; className?: string }) {
+export function Credit({ artwork, className = "" }: { artwork: PlateArtwork; className?: string }) {
   const externalSource =
     typeof artwork.source === "string" && artwork.source.startsWith("http");
 
@@ -160,106 +160,39 @@ export function Plate({
   );
 }
 
-interface BleedProps {
+interface PortraitProps {
   artwork: PlateArtwork;
-  priority?: boolean;
-  sizes?: string;
-  className?: string;
   transitionName?: string;
-  /** How much night is laid over the artwork. */
-  veil?: "deep" | "soft" | "none";
-  /** Show the credit over the foot of the image. */
-  credit?: boolean;
-  /** An atmospheric layer over the veil and under the content: it never covers the type. */
   layer?: ReactNode;
-  children?: ReactNode;
+  children: ReactNode;
 }
 
-const VEILS = {
-  deep: "bg-gradient-to-t from-night via-night/60 to-transparent lg:bg-[linear-gradient(90deg,rgba(11,10,8,0.9)_0%,rgba(11,10,8,0.62)_40%,rgba(11,10,8,0.12)_68%,transparent_100%),linear-gradient(0deg,rgba(11,10,8,0.8)_0%,rgba(11,10,8,0.18)_28%,transparent_55%)]",
-  soft: "bg-gradient-to-t from-night/65 via-transparent to-transparent",
-  none: "",
-};
-
-/**
- * Artwork presented in full (never cropped) over a soft blurred ambient echo of
- * the painting so the entire work stays visible on both portrait and widescreen
- * screens. Never wrap this in a link: the credit carries its own source link.
- */
-export function Bleed({
-  artwork,
-  priority = false,
-  sizes = "100vw",
-  className = "",
-  transitionName,
-  veil = "deep",
-  credit = true,
-  layer,
-  children,
-}: BleedProps) {
-  const hasOverlayContent = Boolean(children);
-
+/** Keep each work intact, with its attribution alongside the introductory text. */
+export function Portrait({ artwork, transitionName, layer, children }: PortraitProps) {
   const image = (
-    /* eslint-disable-next-line @next/next/no-img-element -- artwork ships as pre-built local responsive variants, so there is nothing left for next/image to optimise */
-    <img
-      src={artwork.src}
-      srcSet={artwork.srcSet ?? undefined}
-      sizes={artwork.srcSet ? sizes : undefined}
-      alt={artwork.alt}
-      width={artwork.width ?? undefined}
-      height={artwork.height ?? undefined}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      fetchPriority={priority ? "high" : undefined}
-      className={
-        "h-full w-full object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,0.65)] " +
-        (hasOverlayContent ? "object-top lg:object-right" : "object-center")
-      }
-    />
+    // eslint-disable-next-line @next/next/no-img-element -- responsive variants are already generated
+    <img src={artwork.src} srcSet={artwork.srcSet ?? undefined}
+      sizes={artwork.srcSet ? "(max-width: 760px) 85vw, 38vw" : undefined}
+      alt={artwork.alt} width={artwork.width ?? undefined} height={artwork.height ?? undefined}
+      decoding="async" fetchPriority="high" />
   );
 
   return (
-    <div className={"relative overflow-hidden bg-night " + className}>
-      {/* Soft blurred ambient backdrop fills widescreen margins without cropping the painting. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={artwork.src}
-          alt=""
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          className="h-full w-full scale-110 object-cover opacity-30 blur-2xl saturate-125"
-        />
+    <div className="portrait-intro">
+      <div className="portrait-grid page-width">
+        {children}
+        <figure>
+          <div className="portrait-frame">
+            {transitionName ? (
+              <ViewTransition name={transitionName} share="morph" default="none">
+                {image}
+              </ViewTransition>
+            ) : image}
+            {layer && <div className="absolute inset-0 pointer-events-none">{layer}</div>}
+          </div>
+          <figcaption><Credit artwork={artwork} className="text-xs" /></figcaption>
+        </figure>
       </div>
-
-      {/* Full, uncropped painting framed with breathing room above the credit bar. */}
-      <div
-        className={
-          "absolute inset-0 " +
-          (hasOverlayContent
-            ? "px-4 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-14 lg:pr-12"
-            : "p-6 pb-14 sm:p-10 sm:pb-16")
-        }
-      >
-        {transitionName ? (
-          <ViewTransition name={transitionName} share="morph" default="none">
-            {image}
-          </ViewTransition>
-        ) : (
-          image
-        )}
-      </div>
-
-      {veil !== "none" ? (
-        <div aria-hidden="true" className={"pointer-events-none absolute inset-0 " + VEILS[veil]} />
-      ) : null}
-      {layer ? <div className="pointer-events-none absolute inset-0 z-[5]">{layer}</div> : null}
-      <div className="relative z-10 h-full">{children}</div>
-      {credit ? (
-        <div className="absolute inset-x-4 bottom-3 z-10 text-right">
-          <Credit artwork={artwork} className="text-xs" />
-        </div>
-      ) : null}
     </div>
   );
 }

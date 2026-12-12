@@ -16,8 +16,9 @@ import {
   type WeightedOption,
 } from "@/lib/scoring";
 
-const PROGRESS_KEY = "saint-discovery:quiz-progress:v1";
-const RESULT_KEY = "saint-discovery:quiz-result:v3";
+import { PROGRESS_KEY, RESULT_KEY } from "@/lib/quiz-storage";
+import { Icon, SunCross } from "@/components/Icons";
+
 const LETTERS = ["A", "B", "C", "D"];
 
 type Gender = "Male" | "Female";
@@ -193,6 +194,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
   useEffect(() => {
     if (!ready || paused || gender === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]") || event.repeat) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const current = order[answers.length];
       if (!current) return;
@@ -221,10 +223,14 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
   const currentOptions = gender === null ? [] : (order[answers.length] ?? []);
   const currentQuestion = gender === null ? null : questions[answers.length];
   const progress = Math.round((step / totalSteps) * 100);
-  const numeral = String(step + 1).padStart(2, "0");
+  const pauseDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (paused) pauseDialog.current?.showModal();
+    else pauseDialog.current?.close();
+  }, [paused]);
 
   return (
-    <div className="candle mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col px-5 py-12 sm:px-8 sm:py-16">
+    <div className="quiz-panel">
       {/* Progress */}
       <div className="flex items-center justify-between gap-4">
         <p className="label text-ink-3">
@@ -247,48 +253,42 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
         aria-valuemax={totalSteps}
         aria-valuenow={step}
         aria-valuetext={step + " of " + totalSteps + " steps completed"}
-        className="mt-3 h-px w-full bg-ink/15"
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ink/10"
       >
-        <div className="h-px bg-gold transition-all" style={{ width: progress + "%" }} />
+        <div className="h-full rounded-full bg-gold transition-all" style={{ width: progress + "%" }} />
       </div>
 
       {/* Keyed by step, so each question rises into place instead of being
           swapped in. */}
-      <div key={step} className="enter flex-1">
+      <div key={step} className="enter">
         {gender === null ? (
           <section>
-            <p className="label mt-12 text-gold">Let us start with you</p>
-            <div className="relative mt-6">
-              <p aria-hidden="true" className="display-numeral select-none text-ink/6">
-                {numeral}
-              </p>
+            <div className="quiz-symbol"><SunCross /></div>
+            <div className="mt-4">
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="display-lg relative -mt-4 outline-none sm:-mt-14"
+                className="display-lg outline-none"
               >
                 What is your gender?
               </h1>
             </div>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-2">
+            <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ink-2">
               Your answer determines whether your match is selected from male or female saints.
             </p>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {(["Male", "Female"] as const).map((option, index) => (
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              {(["Male", "Female"] as const).map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => setGender(option)}
-                  className={
-                    "enter enter-" + (index + 1) +
-                    " border rule bg-night-2 px-6 py-8 text-left font-display text-3xl text-ink transition-colors hover:border-gold hover:bg-night-3"
-                  }
+                  className="answer-choice justify-between font-display text-3xl"
                 >
-                  {option}
+                  {option} <Icon name="arrow" />
                 </button>
               ))}
             </div>
-            <p className="label mt-10 text-ink-3">
+            <p className="mt-7 text-sm font-ui text-ink-3">
               {questions.length} questions to follow · about 3–5 minutes · no account needed
             </p>
             <p className="mt-3 text-sm text-ink-3">
@@ -300,30 +300,27 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
           </section>
         ) : (
           <section>
-            <p className="label mt-12 text-gold">Take a moment to reflect</p>
-            <div className="relative mt-6">
-              <p aria-hidden="true" className="display-numeral select-none text-ink/6">
-                {numeral}
-              </p>
+            <p className="label mt-8 text-gold">Take a moment to reflect</p>
+            <div className="mt-4">
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="display-lg relative -mt-4 outline-none sm:-mt-14"
+                className="display-lg outline-none"
               >
                 {currentQuestion?.text}
               </h1>
             </div>
-            <ul className="mt-10 space-y-3">
+            <ul className="mt-6 space-y-3">
               {currentOptions.map((option, index) => (
-                <li key={option.id} className={"enter enter-" + Math.min(index + 1, 4)}>
+                <li key={option.id}>
                   <button
                     type="button"
                     onClick={() => answer(option.id)}
-                    className="group flex w-full items-start gap-5 border rule bg-night-2 px-6 py-5 text-left transition-colors hover:border-gold hover:bg-night-3"
+                    className="answer-choice"
                   >
                     <span
                       aria-hidden="true"
-                      className="font-display text-2xl text-gold transition-colors group-hover:text-ink"
+                      className="answer-letter"
                     >
                       {LETTERS[index]}
                     </span>
@@ -344,7 +341,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
               ))}
             </ul>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t rule pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t rule pt-5">
               <button
                 type="button"
                 onClick={back}
@@ -352,7 +349,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
               >
                 ← Previous question
               </button>
-              <p className="label text-ink-3">Press 1–4 to answer</p>
+              <p className="label hidden sm:block text-ink-3">Press 1–4 to answer</p>
             </div>
             <p className="mt-4 text-sm text-ink-3">
               Progress is saved in this browser tab. Start over clears your answers.
@@ -368,39 +365,35 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
         )}
       </div>
 
-      {paused ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pause-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-night/85 px-5 backdrop-blur-sm"
-        >
-          <div className="w-full max-w-md border rule bg-night-2 p-8">
-            <h2 id="pause-title" className="display-md">
-              Come back to it.
-            </h2>
-            <p className="mt-4 text-ink-2">
-              Your progress stays in this browser tab. Take a breath or explore without starting
-              over. Browser settings may limit recovery.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setPaused(false)}
-                className="label bg-gold px-5 py-3 text-night transition-colors hover:bg-gold-deep"
-              >
-                Keep going
-              </button>
-              <Link
-                href="/"
-                className="label border border-ink/40 px-5 py-3 text-ink transition-colors hover:bg-ink hover:text-night"
-              >
-                Pause and explore
-              </Link>
-            </div>
-          </div>
+      <dialog
+        ref={pauseDialog}
+        onCancel={() => setPaused(false)}
+        className="pause-dialog"
+        aria-labelledby="pause-title"
+      >
+        <h2 id="pause-title" className="display-md">
+          Come back to it.
+        </h2>
+        <p className="mt-4 text-ink-2">
+          Your progress stays in this browser tab. Take a breath or explore without starting
+          over. Browser settings may limit recovery.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => setPaused(false)}
+            className="label bg-gold px-5 py-3 text-night transition-colors hover:bg-gold-deep"
+          >
+            Keep going
+          </button>
+          <Link
+            href="/"
+            className="label border border-ink/40 px-5 py-3 text-ink transition-colors hover:bg-ink hover:text-night"
+          >
+            Pause and explore
+          </Link>
         </div>
-      ) : null}
+      </dialog>
     </div>
   );
 }

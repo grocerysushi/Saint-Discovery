@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllSaints, getSaintBySlug } from "@/lib/saints";
-import { Bleed, Plate } from "@/components/Plate";
+import { Portrait, Plate } from "@/components/Plate";
 import { CandleLightLazy } from "@/components/CandleLightLazy";
 import { DirectorySearch } from "@/components/DirectorySearch";
 import { getPatronLinksForSaint, getTopicBySlug, titleCaseLabel } from "@/lib/patronage";
@@ -160,35 +160,31 @@ export default async function SaintsDirectoryPage() {
       />
 
       {hero ? (
-        <section>
-          <Bleed
+        <section className="finder-intro">
+          <Portrait
             artwork={plateFor(hero)}
-            priority
-            sizes="100vw"
-            className="min-h-[68vh]"
             layer={<CandleLightLazy />}
           >
-            <div className="mx-auto flex min-h-[68vh] max-w-7xl flex-col justify-end px-5 pt-24 pb-20 sm:px-8">
-              <p className="label enter text-gold">The directory</p>
+            <div className="portrait-text">
+              <p className="label enter text-gold">Saints directory</p>
               <h1 className="display-hero enter enter-1 mt-8 max-w-2xl">
-                Every saint, <span className="whitespace-nowrap">A to Z</span>
+                Saints <em>A to Z</em>
               </h1>
               <p className="enter enter-2 mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
-                {saints.length} lives are gathered here. Browse portrait cards, filter by feast
-                month or search by name, patronage or country.
+                Explore {saints.length} lives by name, patronage, country or feast day.
               </p>
               <div className="enter enter-3 mt-8 flex flex-wrap items-center gap-6">
                 <a
-                  href="#catalogue"
-                  className="label bg-gold px-7 py-4 text-night transition-colors hover:bg-gold-deep"
+                  href="#saint-search"
+                  className="label hidden md:inline-block bg-gold px-7 py-4 text-night transition-colors hover:bg-gold-deep"
                 >
-                  Search all {saints.length} saints ↓
+                  Search saints ↓
                 </a>
                 <Link
                   href="/patron-saint-of"
                   className="label text-ink-2 underline underline-offset-4 hover:text-gold"
                 >
-                  Browse by patronage
+                  Patron saints
                 </Link>
                 <Link
                   href="/holy-days"
@@ -196,50 +192,12 @@ export default async function SaintsDirectoryPage() {
                 >
                   10 major holy days
                 </Link>
-              </div>
-            </div>
-          </Bleed>
-        </section>
-      ) : null}
-
-      {/* Curated visual entry point so visitors meet iconic lives before browsing the full directory. */}
-      {featured.length > 0 ? (
-        <section aria-labelledby="featured-saints-title" className="border-t rule bg-night">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="label text-gold">Begin with a familiar life</p>
-                <h2 id="featured-saints-title" className="display-lg mt-4">
+                <a className="label text-ink-2 underline underline-offset-4 hover:text-gold" href="#featured-saints-title">
                   Featured saints
-                </h2>
+                </a>
               </div>
-              <Link
-                href="/quiz"
-                className="label text-gold underline underline-offset-4 hover:text-ink"
-              >
-                Not sure where to start? Take the quiz →
-              </Link>
             </div>
-            <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((saint, index) => (
-                <li key={saint.slug}>
-                  <Plate
-                    artwork={plateFor(saint)}
-                    number={String(index + 1)}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 28vw"
-                    transitionName={featuredPlateNames[index]}
-                    href={"/saints/" + saint.slug}
-                    title={saint.name}
-                    caption={
-                      [saint.feast_day ? `Feast · ${saint.feast_day}` : null, saint.dates]
-                        .filter(Boolean)
-                        .join(" · ") || undefined
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
+          </Portrait>
         </section>
       ) : null}
 
@@ -251,7 +209,7 @@ export default async function SaintsDirectoryPage() {
                 key={letter}
                 id={"letter-" + letter}
                 data-letter-section={letter}
-                className="mt-16 scroll-mt-36"
+                className="mt-8 scroll-mt-36"
               >
                 <div className="flex items-baseline justify-between border-b rule pb-3">
                   <h2 className="display-md text-gold">{letter}</h2>
@@ -351,6 +309,47 @@ export default async function SaintsDirectoryPage() {
           </div>
         </DirectorySearch>
       </div>
+
+      {/* Featured reading beyond the search results. */}
+      {featured.length > 0 ? (
+        <section aria-labelledby="featured-saints-title" className="border-t rule bg-night">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="label text-gold">Begin with a familiar life</p>
+                <h2 id="featured-saints-title" className="display-lg mt-4">
+                  Featured saints
+                </h2>
+              </div>
+              <Link
+                href="/quiz"
+                className="label text-gold underline underline-offset-4 hover:text-ink"
+              >
+                Not sure where to start? Take the quiz →
+              </Link>
+            </div>
+            <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((saint, index) => (
+                <li key={saint.slug}>
+                  <Plate
+                    artwork={plateFor(saint)}
+                    number={String(index + 1)}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 28vw"
+                    transitionName={featuredPlateNames[index]}
+                    href={"/saints/" + saint.slug}
+                    title={saint.name}
+                    caption={
+                      [saint.feast_day ? `Feast · ${saint.feast_day}` : null, saint.dates]
+                        .filter(Boolean)
+                        .join(" · ") || undefined
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

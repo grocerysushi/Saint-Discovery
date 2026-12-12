@@ -31,3 +31,9 @@ New reviewed illustrations can be imported with:
 
 Images are bundled with the site; visitors never trigger image-generation API
 calls and no image-generation API key is needed in production.
+
+## Homepage fresco
+
+`francis-assisi.webp` is an original AI-generated illustration of Francis of Assisi
+with a dove, created for Saint Discovery using OpenAI ImageGen. The caption on the
+homepage opens the artwork disclosure and a link to the biography.

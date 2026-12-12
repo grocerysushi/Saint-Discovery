@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/inter";
 import "./globals.css";
@@ -9,7 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const HOME_TITLE = "Saint Discovery: whose story will speak to yours?";
+const HOME_TITLE = "Saint Discovery: Which Catholic saint are you?";
 
 // Canonical URLs are set per page rather than here, so a page that forgets
 // one stays uncanonicalised instead of silently pointing at the home page.
@@ -56,8 +57,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0a08",
-  colorScheme: "dark",
+  themeColor: "#fcf9f2",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

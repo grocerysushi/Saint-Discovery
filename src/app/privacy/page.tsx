@@ -8,7 +8,7 @@ const DESCRIPTION =
   "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics and Google AdSense on the production site unless you turn analytics off, and no email collection.";
 
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
-const EFFECTIVE_DATE = "December 6, 2026";
+const EFFECTIVE_DATE = "December 11, 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -121,6 +121,11 @@ export default function PrivacyPage() {
                 progress and results are kept in memory while the page stays open and may be lost on
                 refresh. You can also delete them yourself by clearing this site’s data in your
                 browser settings.
+              </p>
+              <p>
+                Choosing “Save saint” keeps the saint’s name and identifier in local storage on
+                this device, even after you close the tab. Open Saved saints to remove individual
+                entries, or clear site data to remove the whole list.
               </p>
               <p>
                 If you change your privacy choice, this site stores that choice in this browser’s

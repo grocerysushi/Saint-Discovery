@@ -9,8 +9,8 @@ const ChristmasTreeScene = dynamic(
 );
 
 /**
- * Displays a realistic Three.js candlelit Christmas tree in the dark left
- * margin of the homepage hero throughout December (Dec 1 – Dec 31) and
+ * Displays a realistic Three.js candlelit Christmas tree in the closing
+ * section of the homepage throughout December (Dec 1 – Dec 31) and
  * automatically removes it on January 1 in each visitor's local timezone.
  *
  * Outside December, the Three.js scene chunk is never loaded or mounted.

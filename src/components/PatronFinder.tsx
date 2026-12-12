@@ -50,12 +50,12 @@ export default function PatronFinder({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <div className="border rule bg-night-2 p-6 sm:p-8">
+    <div className="mx-auto max-w-7xl px-5 pt-7 pb-20 sm:px-8">
+      <div className="rounded-xl border rule bg-night-2 p-5 sm:p-7">
         <label htmlFor="patron-search" className="label block text-gold">
           Find a guide or patronage
         </label>
-        <div className="mt-4 flex items-center gap-4 border border-ink/30 bg-night px-5 focus-within:border-gold">
+        <div className="mt-4 flex items-center gap-4 rounded-lg border border-ink/30 bg-night px-5 focus-within:border-gold">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -76,7 +76,7 @@ export default function PatronFinder({
             placeholder="Try students, grief or Joseph"
             aria-describedby="patron-search-help"
             autoComplete="off"
-            className="w-full min-w-0 bg-transparent py-4 text-lg text-ink placeholder:text-ink-3 focus:outline-none"
+            className="w-full min-w-0 bg-transparent py-3 text-lg text-ink placeholder:text-ink-3 focus:outline-none"
           />
           {hasQuery ? (
             <button

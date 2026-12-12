@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SaveSaint } from "@/components/SavedSaints";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getAllSaints, getSaintBySlug, getRelatedSaints } from "@/lib/saints";
 import { canonicalSaintSlug } from "@/lib/saint-reviews";
 import { plateFor, plateNames } from "@/lib/plate";
-import { Bleed, Plate } from "@/components/Plate";
+import { Portrait, Plate } from "@/components/Plate";
 import { socialMetadata } from "@/lib/seo";
 
 interface PageProps {
@@ -56,14 +57,11 @@ export default async function SharedResultPage({ params }: PageProps) {
   return (
     <main id="main">
       <section>
-        <Bleed
+        <Portrait
           artwork={plateFor(saint)}
-          priority
-          sizes="100vw"
           transitionName={mainPlateName}
-          className="min-h-[80vh]"
         >
-          <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-24 sm:px-8">
+          <div className="portrait-text">
             <p className="label text-gold">A Saint Discovery quiz match</p>
             <h1 className="display-hero mt-6 max-w-5xl">{saint.name}</h1>
             {saint.feast_day ? (
@@ -89,10 +87,11 @@ export default async function SharedResultPage({ params }: PageProps) {
               >
                 Read their story →
               </Link>
+              <SaveSaint slug={saint.slug} name={saint.name} />
             </div>
             <p className="label mt-8 text-ink-3">Free · No account needed · About 3–5 minutes</p>
           </div>
-        </Bleed>
+        </Portrait>
       </section>
 
       {related.length > 0 ? (

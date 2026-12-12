@@ -57,7 +57,7 @@ export default async function ArchivePage() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <nav aria-label="Breadcrumb" className="label text-ink-3">
           <Link href="/" className="hover:text-gold">
             Home
@@ -70,9 +70,9 @@ export default async function ArchivePage() {
           <span className="text-ink-2">Archive</span>
         </nav>
 
-        <header className="mt-14">
-          <p className="label text-gold">The calendar</p>
-          <h1 className="display-xl mt-6">Every day, all year</h1>
+        <header className="mt-9">
+          <p className="label text-gold">Saint of the day</p>
+          <h1 className="display-xl mt-6">Feast day calendar</h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
             {days.length} days of the year carry a reviewed feast day in this catalogue. On the ten
             major Catholic solemnities (including movable U.S. Sundays), the solemnity takes the
@@ -88,10 +88,21 @@ export default async function ArchivePage() {
           </p>
         </header>
 
-        <div className="mt-20 grid gap-x-14 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        <nav aria-label="Jump to month" className="months" id="months">
+          {months.map(({ name }) => (
+            <a key={name} href={"#" + name.toLowerCase()} aria-label={name}>
+              {name.slice(0, 3)}
+            </a>
+          ))}
+        </nav>
+
+        <div className="calendar-grid mt-10 grid gap-x-12 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {months.map((month) => (
-            <section key={month.name}>
-              <h2 className="display-md text-gold">{month.name}</h2>
+            <section key={month.name} id={month.name.toLowerCase()}>
+              <div className="flex items-baseline justify-between">
+                <h2 className="display-md text-gold">{month.name}</h2>
+                <a href="#months" className="text-sm font-ui text-ink-3 hover:text-gold">Months ↑</a>
+              </div>
               <ol className="mt-6 border-t rule">
                 {month.days.map((day) => {
                   const solemnity = fixedSolemnityForDay(day.month, day.day);

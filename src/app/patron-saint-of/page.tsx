@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getAllSaints, getSaintBySlug } from "@/lib/saints";
 import { plateFor } from "@/lib/plate";
-import { Bleed } from "@/components/Plate";
+import { Portrait } from "@/components/Plate";
 import { CandleLightLazy } from "@/components/CandleLightLazy";
 import PatronFinder, { type FinderGuide, type FinderTopic } from "@/components/PatronFinder";
 import { PATRON_TOPICS, titleCaseLabel } from "@/lib/patronage";
@@ -93,27 +93,24 @@ export default async function PatronIndexPage() {
       />
 
       {hero ? (
-        <section>
-          <Bleed
+        <section className="finder-intro">
+          <Portrait
             artwork={plateFor(hero)}
-            priority
-            sizes="100vw"
-            className="min-h-[60vh]"
             layer={<CandleLightLazy />}
           >
-            <div className="mx-auto flex min-h-[60vh] max-w-7xl flex-col justify-end px-5 pt-24 pb-20 sm:px-8">
+            <div className="portrait-text">
               <p className="label enter text-gold">
-                Patron saints &amp; spiritual companions
+                Patronage guide
               </p>
               <h1 className="display-hero enter enter-1 mt-8 max-w-5xl">
-                A saint for what life brings.
+                Find a patron saint
               </h1>
               <p className="enter enter-2 mt-8 max-w-xl text-xl leading-relaxed text-ink-2">
                 A new responsibility. A difficult choice. Someone you love. Find a saint’s story
                 to explore, with guides that explain each connection and its sources.
               </p>
             </div>
-          </Bleed>
+          </Portrait>
         </section>
       ) : null}
 

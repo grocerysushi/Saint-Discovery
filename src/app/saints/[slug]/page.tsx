@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SaveSaint } from "@/components/SavedSaints";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getAllSaints, getAllSaintSlugs, getSaintBySlug, getRelatedSaints } from "@/lib/saints";
 import { canonicalSaintSlug, getBiographyReview } from "@/lib/saint-reviews";
 import { getPatronLinksForSaint, titleCaseLabel } from "@/lib/patronage";
 import { plateFor, plateNames } from "@/lib/plate";
-import { Bleed, Plate } from "@/components/Plate";
+import { Portrait, Plate } from "@/components/Plate";
 import type { Saint } from "@/lib/types";
 import {
   articleJsonLd,
@@ -159,22 +160,19 @@ export default async function SaintPage({ params }: PageProps) {
         }}
       />
 
-      {/* The life opens on its own portrait, with the name set across it. */}
+      {/* Portrait and introduction */}
       <section>
-        <Bleed
+        <Portrait
           artwork={artwork}
-          priority
-          sizes="100vw"
           transitionName={mainPlateName}
-          className="min-h-[78vh]"
         >
-          <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-24 sm:px-8">
-            <nav aria-label="Breadcrumb" className="label mb-12 text-ink-2">
+          <div className="portrait-text">
+            <nav aria-label="Breadcrumb" className="label mb-7 text-ink-2">
               <Link href="/" className="hover:text-gold">
                 Home
               </Link>
               <span aria-hidden="true"> / </span>
-              <span>Saints</span>
+              <Link href="/saints" prefetch={false} className="hover:text-gold">Saints</Link>
               <span aria-hidden="true"> / </span>
               <span className="text-ink">{saint.name}</span>
             </nav>
@@ -198,10 +196,13 @@ export default async function SaintPage({ params }: PageProps) {
               <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
                 {saint.heroSummary ?? biography[0] ?? ""}
               </p>
-              <p className="label mt-6 text-ink-3">About {minutes} min · biography</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                {biography.length > 0 && <a className="action" href="#biography">Read biography · {minutes} min</a>}
+                <SaveSaint slug={saint.slug} name={saint.name} />
+              </div>
             </header>
           </div>
-        </Bleed>
+        </Portrait>
       </section>
 
       {/* At a glance */}

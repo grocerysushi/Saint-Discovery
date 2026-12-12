@@ -10,7 +10,7 @@ import {
 } from "@/lib/daily-solemnities";
 import { getSaintBySlug } from "@/lib/saints";
 import { plateFor, plateNames } from "@/lib/plate";
-import { Bleed, Plate } from "@/components/Plate";
+import { Portrait, Plate } from "@/components/Plate";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -94,9 +94,9 @@ export default async function HolyDayDetailPage({ params }: PageProps) {
       />
 
       <section>
-        <Bleed artwork={artwork} priority sizes="100vw" className="min-h-[68vh]">
-          <div className="mx-auto flex min-h-[68vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-20 sm:px-8">
-            <nav aria-label="Breadcrumb" className="label mb-12 text-ink-2">
+        <Portrait artwork={artwork}>
+          <div className="portrait-text">
+            <nav aria-label="Breadcrumb" className="label mb-7 text-ink-2">
               <Link href="/" className="hover:text-gold">
                 Home
               </Link>
@@ -114,7 +114,7 @@ export default async function HolyDayDetailPage({ params }: PageProps) {
               {solemnity.summary}
             </p>
           </div>
-        </Bleed>
+        </Portrait>
       </section>
 
       <section className="border-t rule bg-night-2">

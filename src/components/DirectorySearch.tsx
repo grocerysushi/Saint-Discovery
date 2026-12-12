@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { Icon } from "./Icons";
 
 const MONTHS = [
   "January",
@@ -113,6 +114,15 @@ export function DirectorySearch({
     }
   }, [query, gender, month, letter, view, limit, hasFilters, total]);
 
+  function filterByLetter(value: string) {
+    setLetter(current => current === value ? "" : value);
+    setLimit(BATCH_SIZE);
+    // The sticky alphabet can be used far down the page. Return to the first match.
+    if (root.current && root.current.getBoundingClientRect().top < 0) {
+      root.current.scrollIntoView({ block: "start" });
+    }
+  }
+
   const clearFilters = () => {
     setQuery("");
     setGender("");
@@ -122,26 +132,29 @@ export function DirectorySearch({
   };
 
   return (
-    <div ref={root} data-view={view} className="group/dir">
+    <div ref={root} data-view={view} className="directory group/dir">
       <div className="border-t rule bg-night-2/60">
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="w-full max-w-md">
+            <div className="w-full lg:min-w-72 lg:flex-1">
               <label htmlFor="saint-search" className="label block text-gold">
-                Search the catalogue
+                Search saints
               </label>
-              <input
-                id="saint-search"
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setLimit(BATCH_SIZE);
-                }}
-                autoComplete="off"
-                placeholder="Name, patronage, feast day, or country"
-                className="mt-3 w-full border border-ink/30 bg-night px-5 py-3.5 text-base text-ink placeholder:text-ink-3 focus:border-gold focus:outline-none"
-              />
+              <div className="search-field">
+                <Icon name="search" />
+                <input
+                  id="saint-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setLimit(BATCH_SIZE);
+                  }}
+                  autoComplete="off"
+                  placeholder="Try Francis, Italy or October"
+                  className="min-w-0 flex-1 text-base text-ink placeholder:text-ink-3 focus:outline-none"
+                />
+              </div>
             </div>
 
             <div className="flex flex-wrap items-end gap-4">
@@ -250,17 +263,14 @@ export function DirectorySearch({
       </div>
 
       {/* Interactive A–Z letter bar: click any letter to focus the catalogue cleanly. */}
-      <div className="border-y rule bg-night/95 backdrop-blur-md lg:sticky lg:top-[4.5rem] lg:z-30">
+      <div className="border-y rule bg-night/95 backdrop-blur-md lg:sticky lg:top-[var(--header-size)] lg:z-30">
         <nav aria-label="Filter by first letter" className="mx-auto max-w-7xl px-5 py-3.5 sm:px-8">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
+          <ol className="flex flex-wrap items-center justify-between gap-1">
             <li>
               <button
                 type="button"
                 aria-pressed={letter === ""}
-                onClick={() => {
-                  setLetter("");
-                  setLimit(BATCH_SIZE);
-                }}
+                onClick={() => filterByLetter("")}
                 className={
                   "label px-2.5 py-1.5 transition-colors " +
                   (letter === ""
@@ -276,10 +286,7 @@ export function DirectorySearch({
                 <button
                   type="button"
                   aria-pressed={letter === entry}
-                  onClick={() => {
-                    setLetter((current) => (current === entry ? "" : entry));
-                    setLimit(BATCH_SIZE);
-                  }}
+                  onClick={() => filterByLetter(entry)}
                   className={
                     "label px-2.5 py-1.5 transition-colors " +
                     (letter === entry

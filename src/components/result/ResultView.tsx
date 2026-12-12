@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bleed, Plate, type PlateArtwork } from "@/components/Plate";
+import { SaveSaint } from "@/components/SavedSaints";
+import { Portrait, Plate, type PlateArtwork } from "@/components/Plate";
 import { companionDays, companionDocument } from "@/lib/saint-companion";
 
-const RESULT_KEY = "saint-discovery:quiz-result:v3";
+import { RESULT_KEY } from "@/lib/quiz-storage";
 
 const TRAIT_LABELS = [
   "Contemplative",
@@ -150,10 +151,10 @@ export function ResultView() {
 
   return (
     <>
-      {/* The match arrives as a full-bleed portrait with the name set across it. */}
+      {/* Match, biography and reading list */}
       <section className="enter">
-        <Bleed artwork={match.image} priority sizes="100vw" className="min-h-[82vh]">
-          <div className="mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-end px-5 pt-16 pb-24 sm:px-8">
+        <Portrait artwork={match.image}>
+          <div className="portrait-text">
             <p className="label text-gold">Your saint match</p>
             <h1 className="display-hero mt-6 max-w-5xl">{match.name}</h1>
             {match.feastDay ? (
@@ -180,9 +181,10 @@ export function ResultView() {
               >
                 Read the full story →
               </Link>
+              <SaveSaint slug={match.slug} name={match.name} />
             </div>
           </div>
-        </Bleed>
+        </Portrait>
       </section>
 
       {/* Profile */}
