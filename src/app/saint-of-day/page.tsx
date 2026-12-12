@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllSaints } from "@/lib/saints";
+import { todayFor, type TodayProps } from "@/lib/today";
+import { LocalDaySync } from "@/components/LocalDaySync";
 import {
   commemorationDays,
-  commemorationFor,
+  formatDay,
+  type Commemoration,
   commemorationsFor,
   dayDescription,
   daySlug,
   neighbouringDays,
 } from "@/lib/calendar";
-import { solemnityForCivilDate, solemnityPlate } from "@/lib/daily-solemnities";
+import { solemnityPlate } from "@/lib/daily-solemnities";
 import { plateFor } from "@/lib/plate";
 import { DayView } from "@/components/DayView";
 import {
@@ -20,34 +22,16 @@ import {
   socialMetadata,
 } from "@/lib/seo";
 
-// The page reads the date, so it is served from cache and refreshed hourly
-// rather than rendered on every request.
-export const revalidate = 3600;
-
 const PATH = "/saint-of-day";
 const TITLE = "Saint of the day";
 
-async function today() {
-  const saints = await getAllSaints();
-  const now = new Date();
-  const asked = { year: now.getFullYear(), month: now.getMonth(), day: now.getDate() };
-  const solemnity = solemnityForCivilDate(asked.year, asked.month, asked.day);
-  const exactSaints = commemorationsFor(saints, asked.month, asked.day);
-  const commemoration = commemorationFor(saints, asked.month, asked.day);
-  return {
-    saints,
-    asked,
-    solemnity,
-    exactSaints,
-    commemoration,
-    // Set only when today itself carries no reviewed feast day.
-    requested: commemoration && commemoration.offsetDays !== 0 ? asked : null,
-    todaySlug: daySlug(asked.month, asked.day),
-  };
+function readingDescription(commemoration: Commemoration, asked: { month: number; day: number }) {
+  if (!commemoration.offsetDays) return dayDescription(commemoration.saint, commemoration);
+  return `Featured for ${formatDay(asked.month, asked.day)}. ${commemoration.saint.name} is commemorated on ${formatDay(commemoration.month, commemoration.day)}.`;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { solemnity, commemoration } = await today();
+export async function generateMetadata(props: TodayProps): Promise<Metadata> {
+  const { solemnity, commemoration, asked } = await todayFor(props);
   if (solemnity) {
     const artwork = solemnityPlate(solemnity);
     return {
@@ -71,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
   const saint = commemoration.saint;
-  const description = dayDescription(saint, commemoration);
+  const description = readingDescription(commemoration, asked);
   const artwork = plateFor(saint);
   return {
     title: TITLE,
@@ -87,15 +71,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SaintOfTheDayPage() {
-  const { saints, asked, solemnity, exactSaints, commemoration, requested, todaySlug } =
-    await today();
-  if (!solemnity && !commemoration) notFound();
+export default async function SaintOfTheDayPage(props: TodayProps) {
+  const { saints, key, asked, solemnity, commemoration, celebration } = await todayFor(props);
   const days = commemorationDays(saints);
-  const anchorSlug = commemoration?.slug ?? todaySlug;
-  const { previous, next } = neighbouringDays(days, anchorSlug);
+  const { previous, next } = neighbouringDays(days, daySlug(asked.month, asked.day));
 
   if (solemnity) {
+    const exactSaints = commemorationsFor(saints, asked.month, asked.day);
     const artwork = solemnityPlate(solemnity);
     const relatedSet = new Set(solemnity.relatedSaintSlugs);
     const relatedSaints = solemnity.relatedSaintSlugs
@@ -126,6 +108,7 @@ export default async function SaintOfTheDayPage() {
             ]),
           }}
         />
+        <LocalDaySync dateKey={key} />
         <DayView
           commemoration={null}
           solemnity={solemnity}
@@ -135,14 +118,14 @@ export default async function SaintOfTheDayPage() {
           previous={previous}
           next={next}
           isToday
-          todaySlug={todaySlug}
         />
       </>
     );
   }
 
-  const saint = commemoration!.saint;
-  const description = dayDescription(saint, commemoration!, requested);
+  if (!commemoration) notFound();
+  const saint = commemoration.saint;
+  const description = readingDescription(commemoration, asked);
   const artwork = plateFor(saint);
 
   return (
@@ -165,13 +148,14 @@ export default async function SaintOfTheDayPage() {
           ]),
         }}
       />
+      <LocalDaySync dateKey={key} />
       <DayView
         commemoration={commemoration}
         previous={previous}
         next={next}
-        requested={requested}
+        requested={commemoration.offsetDays ? asked : null}
+        celebration={celebration}
         isToday
-        todaySlug={todaySlug}
       />
     </>
   );

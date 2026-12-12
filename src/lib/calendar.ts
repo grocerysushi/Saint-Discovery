@@ -61,7 +61,9 @@ function byDocumentation(a: Saint, b: Saint): number {
 }
 
 function eligible(saint: Saint): boolean {
-  return saint.kind === "saint" && !saint.directory_only;
+  // getAllSaints already limits the catalogue to published, reviewed entries.
+  // A directory-only saint can have a documented feast without a quiz profile.
+  return saint.kind === "saint";
 }
 
 /** Saints commemorated on a month and day, best documented first. */
@@ -86,11 +88,7 @@ export interface Commemoration {
   offsetDays: number;
 }
 
-/**
- * The commemoration for a day, falling back to the nearest day that has one.
- * Only 309 of 365 days carry a reviewed feast day, so without this the home
- * page would lose its saint of the day for a sixth of the year.
- */
+/** The birthday finder and archive use the nearest recorded feast for gaps. */
 export function commemorationFor(
   saints: Saint[],
   month: number,
@@ -128,6 +126,27 @@ export function commemorationFor(
   return null;
 }
 
+/** For today's reading, avoid repeating yesterday's or tomorrow's lead saint.
+ * Prefer a companion from a nearby feast. The real feast date stays attached.
+ */
+export function dailyCommemoration(saints: Saint[], year: number, month: number, day: number) {
+  const nearest = commemorationFor(saints, month, day);
+  if (!nearest || !nearest.offsetDays) return nearest;
+
+  for (let distance = 1; distance <= 7; distance++) {
+    for (const offset of [-distance, distance]) {
+      const date = new Date(Date.UTC(year, month, day + offset));
+      const m = date.getUTCMonth();
+      const d = date.getUTCDate();
+      const [, companion] = commemorationsFor(saints, m, d);
+      if (companion) {
+        return { saint: companion, others: [], month: m, day: d, slug: daySlug(m, d), offsetDays: offset };
+      }
+    }
+  }
+  return nearest;
+}
+
 export interface CalendarDay {
   month: number;
   day: number;
@@ -135,14 +154,8 @@ export interface CalendarDay {
   saints: Saint[];
 }
 
-let cachedDays: CalendarDay[] | null = null;
-
-/**
- * Every day of the year that carries a commemoration, in calendar order.
- * The catalogue is bundled and static, so the scan is done once per process.
- */
+/** Every reviewed feast in the supplied catalogue, in calendar order. */
 export function commemorationDays(saints: Saint[]): CalendarDay[] {
-  if (cachedDays) return cachedDays;
   const grouped = new Map<number, Saint[]>();
   for (const saint of saints) {
     if (!eligible(saint)) continue;
@@ -160,8 +173,7 @@ export function commemorationDays(saints: Saint[]): CalendarDay[] {
     const day = key % 100;
     days.push({ month, day, slug: daySlug(month, day), saints: list.sort(byDocumentation) });
   }
-  cachedDays = days.sort((a, b) => a.month - b.month || a.day - b.day);
-  return cachedDays;
+  return days.sort((a, b) => a.month - b.month || a.day - b.day);
 }
 
 /** The commemoration for an already-grouped day. */
@@ -209,7 +221,15 @@ export function neighbouringDays(
   slug: string,
 ): { previous: CalendarDay | null; next: CalendarDay | null } {
   const index = days.findIndex((entry) => entry.slug === slug);
-  if (index < 0 || days.length === 0) return { previous: null, next: null };
+  if (index < 0) {
+    const date = parseDaySlug(slug);
+    if (!date || !days.length) return { previous: null, next: null };
+    const after = days.findIndex((entry) =>
+      entry.month > date.month || (entry.month === date.month && entry.day > date.day)
+    );
+    const next = after < 0 ? 0 : after;
+    return { previous: days[(next - 1 + days.length) % days.length], next: days[next] };
+  }
   return {
     previous: days[(index - 1 + days.length) % days.length],
     next: days[(index + 1) % days.length],

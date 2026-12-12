@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllSaints, getSaintBySlug } from "@/lib/saints";
+import { getSaintBySlug } from "@/lib/saints";
 import { plateFor } from "@/lib/plate";
-import { commemorationFor, MONTHS } from "@/lib/calendar";
-import { solemnityForCivilDate, solemnityPlate } from "@/lib/daily-solemnities";
+import { MONTHS } from "@/lib/calendar";
+import { todayFor, type TodayProps } from "@/lib/today";
+import { LocalDaySync } from "@/components/LocalDaySync";
+import { solemnityPlate } from "@/lib/daily-solemnities";
 import { Credit } from "@/components/Plate";
 import { Icon } from "@/components/Icons";
 import { QuizInvitation } from "@/components/QuizInvitation";
@@ -19,10 +21,6 @@ import {
   serializeJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
-
-// The page reads the date, so it is served from cache and refreshed hourly
-// rather than rendered on every request.
-export const revalidate = 3600;
 
 const HERO = SHARE_FALLBACK_SAINT;
 
@@ -41,27 +39,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function HomePage() {
-  const saints = await getAllSaints();
-  const now = new Date();
-  const isDecember = now.getMonth() === 11;
-  const todaySolemnity = solemnityForCivilDate(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate(),
-  );
-  const today = todaySolemnity ? null : commemorationFor(saints, now.getMonth(), now.getDate());
+export default async function HomePage(props: TodayProps) {
+  const { saints, asked, key, solemnity: todaySolemnity, commemoration: today, celebration } =
+    await todayFor(props);
+  const isDecember = asked.month === 11;
   const story = todaySolemnity ? {
     title: todaySolemnity.title,
     label: "Solemnity",
-    date: MONTHS[now.getMonth()] + " " + now.getDate(),
     summary: todaySolemnity.summary,
     href: "/holy-days/" + todaySolemnity.slug,
     artwork: solemnityPlate(todaySolemnity),
   } : today ? {
     title: today.saint.name,
-    label: today.offsetDays === 0 ? "Saint of the day" : "Nearby feast day",
-    date: MONTHS[today.month] + " " + today.day,
+    label: today.offsetDays === 0 ? "Saint of the day" : "Featured saint",
     summary: today.saint.heroSummary ?? today.saint.description,
     href: "/saints/" + today.saint.slug,
     artwork: plateFor(today.saint),
@@ -76,6 +66,7 @@ export default async function HomePage() {
 
   return (
     <main id="main">
+      <LocalDaySync dateKey={key} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd()) }} />
       <section className="home-hero">
         <div className="fresco">
@@ -110,7 +101,7 @@ export default async function HomePage() {
             <div className="section-heading">
               <h2><Icon name="sun" size={29} /><Link href="/saint-of-day">{story.label}</Link></h2>
               <Link className="calendar-link" href="/saint-of-day/archive" title="Browse the calendar">
-                <Icon name="calendar" size={17} />{story.date}
+                <Icon name="calendar" size={17} />{MONTHS[asked.month]} {asked.day}
               </Link>
             </div>
             <div className="daily-content">
@@ -127,6 +118,8 @@ export default async function HomePage() {
               </figure>
               <div>
                 <h3><Link href={story.href}>{story.title}</Link></h3>
+                {today?.offsetDays ? <p className="mt-2 text-sm text-ink-3">Feast day · {today.saint.feast_day}</p> : null}
+                {celebration && <p className="mt-2 text-sm text-ink-3">U.S. calendar · {celebration}</p>}
                 <p className="daily-summary">{story.summary}</p>
                 {todaySolemnity && <p className="mt-2 text-sm text-ink-3">U.S. status · {todaySolemnity.usStatus}</p>}
                 <div className="daily-actions">

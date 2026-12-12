@@ -7,7 +7,6 @@ import { solemnityPlate } from "@/lib/daily-solemnities";
 import { plateFor, plateNames } from "@/lib/plate";
 import type { Saint } from "@/lib/types";
 import { Portrait, Plate } from "@/components/Plate";
-import { LocalDateNotice } from "@/components/LocalDateNotice";
 
 const ROMAN = ["II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
@@ -25,8 +24,7 @@ interface DayViewProps {
   /** Set when the day asked for has no commemoration of its own. */
   requested?: { month: number; day: number } | null;
   isToday?: boolean;
-  /** The server's own date, for the timezone notice on today's page. */
-  todaySlug?: string;
+  celebration?: string | null;
 }
 
 export function DayView({
@@ -39,7 +37,7 @@ export function DayView({
   next,
   requested = null,
   isToday = false,
-  todaySlug,
+  celebration,
 }: DayViewProps) {
   if (solemnity) {
     const activeMonth = date?.month ?? commemoration?.month ?? 0;
@@ -79,10 +77,6 @@ export function DayView({
               <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
                 {solemnity.summary}
               </p>
-
-              {isToday ? (
-                <LocalDateNotice serverSlug={todaySlug ?? ""} />
-              ) : null}
 
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <Link
@@ -248,9 +242,14 @@ export function DayView({
             </nav>
 
             <p className="label text-gold">
-              {formatDay(commemoration.month, commemoration.day)}
+              {requested && isToday
+                ? "Featured saint · " + formatDay(requested.month, requested.day)
+                : formatDay(commemoration.month, commemoration.day)}
             </p>
             <h1 className="display-hero mt-6 max-w-5xl">{saint.name}</h1>
+            {celebration && (
+              <p className="mt-4 text-ink-2">U.S. calendar · {celebration}</p>
+            )}
             {saint.feast_day ? (
               <p className="label mt-6 text-ink-2">Feast day · {saint.feast_day}</p>
             ) : null}
@@ -260,14 +259,11 @@ export function DayView({
 
             {requested ? (
               <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-3">
-                No commemoration is recorded for {formatDay(requested.month, requested.day)}. The
-                nearest day with a reviewed feast day is{" "}
-                {formatDay(commemoration.month, commemoration.day)}.
+                We have no reviewed saint for {formatDay(requested.month, requested.day)}.{" "}
+                {isToday
+                  ? "Today’s reading features a saint from a nearby feast day."
+                  : "The nearest reviewed feast day is " + formatDay(commemoration.month, commemoration.day) + "."}
               </p>
-            ) : null}
-
-            {isToday ? (
-              <LocalDateNotice serverSlug={todaySlug ?? commemoration.slug} />
             ) : null}
 
             <div className="mt-10 flex flex-wrap items-center gap-6">

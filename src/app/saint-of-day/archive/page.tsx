@@ -109,7 +109,7 @@ export default async function ArchivePage() {
                   const solemnity = fixedSolemnityForDay(day.month, day.day);
                   return (
                     <li key={day.slug} className="border-b rule">
-                      {/* Prefetching is off: 309 day links would otherwise queue 309 route requests. */}
+                      {/* Avoid prefetching every calendar day. */}
                       <Link
                         href={"/saint-of-day/" + day.slug}
                         prefetch={false}

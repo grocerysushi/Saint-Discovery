@@ -910,6 +910,11 @@ export function formatCivilDateLong(civilDate: string): string {
   });
 }
 
+/** The U.S. liturgical observance can differ from the directory reading. */
+export function calendarCelebration(year: number, month: number, day: number) {
+  return LITURGICAL_DAYS[isoDate(year, month, day)]?.celebration ?? null;
+}
+
 export function getSolemnityBySlug(slug: string): DailySolemnity | undefined {
   return BY_SLUG.get(slug);
 }

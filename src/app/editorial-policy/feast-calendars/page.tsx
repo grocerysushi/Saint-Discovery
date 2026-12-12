@@ -196,13 +196,14 @@ export default function FeastCalendarsPage() {
                 treating those calendars as interchangeable.
               </p>
               <p>
-                This is a recurring reading guide. The page names the saint and the feast day
-                recorded for that date; it does not describe the celebration assigned in a
-                particular year, which Sundays, seasons, and higher-ranking celebrations can change.
-                On a date with no reviewed feast day in our directory, the page shows the nearest
-                day that has one and says so. We do not turn a non-person observance into a saint
-                biography. This selection does not replace your parish’s approved calendar or Mass
-                readings.
+                The daily reading follows your local date. On the ten major solemnities
+                covered by our guides we feature the solemnity. On other days we show
+                the U.S. calendar observance separately when available. If the directory
+                has no reviewed feast for today, we feature a saint from a nearby date,
+                preferring a companion so you can read a different life each day. We
+                label the actual feast date. The birthday finder and archive use the
+                nearest recorded feast. These readings do not replace your parish’s
+                approved calendar or Mass readings.
               </p>
               <p>
                 If you find a discrepancy, send the page URL and the relevant calendar edition or

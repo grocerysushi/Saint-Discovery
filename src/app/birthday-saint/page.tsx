@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function BirthdayPage() {
   const saints = await getAllSaints();
-  // Use the same eligibility, ordering and nearest-date rules as the daily calendar.
+  // Use the archive’s eligibility, ordering and nearest-date rules.
   // A leap year includes all possible birthdays. Only the index goes to the browser.
   const months = MONTHS.map((name, month) => ({
     name,
