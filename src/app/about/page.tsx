@@ -126,9 +126,7 @@ export default async function AboutPage() {
                 >
                   editorial approach
                 </Link>{" "}
-                for how we use sources, describe uncertainty, and accept corrections. The site
-                loads Google AdSense, which may show advertising. The quiz and learning resources
-                remain free to use.
+                for how we use sources, describe uncertainty, and accept corrections. Every page is free to use and ad-free.
               </p>
             </div>
           </section>

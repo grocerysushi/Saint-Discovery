@@ -1,3 +1,4 @@
+import { Support } from "./Support";
 import Link from "next/link";
 import { PrivacyChoices } from "@/components/PrivacyChoices";
 import { SITE_NAME } from "@/lib/seo";
@@ -9,6 +10,7 @@ const columns = {
     ["Saints directory", "/saints"],
     ["Patron saints", "/patron-saint-of"],
     ["Saint of the day", "/saint-of-day"],
+    ["Birthday saint finder", "/birthday-saint"],
     ["Feast calendar", "/saint-of-day/archive"],
   ],
   Guides: [
@@ -36,6 +38,7 @@ export function SiteFooter() {
               Saint Discovery is an independent project, not an official Church publication. AI
               tools assist with research and writing.
             </p>
+            <Support compact />
           </div>
           {Object.entries(columns).map(([label, links]) => (
             <nav key={label} aria-label={label}>

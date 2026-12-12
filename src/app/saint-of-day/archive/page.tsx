@@ -78,6 +78,7 @@ export default async function ArchivePage() {
             major Catholic solemnities (including movable U.S. Sundays), the solemnity takes the
             place of the Saint of the Day.
           </p>
+          <Link className="story-link mt-4" href="/birthday-saint">Find a saint for your birthday →</Link>
           <p className="mt-6">
             <Link
               href="/holy-days"

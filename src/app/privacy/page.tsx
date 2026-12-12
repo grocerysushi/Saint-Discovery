@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, serializeJsonLd, socialMetadata } from "@/lib/seo";
 const PATH = "/privacy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics and Google AdSense on the production site unless you turn analytics off, and no email collection.";
+  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics on the production site unless you turn analytics off, and no email collection.";
 
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
 const EFFECTIVE_DATE = "December 11, 2026";
@@ -20,7 +20,7 @@ const SECTIONS = [
   { id: "short-version", title: "The short version" },
   { id: "browser", title: "What stays in your browser" },
   { id: "servers", title: "What our servers receive" },
-  { id: "cookies", title: "Cookies, analytics and advertising" },
+  { id: "cookies", title: "Cookies and analytics" },
   { id: "choices", title: "Your choices" },
   { id: "third-parties", title: "Third-party requests" },
   { id: "elsewhere", title: "The rest of Saint Discovery" },
@@ -88,11 +88,10 @@ export default function PrivacyPage() {
               <p>
                 Saint Discovery is a free Catholic saint quiz and directory. You can take the quiz
                 and read every page without creating an account or giving us your name. This site
-                collects no email addresses. On the production site it loads Google Analytics and
-                Google AdSense unless you turn analytics off, your browser sends Do Not Track or
-                Global Privacy Control, or you are looking at a local preview. Your quiz progress
-                and result stay in the browser tab where you took the quiz and are never sent to a
-                server.
+                collects no email addresses. On the production site it loads Google Analytics
+                unless you turn analytics off, your browser sends Do Not Track or
+                Global Privacy Control, or you are looking at a local preview. Your answers and scores stay in your browser tab.
+                We request public saint information to display your result.
               </p>
             </div>
           </section>
@@ -114,13 +113,15 @@ export default function PrivacyPage() {
                 the quiz. Your individual answers are not included in the saved result.
               </p>
               <p>
-                None of this is sent to a server or included in a link you share. Starting a new
-                quiz clears the saved result and any unfinished progress, and choosing to start over
-                clears your progress. Session storage normally ends when the tab closes, although
-                browser session-restoration settings can retain it. If browser storage is blocked,
-                progress and results are kept in memory while the page stays open and may be lost on
-                refresh. You can also delete them yourself by clearing this site’s data in your
-                browser settings.
+                Your browser creates your share card. The card and public link identify the
+                matched saint. Neither includes your answers, scores or gender preference.
+                You choose whether to share them. Session storage normally ends when the tab
+                closes, though browser settings can restore it. Clearing site data removes it.
+              </p>
+              <p>
+                The birthday finder uses only a month and day. It looks up the date in your
+                browser without saving it or including it in the URL. Opening a biography
+                requests that saint’s page.
               </p>
               <p>
                 Choosing “Save saint” keeps the saint’s name and identifier in local storage on
@@ -166,11 +167,11 @@ export default function PrivacyPage() {
 
           <section id="cookies" className="mt-16 scroll-mt-24 border-t rule pt-10">
             <p className="label text-gold">Are you tracked?</p>
-            <h2 className="display-lg mt-4">Cookies, analytics and advertising</h2>
+            <h2 className="display-lg mt-4">Cookies and analytics</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 This site sets no cookies of its own. On the production site, at
-                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it loads two Google scripts
+                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it loads Google Analytics
                 unless you have turned analytics off or your browser sends Do Not Track or Global
                 Privacy Control.
               </p>
@@ -180,9 +181,7 @@ export default function PrivacyPage() {
                 personalisation signals are off.
               </p>
               <p>
-                Google AdSense loads on public pages under the same choice and may use cookies to
-                serve and measure advertising. This site publishes an ads.txt file that declares
-                its publisher ID.
+                Saint Discovery does not display ads.
               </p>
               <p>
                 Local previews and any other hostname are never tracked, and no Google script is
@@ -197,8 +196,8 @@ export default function PrivacyPage() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 The footer of every page has a Privacy &amp; cookie choices control. From there you
-                can turn analytics off or turn it back on. Turning analytics off also stops the
-                advertising script from loading and deletes the Google Analytics cookies this site
+                can turn analytics off or turn it back on. Turning analytics off stops future
+                analytics requests and deletes the Google Analytics cookies this site
                 can reach.
               </p>
               <p>
@@ -219,10 +218,13 @@ export default function PrivacyPage() {
                 to the organisations that published those sources, and following one is your choice.
               </p>
               <p>
-                When analytics and advertising are on, your browser also sends requests to Google:
-                the tag from googletagmanager.com, the advertising script from googlesyndication.com,
-                and measurement and advertising requests to Google’s own domains. When analytics is
-                off, none of those requests are made.
+                When analytics is on, your browser loads the Google tag from
+                googletagmanager.com and sends measurement requests to Google.
+              </p>
+              <p>
+                Optional support links open Ko-fi in a new tab. Ko-fi and its payment
+                providers handle one-time and monthly payments under their own terms and
+                privacy policies. This site does not collect card numbers.
               </p>
               <p>
                 The App Store link on the home page leads to Apple, which handles that page under
@@ -257,7 +259,7 @@ export default function PrivacyPage() {
               <p>
                 Our Confirmation and classroom resources may be used with young people. This site
                 asks for no name, no email address, and no account, so a student using it does not
-                hand us personal information. Analytics and advertising are off for any browser that
+                hand us personal information. Analytics is off for any browser that
                 sends Do Not Track or Global Privacy Control, and a teacher can turn analytics off
                 for a shared device from the footer control. Printed worksheets require no signup
                 and do not send written answers to us.

@@ -92,7 +92,7 @@ export default function AppPrivacyPage() {
                 >
                   Saint Discovery website privacy policy
                 </Link>{" "}
-                describes the website, including its analytics and advertising choices. If you open
+                describes the website, including its analytics choices. If you open
                 the website or another service from the app, that service’s privacy practices apply.
               </p>
             </div>
@@ -176,8 +176,7 @@ export default function AppPrivacyPage() {
                 Daily Mass readings open the USCCB website. Some guides, articles, artwork credits
                 and sources also open websites outside the app. Those sites may process your visit
                 and offer their own privacy choices. Saint Discovery website features such as
-                analytics and advertising are governed by the separate website policy and its
-                on-site choices; they are not native app features.
+                analytics and saved saints follow the website’s own privacy policy.
               </p>
             </div>
           </section>

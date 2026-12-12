@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ResultCard } from "./ResultCard";
 import { SaveSaint } from "@/components/SavedSaints";
 import { Portrait, Plate, type PlateArtwork } from "@/components/Plate";
 import { companionDays, companionDocument } from "@/lib/saint-companion";
@@ -51,7 +52,7 @@ function readResult(): StoredResult | null {
   }
 }
 
-export function ResultView() {
+export function ResultView({ support }: { support: React.ReactNode }) {
   const [result, setResult] = useState<StoredResult | null>(null);
   const [saints, setSaints] = useState<Record<string, ResultSaint>>({});
   const [state, setState] = useState<"loading" | "ready" | "empty" | "error">("loading");
@@ -182,10 +183,13 @@ export function ResultView() {
                 Read the full story →
               </Link>
               <SaveSaint slug={match.slug} name={match.name} />
+              <a className="story-link" href="#share">Share result</a>
             </div>
           </div>
         </Portrait>
       </section>
+
+      <ResultCard key={match.slug} saint={match} />
 
       {/* Profile */}
       <section id="profile" className="reveal border-t rule bg-night-2">
@@ -324,6 +328,8 @@ export function ResultView() {
           </div>
         </section>
       ) : null}
+
+      {support}
 
       {/* Close */}
       <section className="border-t rule">

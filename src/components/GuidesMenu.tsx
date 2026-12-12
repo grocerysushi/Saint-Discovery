@@ -7,6 +7,11 @@ import { useEffect, useId, useRef, useState } from "react";
 
 export const GUIDES = [
   {
+    href: "/birthday-saint",
+    label: "Birthday saint finder",
+    description: "Meet a saint celebrated on your birthday.",
+  },
+  {
     href: "/saint-of-day/archive",
     label: "Feast calendar",
     description: "Look up a saint by month and day.",

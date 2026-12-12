@@ -326,7 +326,7 @@ export default function EditorialPolicy() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 The quiz, biographies, and learning resources are free to use. Saint Discovery
-                loads Google AdSense, which may show advertising on public pages. See our{" "}
+                runs without ads. Voluntary support has no bearing on editorial decisions. See our{" "}
                 <Link
                   href="/privacy"
                   prefetch={false}

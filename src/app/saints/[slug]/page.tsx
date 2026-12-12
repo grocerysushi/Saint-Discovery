@@ -1,3 +1,4 @@
+import { Support } from "@/components/Support";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SaveSaint } from "@/components/SavedSaints";
@@ -522,6 +523,7 @@ export default async function SaintPage({ params }: PageProps) {
           </Link>
         </div>
       </section>
+      <Support />
     </main>
   );
 }

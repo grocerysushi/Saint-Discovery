@@ -1,3 +1,4 @@
+import { Support } from "@/components/Support";
 import type { Metadata } from "next";
 import { ResultView } from "@/components/result/ResultView";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function ResultPage() {
   return (
     <main id="main">
-      <ResultView />
+      <ResultView support={<Support />} />
     </main>
   );
 }

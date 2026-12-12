@@ -68,6 +68,7 @@ export default async function HomePage() {
   } : null;
 
   const destinations = [
+    { href: "/birthday-saint", title: "Birthday saint finder", note: "Look up the feast on your birthday", icon: "calendar" },
     { href: "/saints", title: "Saints directory", note: `Explore all ${saints.length} biographies`, icon: "book" },
     { href: "/patron-saint-of", title: "Patron saints", note: "Find a saint by cause or vocation", icon: "heart" },
     { href: "/confirmation-saint-guide", title: "Confirmation guide", note: "Choose a saint to walk with you", icon: "cross" },
