@@ -72,9 +72,8 @@ export default async function AboutPage() {
               friendship with someone who ran the race before you — welcome.
             </p>
             <p>
-              The quiz is free, requires no account, and always will. Your result stays in the
-              browser tab where you took it, so you can read a biography and come back to it without
-              repeating the quiz, and nothing you answer is sent to a server. Our{" "}
+              The quiz is free, requires no account, and always will. Your result stays in this
+              tab unless you choose to keep it in this browser for later. Your answers stay on your device. Our{" "}
               <Link href="/privacy" prefetch={false} className="text-gold underline underline-offset-4">
                 privacy policy
               </Link>{" "}

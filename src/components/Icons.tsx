@@ -1,4 +1,6 @@
 const paths = {
+  home: "M3 10l9-8 9 8v11h-7v-7h-4v7H3Z",
+  download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
   arrow: "M3 12h17m-7-7 7 7-7 7",
   bookmark: "M5 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18l-7-5-7 5Z",
   clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2",

@@ -14,6 +14,7 @@ const columns = {
     ["Feast calendar", "/saint-of-day/archive"],
   ],
   Guides: [
+    ["All resources", "/resources"],
     ["Holy days", "/holy-days"],
     ["Confirmation guide", "/confirmation-saint-guide"],
     ["Guided reading", "/resources/reading"],

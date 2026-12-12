@@ -1,6 +1,6 @@
 import { Icon } from "./Icons";
 
-const supportUrl = "https://ko-fi.com/saintquiz";
+export const supportUrl = "https://ko-fi.com/saintquiz";
 
 export function Support({ compact = false }: { compact?: boolean }) {
   const link = (

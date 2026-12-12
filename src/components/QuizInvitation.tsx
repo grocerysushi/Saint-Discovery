@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Icon } from "./Icons";
-import { PROGRESS_KEY, RESULT_KEY } from "@/lib/quiz-storage";
+import { useTabResult, useKeptResult } from "@/lib/kept-result";
+import { PROGRESS_KEY } from "@/lib/quiz-storage";
 
 function status() {
   try {
     if (sessionStorage.getItem(PROGRESS_KEY)) return "paused";
-    if (sessionStorage.getItem(RESULT_KEY)) return "complete";
   } catch {
     return "new";
   }
@@ -22,13 +22,16 @@ function subscribe(update: () => void) {
 
 export function QuizInvitation() {
   const state = useSyncExternalStore(subscribe, status, () => "new");
+  const current = useTabResult();
+  const kept = useKeptResult();
+  const complete = current || kept;
   return (
     <div className="quiz-invitation">
       <Link href="/quiz" className="action">
-        {state === "paused" ? "Resume the quiz" : state === "complete" ? "Retake the quiz" : "Take the quiz"}
+        {state === "paused" ? "Resume the quiz" : complete ? "Retake the quiz" : "Take the quiz"}
         <Icon name="arrow" size={22} />
       </Link>
-      {state === "complete" && <Link className="story-link" href="/quiz/result">View my result <Icon name="arrow" /></Link>}
+      {complete && <Link className="story-link" href={current ? "/quiz/result" : "/quiz/result?saved=1"}>View my result <Icon name="arrow" /></Link>}
     </div>
   );
 }

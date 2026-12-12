@@ -90,7 +90,7 @@ export default function PrivacyPage() {
                 and read every page without creating an account or giving us your name. This site
                 collects no email addresses. On the production site it uses Google Analytics and Traceleaf
                 unless you turn analytics off, your browser sends Do Not Track or
-                Global Privacy Control, or you are looking at a local preview. Your answers and scores stay in your browser tab.
+                Global Privacy Control, or you are looking at a local preview. Your answers and scores stay on your device. You can choose to keep a result in this browser.
                 We request public saint information to display your result.
               </p>
             </div>
@@ -111,6 +111,17 @@ export default function PrivacyPage() {
                 preference, your six trait scores, and the alternative saints in this tab’s session
                 storage. That lets you read a biography and return to your result without repeating
                 the quiz. Your individual answers are not included in the saved result.
+              </p>
+              <p>
+                “Keep my result” optionally saves one match, the six profile percentages,
+                related saints and your current reflection day in local storage. This copy
+                excludes your answers, raw scores and gender preference. It survives closing
+                the tab and is visible to anyone using this browser. A new quiz leaves it
+                in place until you choose to replace it. Select “Forget result” under Saved
+                to remove that copy. Close the quiz tab to end the current session.
+              </p>
+              <p>
+                Dismissing the optional support invitation stores a flag for this tab’s session.
               </p>
               <p>
                 Your browser creates your share card. The card and public link identify the

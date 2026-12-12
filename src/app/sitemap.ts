@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    { url: absoluteUrl("/resources"), lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.8 },
     {
       url: absoluteUrl("/resources/reading"),
       lastModified: CONTENT_UPDATED,

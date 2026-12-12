@@ -5,7 +5,9 @@ import { track } from "@/lib/traceleaf-client";
 import { absoluteUrl } from "@/lib/seo";
 import { drawCard, type CardSaint } from "./card-art";
 
-export function ResultCard({ saint }: { saint: CardSaint }) {
+export function ResultCard({ saint, onDownload, children }: {
+  saint: CardSaint; onDownload: () => void; children: React.ReactNode;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [card, setCard] = useState<{ file: File; href: string } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -77,7 +79,7 @@ export function ResultCard({ saint }: { saint: CardSaint }) {
             )}
             {card && (
               <a className={typeof navigator.share === "function" ? "save-button" : "action"}
-                href={card.href} download={card.file.name} onClick={() => track("result_card_download")}>Download card</a>
+                href={card.href} download={card.file.name} onClick={() => { track("result_card_download"); onDownload(); }}>Download card</a>
             )}
             <button className="story-link" onClick={copy}>Copy result link</button>
           </div>
@@ -85,6 +87,7 @@ export function ResultCard({ saint }: { saint: CardSaint }) {
           <p role="status" className="text-sm text-ink-2">{status}</p>
           {manual && <input className="mt-2 w-full border rule p-2" aria-label="Public result link"
             readOnly value={url} onFocus={e => e.currentTarget.select()} />}
+          {children}
         </div>
       </div>
     </section>

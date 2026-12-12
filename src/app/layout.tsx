@@ -5,6 +5,7 @@ import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import "./discovery.css";
+import "./resources.css";
 import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: "#fcf9f2",
   colorScheme: "light",
 };

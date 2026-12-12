@@ -43,9 +43,6 @@ export const QUIZ_CLUSTERS = data.clusters;
 export const QUIZ_SAINTS: Record<string, ClientSaint> = data.saints;
 export const MATCHING_VERSION_LABEL: string = data.version;
 
-/** Total steps a visitor completes, including the opening question. */
-export const QUIZ_TOTAL_STEPS = QUIZ_QUESTIONS.length + 1;
-
 export function clientSaint(slug: string): ClientSaint | null {
   return QUIZ_SAINTS[slug] ?? null;
 }

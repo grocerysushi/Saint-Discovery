@@ -8,7 +8,10 @@ import { Portrait, Plate, type PlateArtwork } from "@/components/Plate";
 import { companionDays, companionDocument } from "@/lib/saint-companion";
 
 import { track } from "@/lib/traceleaf-client";
-import { RESULT_KEY } from "@/lib/quiz-storage";
+import { useSearchParams } from "next/navigation";
+import { storeResult, useKeptResult, useTabResult, type Match } from "@/lib/kept-result";
+import { supportUrl } from "@/components/Support";
+import { Icon } from "@/components/Icons";
 
 const TRAIT_LABELS = [
   "Contemplative",
@@ -32,45 +35,77 @@ interface ResultSaint {
   image: PlateArtwork;
 }
 
-interface StoredResult {
-  version: number;
-  slug: string;
-  gender: string;
-  scores: Record<string, number>;
-  profile: number[];
-  alternatives: { slug: string; close: boolean }[];
-}
+const DISMISSED = "saint-discovery:support-dismissed";
 
-function readResult(): StoredResult | null {
-  try {
-    const raw = sessionStorage.getItem(RESULT_KEY);
-    if (!raw) return null;
-    const value = JSON.parse(raw);
-    if (value?.version !== 3 || typeof value.slug !== "string") return null;
-    return value as StoredResult;
-  } catch {
-    return null;
+export function ResultView() {
+  const savedOnly = useSearchParams().get("saved") === "1";
+  const current = useTabResult();
+  const kept = useKeptResult();
+  const result = savedOnly && kept ? kept.match : current ?? kept?.match;
+  if (current === undefined) return <p className="page-width py-20" role="status">Preparing your result…</p>;
+  if (!result) {
+    return (
+      <div className="candle mx-auto max-w-2xl px-5 py-32 sm:px-8">
+        <h1 className="display-lg">No quiz result here yet</h1>
+        <p className="mt-8 text-xl leading-relaxed text-ink-2">
+          Complete the quiz to meet your saint. You can keep your result in this browser for your next visit.
+        </p>
+        <Link
+          href="/quiz"
+          className="label mt-10 inline-block bg-gold px-7 py-4 text-night transition-colors hover:bg-gold-deep"
+        >
+          Take the quiz →
+        </Link>
+      </div>
+    );
   }
+
+  const matchKey = JSON.stringify(result);
+  const same = matchKey === JSON.stringify(kept?.match);
+  return (
+    <MatchView key={matchKey} result={result} initialDay={same && kept ? kept.day : 0}
+      saved={same} replacing={!!kept && !same} />
+  );
 }
 
-export function ResultView({ support }: { support: React.ReactNode }) {
-  const [result, setResult] = useState<StoredResult | null>(null);
+function MatchView({ result, initialDay, saved, replacing }: {
+  result: Match; initialDay: number; saved: boolean; replacing: boolean;
+}) {
   const [saints, setSaints] = useState<Record<string, ResultSaint>>({});
-  const [state, setState] = useState<"loading" | "ready" | "empty" | "error">("loading");
-  const [day, setDay] = useState(0);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [day, setDay] = useState(initialDay);
+  const [storageError, setStorageError] = useState(false);
+  const [invitation, setInvitation] = useState<"card" | "reflection" | "dismissed" | null>(null);
+  const [finished, setFinished] = useState(false);
+  const slugs = [result.slug, ...result.alternatives.map((entry) => entry.slug)].join(",");
 
-  // The stored result can only be read after hydration: the server has no
-  // sessionStorage, so the first client render has to match the server's.
-  /* eslint-disable react-hooks/set-state-in-effect */
+  function offerSupport(place: "card" | "reflection") {
+    if (invitation) return;
+    try {
+      if (!sessionStorage.getItem(DISMISSED)) setInvitation(place);
+    } catch { /* Skip the invitation if we cannot remember a dismissal. */ }
+  }
+
+  const invitationContent = (
+    <aside className="support-invite" aria-label="Optional support">
+      <div>
+        <p>Enjoying Saint Discovery? A small tip helps keep it free for everyone.</p>
+        <a className="story-link" href={supportUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="heart" size={16} /> Support on Ko-fi
+        </a>
+      </div>
+      <button className="icon-action" aria-label="Dismiss support invitation" onClick={() => {
+        setInvitation("dismissed");
+        try { sessionStorage.setItem(DISMISSED, "1"); } catch { /* Dismissed for this view. */ }
+      }}>
+        <Icon name="close" size={18} />
+      </button>
+    </aside>
+  );
+
   useEffect(() => {
-    const stored = readResult();
-    if (!stored) {
-      setState("empty");
-      return;
-    }
-    setResult(stored);
-    const slugs = [stored.slug, ...stored.alternatives.map((entry) => entry.slug)];
-    fetch("/api/result?slugs=" + encodeURIComponent(slugs.join(",")))
+    const controller = new AbortController();
+    fetch("/api/result?slugs=" + encodeURIComponent(slugs), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Request failed");
         return response.json();
@@ -82,35 +117,18 @@ export function ResultView({ support }: { support: React.ReactNode }) {
         setState("ready");
       })
       .catch(() => {
+        if (controller.signal.aborted) return;
         track("quiz_load_error");
         setState("error");
       });
-  }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
+    return () => controller.abort();
+  }, [slugs]);
 
   if (state === "loading") {
     return (
       <div className="candle mx-auto max-w-2xl px-5 py-32 sm:px-8" role="status">
         <p className="label text-gold">Preparing your result</p>
         <p className="display-lg mt-6">One moment.</p>
-      </div>
-    );
-  }
-
-  if (state === "empty" || !result) {
-    return (
-      <div className="candle mx-auto max-w-2xl px-5 py-32 sm:px-8">
-        <h1 className="display-lg">Your result is not in this tab</h1>
-        <p className="mt-8 text-xl leading-relaxed text-ink-2">
-          Results are kept in the browser tab where you took the quiz. Take the quiz to meet your
-          saint.
-        </p>
-        <Link
-          href="/quiz"
-          className="label mt-10 inline-block bg-gold px-7 py-4 text-night transition-colors hover:bg-gold-deep"
-        >
-          Take the quiz →
-        </Link>
       </div>
     );
   }
@@ -152,6 +170,7 @@ export function ResultView({ support }: { support: React.ReactNode }) {
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
+    offerSupport("reflection");
   };
 
   return (
@@ -189,11 +208,22 @@ export function ResultView({ support }: { support: React.ReactNode }) {
               <SaveSaint slug={match.slug} name={match.name} />
               <a className="story-link" href="#share">Share result</a>
             </div>
+            <div className="keep-result">
+              <button type="button" className="story-link" onClick={() => setStorageError(!storeResult(saved ? null : result, day))}>
+                <Icon name={saved ? "close" : "bookmark"} size={17} />
+                {saved ? "Forget saved result" : replacing ? "Replace saved result" : "Keep my result"}
+              </button>
+              <p role="status">{saved ? "Saved in this browser. Find it under Saved." :
+                "Keeps your match, profile, related saints and reflection day in this browser. Anyone using it can see them."}</p>
+              {storageError && <p role="alert">Couldn’t update this result. Check your browser’s storage settings.</p>}
+            </div>
           </div>
         </Portrait>
       </section>
 
-      <ResultCard key={match.slug} saint={match} />
+      <ResultCard saint={match} onDownload={() => offerSupport("card")}>
+        {invitation === "card" && invitationContent}
+      </ResultCard>
 
       {/* Profile */}
       <section id="profile" className="reveal border-t rule bg-night-2">
@@ -288,7 +318,10 @@ export function ResultView({ support }: { support: React.ReactNode }) {
                     key={entry.label}
                     type="button"
                     aria-pressed={index === day}
-                    onClick={() => setDay(index)}
+                    onClick={() => {
+                      setDay(index);
+                      if (saved) setStorageError(!storeResult(result, index));
+                    }}
                     className={
                       "label border px-4 py-2.5 transition-colors " +
                       (index === day
@@ -305,6 +338,16 @@ export function ResultView({ support }: { support: React.ReactNode }) {
                 <p className="mt-4 max-w-2xl text-ink-2">{current.copy}</p>
                 <p className="mt-3 max-w-2xl text-ink-3">{current.prompt}</p>
               </div>
+              {day === days.length - 1 && (
+                <div className="mt-6">
+                  {finished ? <p role="status" className="text-gold">Three-day reflection complete.</p> : (
+                    <button type="button" className="action" onClick={() => {
+                      setFinished(true);
+                      offerSupport("reflection");
+                    }}>Finish reflection <Icon name="check" size={17} /></button>
+                  )}
+                </div>
+              )}
               <button
                 type="button"
                 onClick={download}
@@ -315,6 +358,7 @@ export function ResultView({ support }: { support: React.ReactNode }) {
               <p className="mt-3 text-sm text-ink-3">
                 Downloads a reading card. No email or account needed.
               </p>
+              {invitation === "reflection" && invitationContent}
             </div>
           </div>
         </div>
@@ -332,8 +376,6 @@ export function ResultView({ support }: { support: React.ReactNode }) {
           </div>
         </section>
       ) : null}
-
-      {support}
 
       {/* Close */}
       <section className="border-t rule">

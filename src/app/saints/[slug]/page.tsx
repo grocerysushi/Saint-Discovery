@@ -1,3 +1,4 @@
+import { QUIZ_QUESTIONS } from "@/lib/quiz";
 import { Support } from "@/components/Support";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -511,7 +512,7 @@ export default async function SaintPage({ params }: PageProps) {
 
       <section className="candle border-t rule">
         <div className="mx-auto max-w-7xl px-5 py-28 text-center sm:px-8 sm:py-36">
-          <p className="label text-gold">Twenty questions · One life</p>
+          <p className="label text-gold">{QUIZ_QUESTIONS.length} questions · One life</p>
           <h2 className="display-lg mx-auto mt-6 max-w-4xl">
             Meet the saint whose story resembles yours.
           </h2>

@@ -11,7 +11,7 @@ import { SaveSaint } from "@/components/SavedSaints";
 import { CandleLightLazy } from "@/components/CandleLightLazy";
 import { DecemberChristmasTree } from "@/components/DecemberChristmasTree";
 import HomeAppPromotion from "@/components/HomeAppPromotion";
-import { QUIZ_TOTAL_STEPS } from "@/lib/quiz";
+import { QUIZ_QUESTIONS } from "@/lib/quiz";
 import {
   SHARE_FALLBACK_SAINT,
   SITE_DESCRIPTION,
@@ -96,7 +96,7 @@ export default async function HomePage() {
             <p className="hero-intro">Discover a Catholic saint whose story, struggles, and gifts reflect your own.</p>
             <QuizInvitation />
             <ul className="quiz-facts">
-              <li><Icon name="list" size={17} />{QUIZ_TOTAL_STEPS} questions</li>
+              <li><Icon name="list" size={17} />{QUIZ_QUESTIONS.length} questions</li>
               <li><Icon name="clock" size={16} />3–5 minutes</li>
               <li><Icon name="check" size={17} />Free</li>
             </ul>
@@ -141,7 +141,7 @@ export default async function HomePage() {
           </section>
         )}
         <section className="explore">
-          <div className="section-heading"><h2><Icon name="compass" size={26} />Explore</h2></div>
+          <div className="section-heading"><h2><Icon name="compass" size={26} />Explore</h2><Link className="calendar-link" href="/resources">All resources <Icon name="arrow" size={16} /></Link></div>
           {destinations.map(item => (
             <Link href={item.href} key={item.href} prefetch={false}>
               <span className="explore-icon"><Icon name={item.icon} size={22} /></span>

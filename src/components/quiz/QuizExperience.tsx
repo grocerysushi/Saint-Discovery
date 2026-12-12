@@ -91,7 +91,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
   const [paused, setPaused] = useState(false);
 
   const moments = useMemo(() => traitMoments(questions), [questions]);
-  const totalSteps = questions.length + 1;
+  const count = questions.length;
 
   // Saved progress can only be read after hydration: the server has no
   // sessionStorage, so the first client render has to match the server's.
@@ -227,7 +227,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
   // above and swaps the screen in one step.
   const currentOptions = gender === null ? [] : (order[answers.length] ?? []);
   const currentQuestion = gender === null ? null : questions[answers.length];
-  const progress = Math.round((step / totalSteps) * 100);
+  const progress = Math.round((answers.length / count) * 100);
   const pauseDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (paused) pauseDialog.current?.showModal();
@@ -239,7 +239,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
       {/* Progress */}
       <div className="flex items-center justify-between gap-4">
         <p className="label text-ink-3">
-          Step {step + 1} of {totalSteps}
+          {step === 0 ? "Match preference" : "Question " + step + " of " + count}
         </p>
         {gender !== null ? (
           <button
@@ -255,9 +255,9 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
         role="progressbar"
         aria-label="Quiz progress"
         aria-valuemin={0}
-        aria-valuemax={totalSteps}
-        aria-valuenow={step}
-        aria-valuetext={step + " of " + totalSteps + " steps completed"}
+        aria-valuemax={count}
+        aria-valuenow={answers.length}
+        aria-valuetext={answers.length + " of " + count + " questions answered"}
         className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ink/10"
       >
         <div className="h-full rounded-full bg-gold transition-all" style={{ width: progress + "%" }} />
@@ -275,11 +275,11 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
                 tabIndex={-1}
                 className="display-lg outline-none"
               >
-                What is your gender?
+                Which saints would you like to match with?
               </h1>
             </div>
             <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ink-2">
-              Your answer determines whether your match is selected from male or female saints.
+              Choose a preference for your saint match before the quiz begins.
             </p>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               {(["Male", "Female"] as const).map((option) => (
@@ -352,7 +352,7 @@ export function QuizExperience({ questions, clusters }: QuizExperienceProps) {
                 onClick={back}
                 className="label text-ink-3 transition-colors hover:text-gold"
               >
-                ← Previous question
+                ← {step === 1 ? "Change preference" : "Previous question"}
               </button>
               <p className="label hidden sm:block text-ink-3">Press 1–4 to answer</p>
             </div>

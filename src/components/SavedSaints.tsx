@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, type RefObject, useState, useSyncExternalStore } from "react";
+import { storeResult, useKeptResult } from "@/lib/kept-result";
 import { Icon } from "./Icons";
 
 type Bookmark = { slug: string; name: string };
@@ -78,14 +79,15 @@ export function SaveSaint({ slug, name }: Bookmark) {
   );
 }
 
-export function SavedSaints() {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function SavedSaints({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
+  const kept = useKeptResult();
+  const [removeError, setRemoveError] = useState(false);
   const { saved, toggle, error } = useBookmarks();
   return (
     <>
       <button type="button" className="saved-trigger" aria-label={`Saved saints (${saved.length})`}
         aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <Icon name="bookmark" filled={saved.length > 0} />
+        <Icon name="bookmark" filled={saved.length > 0 || !!kept} />
         <span>Saved{saved.length ? ` (${saved.length})` : ""}</span>
       </button>
       <dialog ref={dialog} aria-labelledby="saved-title" className="saved-dialog">
@@ -94,6 +96,17 @@ export function SavedSaints() {
           <button className="icon-action" onClick={() => dialog.current?.close()} aria-label="Close saved saints"><Icon name="close" /></button>
         </div>
         <p className="mt-3 text-ink-2">Your reading list stays in this browser on this device.</p>
+        {kept && (
+          <div className="kept-links">
+            <Link className="story-link" href="/quiz/result?saved=1" onClick={() => dialog.current?.close()}>
+              View saved quiz result <Icon name="arrow" size={16} />
+            </Link>
+            <button type="button" className="story-link" onClick={() => setRemoveError(!storeResult(null))}>
+              Forget result
+            </button>
+            {removeError && <p role="alert">Unable to remove the result. Check browser storage settings.</p>}
+          </div>
+        )}
         {saved.length ? (
           <ul className="my-6 border-t rule">
             {saved.map(item => (
