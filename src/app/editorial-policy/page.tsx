@@ -325,8 +325,9 @@ export default function EditorialPolicy() {
             <h2 className="display-lg mt-4">Free access</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                The quiz, biographies, and learning resources are free to use. Saint Discovery
-                runs without ads. Voluntary support has no bearing on editorial decisions. See our{" "}
+                The quiz, biographies, and learning resources are free to use. Advertising and
+                voluntary support help fund the site. Advertisers and supporters have no say in
+                our editorial decisions or quiz matches. See our{" "}
                 <Link
                   href="/privacy"
                   prefetch={false}
@@ -334,7 +335,7 @@ export default function EditorialPolicy() {
                 >
                   privacy policy
                 </Link>{" "}
-                for information about data, service providers, and how to turn analytics off.
+                for information about data, service providers, and how to turn off analytics and ads.
               </p>
             </div>
           </section>

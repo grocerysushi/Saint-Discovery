@@ -125,7 +125,8 @@ export default async function AboutPage() {
                 >
                   editorial approach
                 </Link>{" "}
-                for how we use sources, describe uncertainty, and accept corrections. Every page is free to use and ad-free.
+                for how we use sources, describe uncertainty, and accept corrections. Advertising
+                and voluntary support help keep every page free to use.
               </p>
             </div>
           </section>

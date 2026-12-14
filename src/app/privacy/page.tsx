@@ -5,10 +5,10 @@ import { breadcrumbJsonLd, serializeJsonLd, socialMetadata } from "@/lib/seo";
 const PATH = "/privacy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "How Saint Discovery handles data: quiz progress kept in your browser tab, Google Analytics and Traceleaf on the production site unless you turn analytics off, and no email collection.";
+  "Learn how Saint Discovery stores quiz progress, uses Google Analytics, Traceleaf and Mediavine, and lets you turn off analytics and ads.";
 
 const CONTACT_EMAIL = "hello@saintdiscoveryquiz.com";
-const EFFECTIVE_DATE = "December 12, 2026";
+const EFFECTIVE_DATE = "December 14, 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -21,6 +21,7 @@ const SECTIONS = [
   { id: "browser", title: "What stays in your browser" },
   { id: "servers", title: "What our servers receive" },
   { id: "cookies", title: "Cookies and analytics" },
+  { id: "advertising", title: "Advertising" },
   { id: "choices", title: "Your choices" },
   { id: "third-parties", title: "Third-party requests" },
   { id: "elsewhere", title: "The rest of Saint Discovery" },
@@ -88,9 +89,10 @@ export default function PrivacyPage() {
               <p>
                 Saint Discovery is a free Catholic saint quiz and directory. You can take the quiz
                 and read every page without creating an account or giving us your name. This site
-                collects no email addresses. On the production site it uses Google Analytics and Traceleaf
-                unless you turn analytics off, your browser sends Do Not Track or
-                Global Privacy Control, or you are looking at a local preview. Your answers and scores stay on your device. You can choose to keep a result in this browser.
+                collects no email addresses. We use Google Analytics and Traceleaf to measure visits
+                and Mediavine to display ads across the website, including the quiz and results.
+                You can turn these services off under “Privacy &amp; cookie choices” in the footer.
+                Your browser calculates your scores. You can choose to keep a result in this browser.
                 We request public saint information to display your result.
               </p>
             </div>
@@ -181,15 +183,15 @@ export default function PrivacyPage() {
             <h2 className="display-lg mt-4">Cookies and analytics</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                This site sets no cookies of its own. On the production site, at
-                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com, it uses Google Analytics and Traceleaf
-                unless you have turned analytics off or your browser sends Do Not Track or Global
-                Privacy Control.
+                We load Google Analytics, Traceleaf and Mediavine only on
+                www.saintdiscoveryquiz.com and saintdiscoveryquiz.com. We skip them if you
+                opted out, classroom mode is on, or your browser sends Do Not Track or
+                Global Privacy Control.
               </p>
               <p>
                 Google Analytics measures which pages are read and how visits unfold. It uses
-                cookies and browser identifiers. Google Signals is off, and advertising
-                personalisation signals are off.
+                cookies and browser identifiers. We disable Google Signals and ad
+                personalization signals in Google Analytics.
               </p>
               <p>
                 Traceleaf is our private analytics dashboard. Your browser stores a random
@@ -208,12 +210,30 @@ export default function PrivacyPage() {
                 so their addresses do not reveal the match in these reports.
                 Reading a saint’s biography records that public page path.
               </p>
+            </div>
+          </section>
+
+          <section id="advertising" className="mt-16 scroll-mt-24 border-t rule pt-10">
+            <p className="label text-gold">How are ads selected?</p>
+            <h2 className="display-lg mt-4">Advertising</h2>
+            <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                Saint Discovery does not display ads.
+                Your browser may load a script from scripts.mediavine.com. Mediavine and its
+                advertising partners may receive your IP address, browser and device details,
+                the address of the page you visit and information about how you interact with ads.
+                A biography or shared result URL can identify a saint you are reading about.
+                We do not pass quiz answers or scores to Mediavine as ad targeting data.
               </p>
               <p>
-                Local previews and any other hostname are never tracked, and no Google script is
-                loaded there.
+                These companies may use cookies, pixels and other identifiers to select and
+                measure ads. Depending on your choices, they may combine information from
+                different websites, apps and devices to personalize advertising.
+                Read about{" "}
+                <a className="text-gold underline underline-offset-4" href="https://www.mediavine.com/ad-partners/">
+                  Mediavine’s advertising partners
+                </a>{" "}
+                and their data practices. Where available, use Mediavine’s consent controls
+                to manage individual advertising choices.
               </p>
             </div>
           </section>
@@ -224,14 +244,14 @@ export default function PrivacyPage() {
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
                 The footer of every page has a Privacy &amp; cookie choices control. From there you
-                can turn analytics off or turn it back on. Turning analytics off stops future
-                analytics requests and deletes the Google Analytics cookies this site
-                can reach.
+                can turn off analytics and ads together. The page reloads without these services.
+                We clear Traceleaf identifiers and the Google Analytics cookies this site
+                can reach. To remove existing advertising cookies, use your browser settings.
               </p>
               <p>
                 Your choice is remembered in this browser and stays in effect until you change it
                 or clear this site’s data. Do Not Track and Global Privacy Control take priority
-                over a saved choice to allow analytics.
+                over a saved choice to allow analytics and ads.
               </p>
             </div>
           </section>
@@ -285,11 +305,9 @@ export default function PrivacyPage() {
             <h2 className="display-lg mt-4">Children</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-2">
               <p>
-                Our Confirmation and classroom resources may be used with young people. This site
-                asks for no name, no email address, and no account, so a student using it does not
-                hand us personal information. Analytics is off for any browser that
-                sends Do Not Track or Global Privacy Control, and a teacher can turn analytics off
-                for a shared device from the footer control. Printed worksheets require no signup
+                Our Confirmation and classroom resources may be used with young people. Before
+                handing a shared device to students, teachers can turn off analytics and ads
+                using the footer control. Printed worksheets require no signup
                 and do not send written answers to us.
               </p>
               <p>

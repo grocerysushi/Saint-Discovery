@@ -10,10 +10,10 @@ import {
 } from "@/lib/visitor-privacy";
 
 function statusText(classroom: boolean, enabled: boolean) {
-  if (classroom) return "Classroom mode is on, so analytics is off.";
+  if (classroom) return "Classroom mode is on. Analytics and ads are off.";
   return enabled
-    ? "Analytics is on in your browser preferences."
-    : "Analytics is off in your browser preferences.";
+    ? "Your site preferences allow analytics and Mediavine."
+    : "Analytics and ads are off in this browser.";
 }
 
 export function PrivacyChoices() {
@@ -29,15 +29,15 @@ export function PrivacyChoices() {
     dialog.current?.showModal();
   }
 
-  function save(analytics: boolean) {
+  function save(allow: boolean) {
     window["ga-disable-G-C75CMC27YN"] = true;
     clearAnalyticsCookies();
     try {
-      savePrivacyChoice(analytics);
+      savePrivacyChoice(allow);
       location.reload();
     } catch {
       setNotice(
-        "Your browser could not save this choice. Analytics is stopped on this page. Browser privacy settings can also block it.",
+        "Your browser could not save this choice. Check your browser’s storage settings and try again.",
       );
     }
   }
@@ -60,15 +60,16 @@ export function PrivacyChoices() {
           Your privacy choices
         </h2>
         <p className="mt-4 leading-relaxed text-ink-2">
-          Google Analytics uses cookies and Traceleaf uses random browser IDs to measure visits and quiz progress. Google Signals and ad
-          personalization are off. Saint Discovery runs without ads.
+          Google Analytics and Traceleaf measure visits and quiz progress. Mediavine and
+          its partners may use cookies and device identifiers to show and measure ads.
+          You can turn off all three services here.
         </p>
         <p role="status" className="mt-4 text-ink-2">
           {statusText(classroom, enabled)}
         </p>
         <p className="mt-4 leading-relaxed text-ink-2">
-          You can turn analytics off here. We also respect Do Not Track, Global Privacy Control
-          and any earlier refusal. Local previews are never tracked.
+          Mediavine manages separate ad consent choices where available. Allowing its script
+          here does not override those choices.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -76,18 +77,18 @@ export function PrivacyChoices() {
             onClick={() => save(false)}
             className="label border rule px-5 py-3 text-ink transition-colors hover:border-gold hover:text-gold"
           >
-            Turn analytics off
+            Turn off analytics and ads
           </button>
           <button
             type="button"
             onClick={() => save(true)}
             className="label bg-gold px-5 py-3 text-night transition-colors hover:bg-gold-deep"
           >
-            Enable analytics
+            Allow analytics and Mediavine
           </button>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-ink-3">
-          Browser privacy signals still take priority. This preference stays on this device until
+          Do Not Track and Global Privacy Control take priority. This preference stays on this device until
           you change it or clear browser storage.
         </p>
         {notice && (
